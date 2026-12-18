@@ -10,6 +10,7 @@
 | --- | --- | --- | --- |
 | **云岚飞瀑** · Cloudveil Falls | Three.js 体素自然景观：雪峰、双叠瀑布、穿云流动，晨曦 / 暮色 / 月汐三套光影 | https://moonstar-walker.github.io/Deep-Blue/yunlan-feipu/ | [`yunlan-feipu/source/`](yunlan-feipu/source/) |
 | **桃源里** · Taoyuanli | 《桃花源记》主题 HD-2D 微缩盒景：Canvas 程序化像素贴图、SSAO、移轴景深、选择性 Bloom、昼夜与漫步 | https://moonstar-walker.github.io/Deep-Blue/taoyuanli/ | [`taoyuanli/source/`](taoyuanli/source/) |
+| **世外桃源** · The Peach Blossom Spring | 《桃花源记》主题 HD-2D 微缩盒景：Canvas 程序化像素贴图、朝向相机的公告板、花瓣与流萤粒子、SSAO、移轴景深、局部 Bloom、昼昏夜光影与漫步 | https://moonstar-walker.github.io/Deep-Blue/taohuayuan/ | [`taohuayuan/source/`](taohuayuan/source/) |
 
 ## 仓库结构
 
@@ -23,6 +24,10 @@ Deep-Blue/
 │  └─ source/                 # 完整 Vite + Three.js 工程源码、构建与验收脚本
 └─ taoyuanli/
    ├─ index.html              # 桃源里 · 可直接运行的独立单文件
+   ├─ README.md               # 作品说明与在线地址
+   └─ source/                 # 完整 Vite + Three.js 工程源码、构建与验收脚本
+└─ taohuayuan/
+   ├─ index.html              # 世外桃源 · 可直接运行的独立单文件
    ├─ README.md               # 作品说明与在线地址
    └─ source/                 # 完整 Vite + Three.js 工程源码、构建与验收脚本
 ```

@@ -1,0 +1,306 @@
+{
+  "url": "file:///C:/Users/moon-/Documents/%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8/%E4%B8%96%E5%A4%96%E6%A1%83%E6%BA%90.html",
+  "viewport": "1440x900",
+  "console": [],
+  "exceptions": [],
+  "requests": [
+    "file:///C:/Users/moon-/Documents/%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8/%E4%B8%96%E5%A4%96%E6%A1%83%E6%BA%90.html"
+  ],
+  "shots": [
+    {
+      "name": "open",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\taohuayuan\\preview\\open.png"
+    },
+    {
+      "name": "day",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\taohuayuan\\preview\\day.png",
+      "info": {
+        "fps": 62.1,
+        "scale": 0.8,
+        "size": [
+          1152,
+          720
+        ],
+        "mode": "day",
+        "pos": [
+          -8.3,
+          1.2
+        ],
+        "moving": false,
+        "path": 0,
+        "calls": 1,
+        "tris": 2,
+        "programs": 26
+      }
+    },
+    {
+      "name": "house",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\taohuayuan\\preview\\house.png",
+      "info": {
+        "fps": 68.3,
+        "scale": 0.8,
+        "size": [
+          1152,
+          720
+        ],
+        "mode": "day",
+        "pos": [
+          -5.5,
+          -8.2
+        ],
+        "moving": false,
+        "path": 0,
+        "calls": 1,
+        "tris": 2,
+        "programs": 26
+      }
+    },
+    {
+      "name": "pond",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\taohuayuan\\preview\\pond.png",
+      "info": {
+        "fps": 70.7,
+        "scale": 0.8,
+        "size": [
+          1152,
+          720
+        ],
+        "mode": "day",
+        "pos": [
+          13.5,
+          -5.2
+        ],
+        "moving": false,
+        "path": 0,
+        "calls": 1,
+        "tris": 2,
+        "programs": 27
+      }
+    },
+    {
+      "name": "fields",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\taohuayuan\\preview\\fields.png",
+      "info": {
+        "fps": 74.9,
+        "scale": 0.8,
+        "size": [
+          1152,
+          720
+        ],
+        "mode": "day",
+        "pos": [
+          6,
+          9.6
+        ],
+        "moving": false,
+        "path": 0,
+        "calls": 1,
+        "tris": 2,
+        "programs": 27
+      }
+    },
+    {
+      "name": "overview",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\taohuayuan\\preview\\overview.png",
+      "info": {
+        "fps": 69.9,
+        "scale": 0.8,
+        "size": [
+          1152,
+          720
+        ],
+        "mode": "day",
+        "pos": [
+          -2,
+          2
+        ],
+        "moving": false,
+        "path": 0,
+        "calls": 1,
+        "tris": 2,
+        "programs": 27
+      }
+    },
+    {
+      "name": "dusk",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\taohuayuan\\preview\\dusk.png",
+      "info": {
+        "fps": 61.4,
+        "scale": 0.8,
+        "size": [
+          1152,
+          720
+        ],
+        "mode": "dusk",
+        "pos": [
+          -8.3,
+          1.2
+        ],
+        "moving": false,
+        "path": 0,
+        "calls": 1,
+        "tris": 2,
+        "programs": 27
+      }
+    },
+    {
+      "name": "night",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\taohuayuan\\preview\\night.png",
+      "info": {
+        "fps": 68.6,
+        "scale": 0.8,
+        "size": [
+          1152,
+          720
+        ],
+        "mode": "night",
+        "pos": [
+          -8.3,
+          1.2
+        ],
+        "moving": false,
+        "path": 0,
+        "calls": 1,
+        "tris": 2,
+        "programs": 27
+      }
+    },
+    {
+      "name": "night-house",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\taohuayuan\\preview\\night-house.png",
+      "info": {
+        "fps": 87.7,
+        "scale": 0.8,
+        "size": [
+          1152,
+          720
+        ],
+        "mode": "night",
+        "pos": [
+          -5.5,
+          -8.2
+        ],
+        "moving": false,
+        "path": 0,
+        "calls": 1,
+        "tris": 2,
+        "programs": 27
+      }
+    },
+    {
+      "name": "night-overview",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\taohuayuan\\preview\\night-overview.png",
+      "info": {
+        "fps": 63.1,
+        "scale": 0.8,
+        "size": [
+          1152,
+          720
+        ],
+        "mode": "night",
+        "pos": [
+          -2,
+          2
+        ],
+        "moving": false,
+        "path": 0,
+        "calls": 1,
+        "tris": 2,
+        "programs": 27
+      }
+    }
+  ],
+  "fps": {
+    "default": {
+      "avg": 47.9,
+      "p95Ms": 33.3,
+      "worstMs": 50.1,
+      "scale": 0.9,
+      "size": [
+        1296,
+        810
+      ]
+    },
+    "overview": {
+      "avg": 48.9,
+      "p95Ms": 58.4,
+      "worstMs": 108.4,
+      "scale": 0.8,
+      "size": [
+        1152,
+        720
+      ]
+    }
+  },
+  "logs": [],
+  "readyMs": 5499,
+  "info": {
+    "fps": 60,
+    "scale": 1,
+    "size": [
+      1440,
+      900
+    ],
+    "mode": "day",
+    "pos": [
+      -8.3,
+      1.2
+    ],
+    "moving": false,
+    "path": 0,
+    "calls": 1,
+    "tris": 2,
+    "programs": 26
+  },
+  "gpu": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "walk": {
+    "from": [
+      -8.3,
+      1.2
+    ],
+    "to": [
+      -8.3,
+      -5.51
+    ],
+    "moved": 6.71
+  },
+  "click": {
+    "from": [
+      -8.3,
+      1.2
+    ],
+    "to": [
+      -8.37,
+      -3.8
+    ],
+    "moved": 5
+  },
+  "route": {
+    "ok": true,
+    "pos": [
+      -5.4,
+      -9.53
+    ]
+  },
+  "modeClick": "night",
+  "modeKey": "day",
+  "infoAfter": {
+    "fps": 76.5,
+    "scale": 0.8,
+    "size": [
+      1152,
+      720
+    ],
+    "mode": "day",
+    "pos": [
+      -5.4,
+      -9.53
+    ],
+    "moving": false,
+    "path": 0,
+    "calls": 1,
+    "tris": 2,
+    "programs": 27
+  },
+  "externalRequests": []
+}
