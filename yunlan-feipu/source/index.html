@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#12243a" />
+    <meta name="description" content="云岚飞瀑 Cloudveil Falls：用 Three.js 构建的体素自然景观，雪峰、飞瀑、流云与晨昏光影。" />
+    <title>云岚飞瀑 · Cloudveil Falls</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23122946'/%3E%3Ccircle cx='44' cy='19' r='8' fill='%23ffd08a'/%3E%3Cpath d='M6 52 24 22 35 39 41 31 58 52Z' fill='%23f6efe2'/%3E%3Cpath d='M24 22 30 32 25 36 20 31Z' fill='%23a8c6e0'/%3E%3Cpath d='M32 52h6V38l-3-5-3 4Z' fill='%2385e0e2'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body data-mood="dawn">
+    <main class="stage">
+      <canvas id="scene" aria-label="云岚飞瀑：Three.js 体素山水场景"></canvas>
+      <div class="veil veil-top" aria-hidden="true"></div>
+      <div class="veil veil-bottom" aria-hidden="true"></div>
+
+      <header class="hero">
+        <p class="eyebrow"><span></span>VOXEL LANDSCAPE · NO. 01</p>
+        <div class="title-row">
+          <h1>云岚飞瀑</h1>
+          <span class="seal" aria-hidden="true">岚</span>
+        </div>
+        <p class="latin">CLOUDVEIL&nbsp;&nbsp;FALLS</p>
+        <p class="verse">千仞青峰藏晓色&nbsp;&nbsp;·&nbsp;&nbsp;一川飞瀑破云来</p>
+      </header>
+
+      <aside class="hud" aria-label="渲染信息">
+        <div class="hud-row">
+          <span class="hud-label">FRAME RATE</span>
+          <strong><span id="fpsValue">60</span><small>FPS</small></strong>
+        </div>
+        <div class="hud-row">
+          <span class="hud-label">VOXEL COUNT</span>
+          <strong id="voxelValue">0</strong>
+        </div>
+        <div class="hud-status"><span class="pulse"></span><span id="hudMode">实时渲染 · 晨曦</span></div>
+      </aside>
+
+      <footer class="dock">
+        <p class="hint">拖拽旋转 <i></i> 滚轮缩放 <i></i> 双击归位</p>
+        <div class="moods" role="group" aria-label="天色切换">
+          <button class="mood is-active" type="button" data-mood="dawn" aria-pressed="true" title="晨曦 (1)">
+            <span class="dot dot-dawn"></span>
+            <span class="cn">晨曦</span>
+            <span class="en">DAWN</span>
+          </button>
+          <button class="mood" type="button" data-mood="dusk" aria-pressed="false" title="暮色 (2)">
+            <span class="dot dot-dusk"></span>
+            <span class="cn">暮色</span>
+            <span class="en">DUSK</span>
+          </button>
+          <button class="mood" type="button" data-mood="night" aria-pressed="false" title="月汐 (3)">
+            <span class="dot dot-night"></span>
+            <span class="cn">月汐</span>
+            <span class="en">MOON</span>
+          </button>
+        </div>
+        <button class="tour" id="tourBtn" type="button" aria-pressed="true" title="自动巡游 (空格)">
+          <span class="tour-icon" aria-hidden="true"></span>
+          <span id="tourLabel">自动巡游</span>
+        </button>
+      </footer>
+
+      <div class="loader" id="loader" role="status" aria-live="polite">
+        <div class="loader-inner">
+          <span class="loader-kicker">CLOUDVEIL FALLS</span>
+          <strong>云岚飞瀑</strong>
+          <span class="loader-line"><i></i></span>
+          <small>正在堆叠山峦与流云</small>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

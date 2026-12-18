@@ -1,0 +1,20 @@
+{
+  "name": "taoyuanli",
+  "version": "1.0.0",
+  "private": true,
+  "description": "桃源里 — HD-2D 微缩世外桃源漫步沙盒（Three.js + 程序化像素贴图）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && node scripts/export-standalone.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

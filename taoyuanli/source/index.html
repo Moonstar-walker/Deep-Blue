@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#16211f" />
+    <title>桃源里 · 桃花源记 HD-2D 微缩盒景</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c2b28'/%3E%3Ccircle cx='16' cy='13' r='7' fill='%23f19bb0'/%3E%3Ccircle cx='13' cy='11' r='3' fill='%23ffd9e2'/%3E%3Cpath d='M16 20c-2 4-5 6-9 7M16 20c2 4 5 6 9 7' stroke='%236c9a62' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body data-mode="day">
+    <canvas id="scene" aria-label="桃源里实时三维场景"></canvas>
+
+    <div class="ui-layer">
+      <header class="hud hud-top">
+        <div class="brand">
+          <div class="brand-row">
+            <canvas id="titleCanvas" aria-label="桃源里"></canvas>
+            <span class="seal">桃源</span>
+          </div>
+          <p class="subtitle">桃花源记 · HD-2D 微缩盒景</p>
+          <p class="poem">土地平旷，屋舍俨然，有良田美池桑竹之属</p>
+        </div>
+        <div class="status">
+          <div class="time-badge">
+            <span class="orb"></span>
+            <span id="timeLabel">昼 · 落英缤纷</span>
+          </div>
+          <div class="micro-hint">拖拽 环视 · 滚轮 缩放</div>
+        </div>
+      </header>
+
+      <footer class="hud hud-bottom">
+        <div class="hints">
+          <span><kbd>WASD</kbd> 漫步</span>
+          <span><kbd>点击</kbd> 前往</span>
+          <span><kbd>N</kbd> 昼夜</span>
+          <span><kbd>R</kbd> 归位</span>
+        </div>
+        <div class="actions">
+          <button id="timeBtn" type="button">入夜</button>
+          <button id="resetBtn" type="button">归位</button>
+        </div>
+      </footer>
+    </div>
+
+    <div id="loader">
+      <div class="loader-inner">
+        <div class="loader-title">桃源里</div>
+        <div class="loader-sub">铺陈山水 · 桃林渐次花开</div>
+        <div class="loader-bar"><span></span></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

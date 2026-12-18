@@ -1,0 +1,247 @@
+{
+  "ok": true,
+  "generatedAt": "2026-12-17T12:59:31.159Z",
+  "url": "file:///C:/Users/moon-/Documents/%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8/%E4%BA%91%E5%B2%9A%E9%A3%9E%E7%80%91/%E4%BA%91%E5%B2%9A%E9%A3%9E%E7%80%91.html",
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 1
+  },
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "loadedInMs": 3503,
+  "readyMs": 3479,
+  "dom": {
+    "title": "云岚飞瀑 · Cloudveil Falls",
+    "bodyClass": "is-loaded",
+    "moodAttr": "dawn",
+    "fpsLabel": "38",
+    "voxelLabel": "14,576",
+    "modeLabel": "实时渲染 · 晨曦",
+    "tourPressed": "true",
+    "activeMood": "dawn",
+    "loaderHidden": true,
+    "canvas": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "initial": {
+    "ready": true,
+    "fps": 38.3,
+    "fpsAvg": 27.9,
+    "frames": 46,
+    "voxelCount": 14576,
+    "quality": 1,
+    "mood": "dawn",
+    "calls": 58,
+    "triangles": 177952,
+    "counts": {
+      "terrain": 10462,
+      "nature": 2636,
+      "water": 885,
+      "clouds": 579,
+      "trees": 94,
+      "shrubs": 48,
+      "vines": 6,
+      "flowers": 182
+    },
+    "view": {
+      "position": [
+        11.55,
+        27.95,
+        84.27
+      ],
+      "target": [
+        -4.499999999999999,
+        13.8,
+        -1.9999999999999998
+      ],
+      "tourOn": true
+    },
+    "renderer": {
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (AMD)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    }
+  },
+  "fps": {
+    "dawn": {
+      "tag": "dawn-auto-orbit",
+      "samples": [
+        45.2,
+        40.9,
+        40.9,
+        49.6,
+        43,
+        45.1,
+        39
+      ],
+      "min": 39,
+      "max": 49.6,
+      "average": 39.8,
+      "quality": 1
+    },
+    "dusk": {
+      "tag": "dusk-auto-orbit",
+      "samples": [
+        47.2,
+        42.6,
+        42.9,
+        45
+      ],
+      "min": 42.6,
+      "max": 47.2,
+      "average": 45.3,
+      "quality": 1
+    },
+    "average": 42.5,
+    "minSampled": 39,
+    "meets30fps": true
+  },
+  "moods": {
+    "dusk": {
+      "mood": "dusk",
+      "attr": "dusk",
+      "mode": "实时渲染 · 暮色",
+      "active": "dusk"
+    },
+    "night": {
+      "mood": "night",
+      "attr": "night",
+      "mode": "实时渲染 · 月汐",
+      "active": "night"
+    }
+  },
+  "interactions": {
+    "tourPause": {
+      "pressed": "false",
+      "label": "已暂停"
+    },
+    "tourResumeClick": {
+      "pressed": "true",
+      "label": "自动巡游"
+    },
+    "tourResumed": {
+      "pressed": true,
+      "position": [
+        28.36,
+        27.03,
+        78.19
+      ]
+    },
+    "dragBefore": {
+      "position": [
+        28.36,
+        27.03,
+        78.19
+      ],
+      "target": [
+        -4.499999999999997,
+        13.8,
+        -1.9999999999999987
+      ],
+      "tourOn": true
+    },
+    "dragAfter": {
+      "position": [
+        -64.5,
+        18.25,
+        61.75
+      ],
+      "target": [
+        -4.499999999999997,
+        13.8,
+        -1.9999999999999987
+      ],
+      "tourOn": false
+    },
+    "dragDistance": 94.71,
+    "tourAfterDrag": {
+      "view": {
+        "position": [
+          26.97,
+          27.07,
+          78.56
+        ],
+        "target": [
+          -4.499999999999997,
+          13.8,
+          -1.9999999999999987
+        ],
+        "tourOn": true
+      },
+      "pressed": "true"
+    },
+    "resized": {
+      "inner": [
+        1280,
+        720
+      ],
+      "canvas": [
+        1152,
+        648
+      ],
+      "ratioOk": true
+    }
+  },
+  "selfContained": true,
+  "network": {
+    "totalRequests": 1,
+    "externalRequests": []
+  },
+  "final": {
+    "ready": true,
+    "fps": 51.4,
+    "fpsAvg": 41.9,
+    "frames": 1144,
+    "voxelCount": 14576,
+    "quality": 0.9,
+    "mood": "dawn",
+    "calls": 58,
+    "triangles": 177952,
+    "counts": {
+      "terrain": 10462,
+      "nature": 2636,
+      "water": 885,
+      "clouds": 579,
+      "trees": 94,
+      "shrubs": 48,
+      "vines": 6,
+      "flowers": 182
+    },
+    "view": {
+      "position": [
+        26,
+        27.11,
+        78.83
+      ],
+      "target": [
+        -4.499999999999997,
+        13.8,
+        -1.9999999999999987
+      ],
+      "tourOn": true
+    },
+    "renderer": {
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (AMD)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    }
+  },
+  "shots": {
+    "dawn": "C:\\Users\\moon-\\Documents\\字节跳动\\云岚飞瀑\\preview\\dawn.png",
+    "dusk": "C:\\Users\\moon-\\Documents\\字节跳动\\云岚飞瀑\\preview\\dusk.png",
+    "night": "C:\\Users\\moon-\\Documents\\字节跳动\\云岚飞瀑\\preview\\night.png"
+  },
+  "errors": [],
+  "consoleTail": [
+    {
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    },
+    {
+      "type": "warning",
+      "text": "THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead."
+    }
+  ]
+}

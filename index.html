@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Blue · 互动创意作品库</title>
+  <meta name="description" content="Deep Blue 是 Moonstar-walker 的互动创意作品库，收录可直接在线运行的 WebGL 与创意编程作品。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1e3d'/%3E%3Cpath d='M10 36c8-10 14-10 22 0s14 10 22 0' fill='none' stroke='%2386ccff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='20' r='5' fill='%23ffd18a'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #050d1c;
+      --bg-2: #08182f;
+      --panel: rgba(13, 32, 61, 0.66);
+      --line: rgba(150, 200, 255, 0.16);
+      --line-strong: rgba(150, 200, 255, 0.32);
+      --text: #eaf3ff;
+      --muted: #93a9c8;
+      --accent: #7cc8ff;
+      --accent-2: #ffd08a;
+      --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", "Times New Roman", serif;
+      --sans: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(1100px 620px at 12% -8%, rgba(46, 116, 214, 0.34), transparent 62%),
+        radial-gradient(900px 560px at 92% 8%, rgba(255, 176, 97, 0.11), transparent 60%),
+        radial-gradient(1000px 700px at 50% 110%, rgba(28, 96, 184, 0.24), transparent 66%),
+        linear-gradient(180deg, #06101f 0%, #050d1c 50%, #040a16 100%);
+      font-family: var(--sans);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(140, 190, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(140, 190, 255, 0.045) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse at 50% 25%, black 0%, transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 25%, black 0%, transparent 72%);
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; position: relative; }
+    header.site {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 0 10px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; letter-spacing: 0.08em; font-weight: 700; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(145deg, #12315f, #0a1c37);
+      border: 1px solid var(--line-strong);
+      display: grid; place-items: center;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .brand-name { font-family: var(--serif); font-size: 18px; }
+    .brand-name small { display: block; font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: 0.26em; color: var(--muted); }
+    .top-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: 999px;
+      border: 1px solid var(--line);
+      color: #cfe4ff; font-size: 13px; letter-spacing: 0.04em;
+      background: rgba(10, 26, 50, 0.55);
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+    }
+    .top-link:hover { border-color: var(--line-strong); background: rgba(20, 48, 88, 0.65); transform: translateY(-1px); }
+    .hero { padding: 68px 0 34px; max-width: 880px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .eyebrow::before { content: ""; width: 34px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent)); }
+    h1 {
+      margin: 0 0 22px;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: clamp(42px, 7.4vw, 92px);
+      line-height: 1.08;
+      letter-spacing: 0.01em;
+      background: linear-gradient(118deg, #f2f8ff 8%, #a8d6ff 48%, #6aa9ee 78%, #ffd49a 106%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-wrap: balance;
+    }
+    .hero p { margin: 0; max-width: 640px; color: #a8bedc; font-size: clamp(15px, 1.6vw, 17.5px); }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 12px 30px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+    .hero-stats strong { color: var(--text); font-weight: 600; margin-right: 6px; }
+    main { padding: 14px 0 40px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 26px 0 22px; }
+    .section-head h2 { margin: 0; font-family: var(--serif); font-size: clamp(22px, 2.8vw, 30px); letter-spacing: 0.04em; }
+    .section-head span { color: var(--muted); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; }
+    .works { display: grid; gap: 28px; }
+    .work {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      overflow: hidden;
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      background: linear-gradient(150deg, rgba(15, 37, 70, 0.78), rgba(8, 21, 42, 0.74));
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .work:hover { transform: translateY(-4px); border-color: var(--line-strong); box-shadow: 0 36px 86px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+    .work:nth-child(even) { grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); }
+    .work:nth-child(even) .media { order: 2; border-right: 0; border-left: 1px solid var(--line); }
+    .work:nth-child(even) .body { order: 1; }
+    .media { position: relative; min-height: 320px; background: #07142a; overflow: hidden; border-right: 1px solid var(--line); }
+    .media > img.shot { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .work:hover .media > img.shot { transform: scale(1.035); }
+    .media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(4, 12, 26, 0.08) 0%, transparent 36%, rgba(4, 12, 26, 0.62) 100%), linear-gradient(90deg, transparent 62%, rgba(6, 17, 34, 0.55) 100%); }
+    .num {
+      position: absolute; z-index: 2; top: 18px; left: 20px;
+      font-family: var(--serif); font-size: 13px; letter-spacing: 0.18em;
+      padding: 6px 12px; border-radius: 999px;
+      color: #eaf4ff; background: rgba(4, 13, 28, 0.62); border: 1px solid rgba(190, 224, 255, 0.28);
+      backdrop-filter: blur(8px);
+    }
+    .live-badge {
+      position: absolute; z-index: 2; bottom: 18px; left: 20px;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; letter-spacing: 0.12em; color: #d8ecff;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(4, 13, 28, 0.62); border: 1px solid rgba(190, 224, 255, 0.22);
+      backdrop-filter: blur(8px);
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #6ee7a8; box-shadow: 0 0 0 4px rgba(110, 231, 168, 0.16); }
+    .inset {
+      position: absolute; z-index: 2; right: 18px; bottom: 18px;
+      width: 31%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px;
+      border: 1px solid rgba(190, 224, 255, 0.36);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s ease;
+    }
+    .work:hover .inset { transform: translateY(-3px) rotate(-1deg); }
+    .body { padding: clamp(24px, 3.4vw, 42px); display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+    .kicker { font-size: 11.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); }
+    .work h3 { margin: 0; font-family: var(--serif); font-size: clamp(30px, 3.8vw, 46px); line-height: 1.15; letter-spacing: 0.03em; }
+    .work h3 small { display: block; margin-top: 8px; font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+    .work p { margin: 0; color: #a9bfdc; font-size: 15px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .tag { font-size: 12px; color: #c5dcf8; padding: 5px 11px; border-radius: 8px; border: 1px solid rgba(150, 200, 255, 0.18); background: rgba(10, 27, 52, 0.55); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 10px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 13px 22px; border-radius: 14px;
+      font-weight: 700; font-size: 15px; letter-spacing: 0.03em;
+      color: #041628;
+      background: linear-gradient(135deg, #a9dcff, #6fb8f7 55%, #ffd08a 140%);
+      box-shadow: 0 12px 28px rgba(77, 160, 245, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 16px 34px rgba(77, 160, 245, 0.38); }
+    .btn-ghost { font-size: 13.5px; color: #b8d2f2; border-bottom: 1px solid transparent; transition: color 0.25s ease, border-color 0.25s ease; }
+    .btn-ghost:hover { color: #eaf4ff; border-color: rgba(190, 224, 255, 0.5); }
+    .hub-note { margin-top: 30px; padding: 20px 24px; border-radius: 18px; border: 1px dashed var(--line-strong); display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: space-between; align-items: center; color: var(--muted); font-size: 13.5px; background: rgba(8, 22, 44, 0.42); }
+    .hub-note a { color: var(--accent); border-bottom: 1px solid rgba(124, 200, 255, 0.35); }
+    footer { margin-top: 46px; padding: 26px 0 40px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; color: #7f97b8; font-size: 12.5px; letter-spacing: 0.04em; }
+    footer a:hover { color: #d7e9ff; }
+    @media (max-width: 900px) {
+      .wrap { width: min(100% - 32px, 720px); }
+      .hero { padding: 46px 0 18px; }
+      .work, .work:nth-child(even) { grid-template-columns: 1fr; }
+      .work:nth-child(even) .media { order: 0; border-left: 0; border-right: 0; }
+      .work:nth-child(even) .body { order: 1; }
+      .media { border-right: 0; border-bottom: 1px solid var(--line); aspect-ratio: 16 / 10; min-height: 0; }
+      .work h3 { font-size: clamp(28px, 8vw, 38px); }
+      .section-head { flex-direction: column; gap: 4px; }
+      .top-link span.long { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="brand" href="./" aria-label="Deep Blue 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none">
+            <path d="M2.5 15.5c3-3.6 5.4-3.6 8.2 0s5.4 3.6 8.3 0" stroke="#8fd0ff" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="17.2" cy="7.4" r="2" fill="#ffd18a"/>
+            <path d="M4 19.6c4.6 1.4 10.6 1.4 15.2 0" stroke="rgba(143,208,255,0.38)" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Deep Blue<small>作品发布库 · SINCE 2026</small></span>
+      </a>
+      <a class="top-link" href="https://github.com/Moonstar-walker/Deep-Blue" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        GitHub <span class="long">· Moonstar-walker</span>
+      </a>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Deep Blue · Interactive Works</div>
+      <h1>在深蓝里，<br />造一方可游的世界。</h1>
+      <p>这里收录我以 WebGL、程序化图形与创意代码完成的作品。每一个都可以直接在浏览器中运行，无需安装，点开即入画。</p>
+      <div class="hero-stats">
+        <span><strong>02</strong>件在线作品</span>
+        <span><strong>100%</strong>浏览器直开</span>
+        <span><strong>Three.js</strong>实时渲染</span>
+        <span><strong>∞</strong>持续更新</span>
+      </div>
+    </section>
+
+    <main>
+      <div class="section-head">
+        <h2>作品陈列</h2>
+        <span>Selected Works · 2026</span>
+      </div>
+
+      <div class="works">
+        <article class="work">
+          <a class="media" href="yunlan-feipu/" aria-label="运行 云岚飞瀑">
+            <img class="shot" src="assets/yunlan-feipu.jpg" width="1280" height="800" alt="云岚飞瀑：雪峰、双叠瀑布与云海在晨曦中泛着暖光" />
+            <span class="num">01 · VOXEL LANDSCAPE</span>
+            <span class="live-badge"><i class="live-dot"></i>可在线运行</span>
+          </a>
+          <div class="body">
+            <div class="kicker">Three.js · WebGL · 体素景观</div>
+            <h3>云岚飞瀑<small>Cloudveil Falls</small></h3>
+            <p>雪峰、双叠瀑布与穿云流动的 3D 体素山水。11 组积云在山腰缓缓漂移，瀑布跌入碧潭再成二级叠瀑；晨曦、暮色、月汐三套光影可平滑切换，页面打开即自动全景巡游。</p>
+            <div class="tags">
+              <span class="tag">体素自然景观</span>
+              <span class="tag">山 · 瀑布 · 穿云</span>
+              <span class="tag">晨昏多色调</span>
+              <span class="tag">实时阴影</span>
+            </div>
+            <div class="actions">
+              <a class="btn-primary" href="yunlan-feipu/">进入体验 <span aria-hidden="true">↗</span></a>
+              <a class="btn-ghost" href="https://github.com/Moonstar-walker/Deep-Blue/tree/main/yunlan-feipu/source" target="_blank" rel="noopener">查看源码</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work">
+          <a class="media" href="taoyuanli/" aria-label="运行 桃源里">
+            <img class="shot" src="assets/taoyuanli-day.jpg" width="1280" height="800" alt="桃源里：粉墙黛瓦的古风屋舍、桃花与庭院中的旅人" />
+            <span class="num">02 · HD-2D DIORAMA</span>
+            <span class="live-badge"><i class="live-dot"></i>可在线运行</span>
+            <img class="inset" src="assets/taoyuanli-night.jpg" width="1280" height="800" alt="桃源里夜景：暖窗灯火与流萤" loading="lazy" />
+          </a>
+          <div class="body">
+            <div class="kicker">Three.js · 程序化像素 · 实时后处理</div>
+            <h3>桃源里<small>Taoyuanli · The Peach Blossom Spring</small></h3>
+            <p>《桃花源记》主题的 HD-2D 微缩盒景：粉墙黛瓦、桃林桑竹、良田美池全部由 Canvas 逐像素绘制后贴在 3D 面片上。落英随风、旅人可漫步，入夜后纸窗、石灯笼与流萤渐次亮起。</p>
+            <div class="tags">
+              <span class="tag">Canvas 程序化像素贴图</span>
+              <span class="tag">SSAO + 移轴景深</span>
+              <span class="tag">选择性 Bloom</span>
+              <span class="tag">昼夜与漫步</span>
+            </div>
+            <div class="actions">
+              <a class="btn-primary" href="taoyuanli/">进入体验 <span aria-hidden="true">↗</span></a>
+              <a class="btn-ghost" href="https://github.com/Moonstar-walker/Deep-Blue/tree/main/taoyuanli/source" target="_blank" rel="noopener">查看源码</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="hub-note">
+        <span>Deep Blue 是所有新作品的统一归档处：每个作品独占一个子目录，拥有独立可运行入口与完整源码。</span>
+        <a href="https://github.com/Moonstar-walker/Deep-Blue" target="_blank" rel="noopener">在 GitHub 查看仓库 ↗</a>
+      </div>
+    </main>
+
+    <footer>
+      <span>© 2026 Moonstar-walker · Deep Blue</span>
+      <span>Built with Three.js &amp; WebGL · Published on GitHub Pages</span>
+    </footer>
+  </div>
+</body>
+</html>

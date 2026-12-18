@@ -1,0 +1,461 @@
+{
+  "ok": true,
+  "generatedAt": "2026-12-18T09:16:39.315Z",
+  "artifact": "C:\\Users\\moon-\\Documents\\字节跳动\\桃源里\\桃源里.html",
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 1
+  },
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "loadedInMs": 6398,
+  "readyMs": 6377,
+  "timings": [
+    [
+      "ground",
+      1578
+    ],
+    [
+      "earth",
+      1614
+    ],
+    [
+      "plinth",
+      1732
+    ],
+    [
+      "fields",
+      1751
+    ],
+    [
+      "houses",
+      1845
+    ],
+    [
+      "bridge",
+      1849
+    ],
+    [
+      "flora",
+      1969
+    ],
+    [
+      "mountains",
+      2075
+    ],
+    [
+      "rest",
+      2097
+    ]
+  ],
+  "domDay": {
+    "title": "桃源里 · 桃花源记 HD-2D 微缩盒景",
+    "mode": "day",
+    "timeLabel": "昼 · 落英缤纷",
+    "timeBtn": "入夜",
+    "resetBtn": "归位",
+    "loaderHidden": true,
+    "titleCanvas": [
+      188,
+      84
+    ],
+    "canvas": [
+      1440,
+      900,
+      1440,
+      900
+    ],
+    "externalTags": 0,
+    "buttonsVisible": true
+  },
+  "domNight": {
+    "title": "桃源里 · 桃花源记 HD-2D 微缩盒景",
+    "mode": "night",
+    "timeLabel": "夜 · 流萤灯火",
+    "timeBtn": "迎晨",
+    "resetBtn": "归位",
+    "loaderHidden": true,
+    "titleCanvas": [
+      188,
+      84
+    ],
+    "canvas": [
+      1267,
+      792,
+      1440,
+      900
+    ],
+    "externalTags": 0,
+    "buttonsVisible": true
+  },
+  "domBackDay": {
+    "title": "桃源里 · 桃花源记 HD-2D 微缩盒景",
+    "mode": "day",
+    "timeLabel": "昼 · 落英缤纷",
+    "timeBtn": "入夜",
+    "resetBtn": "归位",
+    "loaderHidden": true,
+    "titleCanvas": [
+      188,
+      84
+    ],
+    "canvas": [
+      1267,
+      792,
+      1440,
+      900
+    ],
+    "externalTags": 0,
+    "buttonsVisible": true
+  },
+  "initial": {
+    "ready": true,
+    "fps": 56.946489936180676,
+    "emaFps": 64.01777688958127,
+    "frames": 193,
+    "elapsed": 3.481400000000006,
+    "dpr": 1,
+    "qualityScale": 1,
+    "night": 0,
+    "nightTarget": 0,
+    "mode": "day",
+    "player": {
+      "x": -2.15,
+      "y": 0,
+      "z": 26.6,
+      "dir": "down",
+      "step": 0,
+      "moving": false
+    },
+    "camera": {
+      "az": 0.060733340418477576,
+      "polar": 1.02,
+      "radius": 158.00000038580157,
+      "x": 7.892255895904188,
+      "y": 85.09182049967603,
+      "z": 133.64440712592406
+    },
+    "drawCalls": 288,
+    "triangles": 1002,
+    "textures": 85,
+    "geometries": 97,
+    "bridge": {
+      "x": -26.3,
+      "z": -8.4
+    },
+    "billboards": 138,
+    "halos": 17,
+    "fireflies": 24
+  },
+  "night": {
+    "state": {
+      "ready": true,
+      "fps": 37.76960540701724,
+      "emaFps": 42.2364933103353,
+      "frames": 1472,
+      "elapsed": 28.20039999999974,
+      "dpr": 0.88,
+      "qualityScale": 0.88,
+      "night": 1,
+      "nightTarget": 1,
+      "mode": "night",
+      "player": {
+        "x": 4.6,
+        "y": 0,
+        "z": -6.6,
+        "dir": "up",
+        "step": 0,
+        "moving": false
+      },
+      "camera": {
+        "az": 0.03906137376146773,
+        "polar": 1.0199999999999996,
+        "radius": 157.99999999993221,
+        "x": 5.855620624037791,
+        "y": 85.09182118001469,
+        "z": 130.47036642411908
+      },
+      "drawCalls": 355,
+      "triangles": 1134,
+      "textures": 93,
+      "geometries": 99,
+      "bridge": {
+        "x": -26.3,
+        "z": -8.4
+      },
+      "billboards": 138,
+      "halos": 17,
+      "fireflies": 24
+    },
+    "uniforms": {
+      "bloom": 0.8,
+      "night": 1,
+      "exposure": 1.16
+    }
+  },
+  "backToDay": {
+    "mode": "day",
+    "night": 0,
+    "domMode": "day"
+  },
+  "fps": {
+    "day": {
+      "tag": "day-idle-orbit",
+      "fps": 56.6,
+      "samples": [
+        {
+          "fps": 67.6,
+          "dpr": 1
+        },
+        {
+          "fps": 67.6,
+          "dpr": 1
+        },
+        {
+          "fps": 57.9,
+          "dpr": 1
+        },
+        {
+          "fps": 57.9,
+          "dpr": 1
+        },
+        {
+          "fps": 56.7,
+          "dpr": 1
+        },
+        {
+          "fps": 56.7,
+          "dpr": 1
+        },
+        {
+          "fps": 52.7,
+          "dpr": 1
+        }
+      ],
+      "minSampled": 52.7,
+      "dpr": 1,
+      "qualityScale": 1
+    },
+    "drag": {
+      "tag": "day-dragging",
+      "fps": 58.8,
+      "samples": [
+        {
+          "fps": 52.7,
+          "dpr": 1
+        },
+        {
+          "fps": 55.7,
+          "dpr": 1
+        },
+        {
+          "fps": 55.7,
+          "dpr": 1
+        },
+        {
+          "fps": 59.9,
+          "dpr": 1
+        },
+        {
+          "fps": 59.9,
+          "dpr": 1
+        }
+      ],
+      "minSampled": 52.7,
+      "dpr": 1,
+      "qualityScale": 1
+    },
+    "night": {
+      "tag": "night-idle-orbit",
+      "fps": 47.8,
+      "samples": [
+        {
+          "fps": 32.4,
+          "dpr": 0.88
+        },
+        {
+          "fps": 39.4,
+          "dpr": 0.88
+        },
+        {
+          "fps": 39.4,
+          "dpr": 0.88
+        },
+        {
+          "fps": 48.9,
+          "dpr": 0.88
+        },
+        {
+          "fps": 48.9,
+          "dpr": 0.88
+        }
+      ],
+      "minSampled": 32.4,
+      "dpr": 0.88,
+      "qualityScale": 0.88
+    },
+    "min": 47.8,
+    "meets30fps": true
+  },
+  "interactions": {
+    "drag": {
+      "before": {
+        "az": 0.09119220204009136,
+        "polar": 1.02,
+        "radius": 158.00000000000006,
+        "x": 11.980976332886346,
+        "y": 85.09182029776066,
+        "z": 133.33364981543585
+      },
+      "after": {
+        "az": -0.5501461847446397,
+        "polar": 1.0936124397614162,
+        "radius": 158.00000000000006,
+        "x": -73.65619981533675,
+        "y": 74.96615623991802,
+        "z": 118.90118393251282
+      },
+      "delta": {
+        "az": -0.641,
+        "polar": 0.074,
+        "cameraMoved": 87.43
+      }
+    },
+    "wheel": {
+      "before": 158.00000000000006,
+      "after": 121.7352384592012,
+      "delta": -36.26
+    },
+    "reset": {
+      "camera": {
+        "az": 0.10695121340178704,
+        "polar": 1.0200001237519902,
+        "radius": 157.99944283742622,
+        "x": 14.092185071635821,
+        "y": 85.09151203678827,
+        "z": 133.12333494354806
+      }
+    },
+    "keyboard": {
+      "dz": -4.96,
+      "dx": 0,
+      "dirMoving": "up",
+      "movingFlag": true,
+      "stoppedFlag": false
+    },
+    "clickMove": {
+      "target": {
+        "x": 0.2,
+        "z": 19
+      },
+      "screen": {
+        "x": 697,
+        "y": 622
+      },
+      "player": {
+        "x": 0.12,
+        "z": 19.07
+      },
+      "distance": 0.11
+    },
+    "bridge": {
+      "teleport": {
+        "x": -26.3,
+        "z": -8.4
+      },
+      "player": {
+        "x": -26.3,
+        "y": 0.72,
+        "z": -8.4,
+        "dir": "up",
+        "step": 0,
+        "moving": false
+      }
+    },
+    "resize": {
+      "inner": [
+        1280,
+        720
+      ],
+      "canvas": [
+        1126,
+        633
+      ],
+      "ratioOk": true
+    }
+  },
+  "checks": {
+    "noErrors": true,
+    "ready": true,
+    "loaderHidden": true,
+    "selfContained": true,
+    "noExternalRequests": true,
+    "dayMode": true,
+    "dayFullView": true,
+    "fpsDay": true,
+    "fpsDrag": true,
+    "fpsNight": true,
+    "dragOrbit": true,
+    "wheelZoom": true,
+    "resetView": true,
+    "wasdMove": true,
+    "clickMove": true,
+    "bridgeWalk": true,
+    "nightMode": true,
+    "selectiveBloom": true,
+    "backToDay": true,
+    "resizeOk": true
+  },
+  "selfContained": true,
+  "network": {
+    "totalRequests": 1,
+    "externalRequests": []
+  },
+  "final": {
+    "ready": true,
+    "fps": 44.36119873817027,
+    "emaFps": 56.10746616329932,
+    "frames": 1823,
+    "elapsed": 36.47369999999982,
+    "dpr": 0.88,
+    "qualityScale": 0.88,
+    "night": 0,
+    "nightTarget": 0,
+    "mode": "day",
+    "player": {
+      "x": 4.6,
+      "y": 0,
+      "z": -6.6,
+      "dir": "up",
+      "step": 0,
+      "moving": false
+    },
+    "camera": {
+      "az": -0.019258374467469395,
+      "polar": 1.0199999999999998,
+      "radius": 157.99999999999994,
+      "x": -1.9946537593419362,
+      "y": 85.09182029776063,
+      "z": 130.54810154788981
+    },
+    "drawCalls": 288,
+    "triangles": 1002,
+    "textures": 90,
+    "geometries": 99,
+    "bridge": {
+      "x": -26.3,
+      "z": -8.4
+    },
+    "billboards": 138,
+    "halos": 17,
+    "fireflies": 24
+  },
+  "shots": {
+    "day": "C:\\Users\\moon-\\Documents\\字节跳动\\桃源里\\preview\\day.png",
+    "courtyard": "C:\\Users\\moon-\\Documents\\字节跳动\\桃源里\\preview\\courtyard.png",
+    "night": "C:\\Users\\moon-\\Documents\\字节跳动\\桃源里\\preview\\night.png"
+  },
+  "errors": [],
+  "warnings": [],
+  "consoleTail": []
+}

@@ -1,0 +1,45 @@
+# Deep Blue
+
+个人互动创意作品统一发布库。每个作品在仓库中拥有独立子目录、独立可运行入口与完整工程源码，统一通过 GitHub Pages 在线运行。
+
+**在线主页：** https://moonstar-walker.github.io/Deep-Blue/
+
+## 在线作品
+
+| 作品 | 简介 | 在线运行 | 源码目录 |
+| --- | --- | --- | --- |
+| **云岚飞瀑** · Cloudveil Falls | Three.js 体素自然景观：雪峰、双叠瀑布、穿云流动，晨曦 / 暮色 / 月汐三套光影 | https://moonstar-walker.github.io/Deep-Blue/yunlan-feipu/ | [`yunlan-feipu/source/`](yunlan-feipu/source/) |
+| **桃源里** · Taoyuanli | 《桃花源记》主题 HD-2D 微缩盒景：Canvas 程序化像素贴图、SSAO、移轴景深、选择性 Bloom、昼夜与漫步 | https://moonstar-walker.github.io/Deep-Blue/taoyuanli/ | [`taoyuanli/source/`](taoyuanli/source/) |
+
+## 仓库结构
+
+```text
+Deep-Blue/
+├─ index.html                 # Deep Blue 作品主页
+├─ assets/                    # 主页使用的预览图（压缩 JPG）
+├─ yunlan-feipu/
+│  ├─ index.html              # 云岚飞瀑 · 可直接运行的独立单文件
+│  ├─ README.md               # 作品说明与在线地址
+│  └─ source/                 # 完整 Vite + Three.js 工程源码、构建与验收脚本
+└─ taoyuanli/
+   ├─ index.html              # 桃源里 · 可直接运行的独立单文件
+   ├─ README.md               # 作品说明与在线地址
+   └─ source/                 # 完整 Vite + Three.js 工程源码、构建与验收脚本
+```
+
+## 发布约定
+
+- 所有新作品统一发布到本仓库，作品入口为 `https://moonstar-walker.github.io/Deep-Blue/<slug>/`。
+- 每个作品目录包含可直接运行的 `index.html`，源码置于 `source/`（不提交 `node_modules` 与 `dist`）。
+- 新增作品后同步更新根目录 `index.html` 的作品卡片与本 README 的在线作品表。
+
+## 本地预览
+
+```powershell
+git clone https://github.com/Moonstar-walker/Deep-Blue.git
+cd Deep-Blue
+python -m http.server 8080
+# 打开 http://localhost:8080/
+```
+
+各作品源码的安装、运行、构建与验收命令见对应 `source/README.md`。
