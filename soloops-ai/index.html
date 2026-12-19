@@ -1,0 +1,1320 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoloOps AI · 动态路演｜一个人的公司，也能有一支 AI 团队</title>
+<style>
+/* ============================================================
+   SoloOps AI · 动态路演 PPT
+   画布：1920 × 1080（16:9），整页自动缩放适配屏幕
+   操作：← → / 空格 翻页 · F 全屏 · P 自动播放 · N 讲稿
+   ============================================================ */
+:root{
+  --paper:#F4EFE3; --paper-2:#EAE2D2; --paper-3:#DFD5C2;
+  --line:#D3CABA; --line-2:#C3B8A3;
+  --ink:#14171A; --ink-2:#3C403B; --muted:#5E625C; --soft:#A7B0A6; --soft-2:#8D978C;
+  --brick:#B93C1B; --orange:#F07144;
+  --dark:#111815; --dark-2:#18201B;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --pad-x:96px;
+  --ease:cubic-bezier(.2,.75,.22,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;background:#0b0e0c;}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+img,svg{display:block;}
+button{font:inherit;}
+
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;transform-origin:50% 50%;background:var(--paper);overflow:hidden;}
+
+/* ---------- 幻灯片容器与转场 ---------- */
+.slide{position:absolute;inset:0;overflow:hidden;background-color:var(--paper);color:var(--ink);
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(26px) scale(.996);
+  transition:opacity .55s ease, transform .7s var(--ease), visibility 0s linear .7s;}
+.slide.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:none;z-index:2;transition:opacity .55s ease, transform .7s var(--ease);}
+.slide.is-leaving{opacity:0;visibility:visible;pointer-events:none;transform:translateY(-26px) scale(.994);z-index:1;transition:opacity .5s ease, transform .6s var(--ease), visibility 0s linear .6s;}
+.slide.dark{background-color:var(--dark);color:var(--paper);}
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(20,23,26,.032) 1px,transparent 1px),linear-gradient(90deg,rgba(20,23,26,.032) 1px,transparent 1px);
+  background-size:96px 96px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 42%,#000 25%,transparent 92%);
+  mask-image:radial-gradient(ellipse 90% 80% at 50% 42%,#000 25%,transparent 92%);}
+.slide.dark::before{background-image:linear-gradient(rgba(244,239,227,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(244,239,227,.035) 1px,transparent 1px);}
+.frame{position:absolute;inset:0;z-index:1;padding:58px var(--pad-x) 40px;display:flex;flex-direction:column;}
+
+/* ---------- 通用进入动画 ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .8s var(--ease);transition-delay:var(--d,0s);}
+.is-active .rv{opacity:1;transform:none;}
+.rvx{transform:scaleX(0);transform-origin:left center;transition:transform .95s var(--ease);transition-delay:var(--d,0s);}
+.is-active .rvx{transform:scaleX(1);}
+.mask{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em;}
+.mask>span{display:block;transform:translateY(112%);transition:transform .95s var(--ease);transition-delay:var(--d,0s);}
+.is-active .mask>span{transform:none;}
+.slide:not(.is-active) .rv,.slide:not(.is-active) .rvx{transition:none;}
+.slide:not(.is-active) .mask>span{transition:none;}
+.pop{opacity:0;transform:scale(.86);transition:opacity .55s ease, transform .7s var(--ease);transition-delay:var(--d,0s);}
+.is-active .pop{opacity:1;transform:none;}
+.slide:not(.is-active) .pop{transition:none;}
+
+/* ---------- 页眉 / 页脚 ---------- */
+.toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;}
+.kicker{display:flex;align-items:baseline;gap:14px;font-size:22px;font-weight:600;letter-spacing:.15em;color:var(--brick);}
+.kicker .knum{font-family:var(--serif);font-weight:900;font-size:27px;letter-spacing:.03em;}
+.kicker .ksep{opacity:.55;font-weight:400;}
+.kicker .en{font-size:15px;letter-spacing:.22em;opacity:.75;font-weight:600;}
+.pageno{font-size:19px;font-weight:500;letter-spacing:.16em;color:var(--muted);padding-top:6px;white-space:nowrap;}
+.dark .pageno{color:var(--soft);}
+.title{font-family:var(--serif);font-weight:700;font-size:62px;line-height:1.26;letter-spacing:.004em;margin-top:18px;}
+.dark .title{color:var(--paper);}
+.rule{height:2px;background:var(--ink);opacity:.88;margin-top:22px;transform-origin:left center;}
+.dark .rule{background:var(--paper);opacity:.8;}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;font-size:17.5px;line-height:1.5;color:var(--muted);letter-spacing:.01em;padding-top:14px;}
+.dark .foot{color:var(--soft);}
+.sub-label{font-size:20px;font-weight:700;letter-spacing:.16em;color:var(--brick);}
+.dark .sub-label{color:var(--orange);}
+.brick{color:var(--brick);} .orange{color:var(--orange);} .serif{font-family:var(--serif);}
+.tag-new{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border:1.5px solid var(--brick);color:var(--brick);border-radius:999px;font-size:17px;font-weight:700;letter-spacing:.14em;}
+
+/* ---------- 01 封面 ---------- */
+.s-cover .cover-left{position:absolute;left:var(--pad-x);top:58px;bottom:48px;width:1240px;display:flex;flex-direction:column;justify-content:space-between;z-index:2;}
+.cover-eyebrow{font-size:23px;letter-spacing:.06em;color:var(--soft);}
+.cover-tag{margin-top:42px;font-size:25px;font-weight:700;letter-spacing:.16em;color:var(--orange);}
+.cover-h{margin-top:16px;font-family:var(--serif);font-weight:900;font-size:124px;line-height:1.16;letter-spacing:.01em;color:var(--paper);}
+.cover-h em{font-style:normal;color:var(--orange);}
+.cover-bottom .crule{height:2px;background:rgba(244,239,227,.38);margin-bottom:20px;}
+.cover-bottom p{font-size:22px;color:var(--soft);letter-spacing:.03em;}
+.cover-panel{position:absolute;right:0;top:0;width:452px;height:100%;background:#171d19;border-left:1px solid rgba(244,239,227,.14);z-index:2;overflow:hidden;}
+.cover-panel .cp-inner{position:absolute;inset:0;padding:58px 54px 46px;display:flex;flex-direction:column;justify-content:space-between;z-index:3;}
+.cover-panel .cp-top{display:flex;justify-content:space-between;align-items:center;font-size:20px;letter-spacing:.16em;color:var(--soft);}
+.cover-panel .cp-mid{position:relative;padding-left:2px;}
+.cover-panel .cp-brand{font-family:var(--serif);font-weight:900;font-size:86px;line-height:1.02;letter-spacing:-.01em;color:var(--paper);}
+.cover-panel .cp-brand span{display:block;}
+.cover-panel .cp-sub{margin-top:22px;font-size:22px;font-weight:600;letter-spacing:.04em;color:var(--paper);}
+.cover-panel .cp-bot{font-size:19px;letter-spacing:.08em;color:var(--soft);display:flex;justify-content:space-between;align-items:center;}
+.seal{position:absolute;left:50%;top:50%;width:430px;height:430px;margin:-215px 0 0 -215px;z-index:1;opacity:.9;}
+.seal svg{width:100%;height:100%;animation:spin 64s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ---------- 02 痛点 ---------- */
+.pain-grid{display:grid;grid-template-columns:730px 1fr;gap:72px;margin-top:26px;flex:1;min-height:0;align-items:center;}
+.pain-photo .ph{width:730px;height:456px;overflow:hidden;border:1px solid rgba(20,23,26,.26);background:#222;}
+.pain-photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 14s ease-out;}
+.is-active .pain-photo img{transform:scale(1.0);}
+.pain-photo figcaption{margin-top:13px;font-size:17px;color:var(--muted);}
+.pain-item{display:grid;grid-template-columns:72px 1fr;gap:6px;padding:13px 0;border-top:1px solid var(--line);}
+.pain-item:first-child{border-top:none;padding-top:0;}
+.pain-item .n{font-family:var(--serif);font-weight:900;font-size:44px;line-height:1;color:var(--brick);padding-top:5px;}
+.pain-item h3{font-size:27px;font-weight:700;letter-spacing:.01em;}
+.pain-item p{margin-top:6px;font-size:19.5px;line-height:1.55;color:var(--muted);}
+.pain-quote{margin-top:8px;padding-top:16px;border-top:2px solid var(--ink);font-family:var(--serif);font-weight:700;font-size:27px;line-height:1.42;}
+
+/* ---------- 03 机会 ---------- */
+.opp-grid{display:grid;grid-template-columns:600px 1fr;gap:80px;margin-top:30px;flex:1;align-items:center;}
+.opp-num{font-family:var(--serif);font-weight:900;font-size:252px;line-height:.86;letter-spacing:-.02em;color:var(--orange);white-space:nowrap;}
+.opp-unit{margin-top:6px;font-size:29px;font-weight:700;}
+.opp-sub{margin-top:6px;font-size:20px;color:var(--soft);}
+.opp-p{margin-top:28px;font-size:22.5px;line-height:1.65;max-width:540px;color:var(--paper);}
+.opp-src{margin-top:14px;font-size:16.5px;color:var(--soft);}
+.policy{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:10px 0 11px;border-top:1px solid rgba(244,239,227,.22);}
+.policy .pn{font-family:var(--serif);font-weight:900;font-size:28px;color:var(--orange);line-height:1.2;}
+.policy h3{font-size:24px;font-weight:700;line-height:1.3;}
+.policy p{margin-top:4px;font-size:18.5px;line-height:1.5;color:var(--soft);}
+.opp-quote{margin-top:10px;padding-left:20px;border-left:4px solid var(--orange);font-family:var(--serif);font-size:25px;line-height:1.42;color:var(--paper);}
+
+/* ---------- 04 方案 ---------- */
+.sol-grid{display:grid;grid-template-columns:1fr 1.06fr;gap:70px;margin-top:22px;flex:1;min-height:0;align-items:center;}
+.emp{display:grid;grid-template-columns:62px 1fr;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);}
+.emp .av{width:54px;height:54px;border-radius:50%;background:var(--paper-2);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:25px;color:var(--brick);}
+.emp h3{font-size:26px;font-weight:700;}
+.emp h3 span{font-size:17px;font-weight:500;color:var(--muted);margin-left:10px;letter-spacing:.02em;}
+.emp p{margin-top:3px;font-size:18.5px;color:var(--muted);}
+.pipe{position:relative;}
+.pipe-step{display:grid;grid-template-columns:50px 1fr;gap:10px;padding:9px 0;opacity:.22;transform:translateX(12px);transition:opacity .5s ease, transform .55s var(--ease);}
+.pipe-step.on{opacity:1;transform:none;}
+.pipe-step .pn{font-family:var(--serif);font-weight:900;font-size:24px;color:var(--brick);line-height:1.4;}
+.pipe-step h4{font-size:24px;font-weight:700;line-height:1.3;}
+.pipe-step p{margin-top:2px;font-size:17.5px;color:var(--muted);line-height:1.45;}
+.pipe-rail{position:absolute;left:23px;top:40px;bottom:22px;width:2px;background:var(--line);transform-origin:top;transform:scaleY(0);transition:transform 2.4s linear .3s;}
+.is-active .pipe-rail{transform:scaleY(1);}
+.slide:not(.is-active) .pipe-rail{transition:none;}
+
+/* ---------- 05 产品实证 ---------- */
+.proof-grid{display:grid;grid-template-columns:690px 1fr;gap:60px;margin-top:24px;flex:1;min-height:0;}
+.quote-box{background:var(--paper-2);border-left:6px solid var(--brick);padding:20px 28px 22px;}
+.quote-box .ql{font-size:16px;letter-spacing:.16em;color:var(--muted);font-weight:700;}
+.quote-box .qtext{margin-top:8px;font-family:var(--serif);font-weight:700;font-size:29px;line-height:1.44;min-height:2.9em;}
+.caret{display:inline-block;width:3px;height:.92em;background:var(--brick);margin-left:3px;vertical-align:-.08em;animation:blink 1s steps(1) infinite;}
+@keyframes blink{50%{opacity:0;}}
+.proof-item{display:grid;grid-template-columns:56px 1fr;gap:8px;padding:13px 0;border-bottom:1px solid var(--line);}
+.proof-item .n{font-family:var(--serif);font-weight:900;font-size:32px;color:var(--brick);line-height:1.25;}
+.proof-item h3{font-size:23px;font-weight:700;}
+.proof-item p{margin-top:4px;font-size:18.5px;line-height:1.5;color:var(--muted);}
+.shot{display:flex;flex-direction:column;width:860px;margin-left:auto;}
+.shot-frame{border:1px solid rgba(20,23,26,.34);background:#fff;box-shadow:0 22px 50px rgba(20,23,26,.14);}
+.shot-bar{display:flex;align-items:center;gap:12px;height:42px;padding:0 16px;background:#EFEADD;border-bottom:1px solid var(--line);}
+.shot-bar i{width:10px;height:10px;border-radius:50%;background:var(--line-2);display:block;}
+.shot-url{margin-left:10px;font-size:14px;letter-spacing:.06em;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 14px;}
+.shot-frame img{width:100%;height:auto;display:block;}
+.shot-cap{margin-top:12px;font-size:16.5px;line-height:1.55;color:var(--muted);}
+.shot-cap b{color:var(--ink-2);font-weight:700;}
+
+/* ---------- 06 应用联动 ---------- */
+.link-sub{margin-top:16px;font-size:21.5px;line-height:1.6;color:var(--muted);max-width:1560px;}
+.apps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:22px;}
+.app{position:relative;background:rgba(20,23,26,.045);border:1px solid var(--line);padding:24px 22px 20px;min-height:272px;display:flex;flex-direction:column;}
+.app .tok{width:56px;height:56px;border-radius:12px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:23px;}
+.app:nth-child(2) .tok{background:#2E6B4F;}
+.app:nth-child(3) .tok{background:#215B8A;}
+.app:nth-child(4) .tok{background:#16427D;}
+.app:nth-child(5) .tok{background:#2F5FD0;}
+.app h3{margin-top:18px;font-size:27px;font-weight:700;line-height:1.22;}
+.app .cat{margin-top:5px;font-size:15.5px;font-weight:700;letter-spacing:.08em;color:var(--brick);}
+.app p{margin-top:10px;font-size:19px;line-height:1.55;color:var(--muted);}
+.scenes{margin-top:20px;border-top:1px solid var(--line);padding-top:14px;display:flex;gap:14px;align-items:center;}
+.scenes .sl{flex:none;font-size:17px;font-weight:700;letter-spacing:.12em;color:var(--brick);}
+.scenes .srow{display:flex;flex-wrap:wrap;gap:8px 0;font-size:17.5px;color:var(--ink-2);}
+.scenes .sc{white-space:nowrap;}
+.scenes .arr{margin:0 12px;color:var(--brick);}
+.link-note{margin-top:10px;font-size:17px;color:var(--muted);}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;}
+.ba-col{border:1px solid var(--line);padding:13px 20px;display:flex;align-items:center;gap:16px;}
+.ba-tag{flex:none;font-size:15px;font-weight:700;letter-spacing:.12em;padding:4px 12px;border:1px solid currentColor;border-radius:99px;}
+.ba-col.before .ba-tag,.ba-col.before .ba-txt{color:var(--muted);}
+.ba-col.after{border-color:var(--ink);background:rgba(185,60,27,.05);}
+.ba-col.after .ba-tag{color:var(--brick);}
+.ba-txt{font-size:19px;font-weight:600;letter-spacing:.01em;}
+
+/* ---------- 07 应用联动 · 流程 ---------- */
+.flow-grid{display:grid;grid-template-columns:760px 1fr;gap:64px;margin-top:20px;flex:1;min-height:0;align-items:center;}
+.flow-step{display:grid;grid-template-columns:60px 1fr;gap:16px;align-items:start;padding:12px 0;border-top:1px solid var(--line);}
+.flow-step .fc{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:22px;color:var(--ink);}
+.flow-step h3{font-size:26px;font-weight:700;line-height:1.3;}
+.flow-step p{margin-top:3px;font-size:18.5px;color:var(--muted);line-height:1.45;}
+.flow-step.on .fc{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.flow-step .fc{transition:background .4s ease, color .4s ease;}
+.boundary{margin-top:12px;background:var(--paper-2);padding:16px 22px 17px;}
+.boundary h4{font-size:16px;letter-spacing:.14em;color:var(--brick);font-weight:700;}
+.boundary p{margin-top:7px;font-size:17.5px;line-height:1.58;color:var(--ink-2);}
+.boundary .chips{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;}
+.boundary .chip{font-size:15.5px;padding:3px 12px;border:1px solid var(--line-2);color:var(--ink-2);border-radius:99px;background:rgba(255,255,255,.35);}
+.flow-shot .shot-frame img{width:100%;height:auto;}
+.flow-note{margin-top:10px;font-size:16.5px;line-height:1.55;color:var(--muted);}
+
+/* ---------- 08 技术 ---------- */
+.layers{margin-top:18px;}
+.layer{display:grid;grid-template-columns:232px 1fr;align-items:center;gap:18px;padding:16px 0;border-top:1px solid rgba(20,23,26,.24);}
+.layer:last-child{border-bottom:1px solid rgba(20,23,26,.24);}
+.layer h4{font-size:25px;font-weight:700;line-height:1.25;}
+.layer .en{font-size:12px;letter-spacing:.16em;color:var(--muted);font-weight:700;margin-top:2px;font-family:Arial,sans-serif;}
+.layer p{font-size:21px;line-height:1.45;color:var(--ink-2);}
+.stats5{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:34px;}
+.stat .num{font-family:var(--serif);font-weight:900;font-size:60px;line-height:1.05;color:var(--brick);white-space:nowrap;}
+.stat .num small{font-size:24px;font-weight:700;margin-left:4px;color:var(--ink);font-family:var(--sans);}
+.stat .sl{font-size:20px;font-weight:700;margin-top:4px;}
+.stat .sd{font-size:16px;color:var(--muted);margin-top:3px;line-height:1.45;}
+
+/* ---------- 09 竞争格局 ---------- */
+.cmp{width:100%;border-collapse:collapse;margin-top:20px;table-layout:fixed;}
+.cmp th,.cmp td{text-align:left;vertical-align:middle;padding:19px 14px;border-bottom:1px solid var(--line);font-size:20px;font-weight:500;line-height:1.35;}
+.cmp thead th{font-size:20px;font-weight:700;border-bottom:2px solid var(--ink);padding:12px 14px;}
+.cmp td:first-child,.cmp th:first-child{font-weight:700;color:var(--ink);}
+.cmp .cs{background:rgba(185,60,27,.08);color:var(--ink);font-weight:700;}
+.cmp thead .cs{background:var(--ink);color:var(--paper);}
+.cmp td.cs{position:relative;}
+.cmp .muted{color:var(--muted);}
+.cmp-note{margin-top:18px;padding-top:16px;border-top:2px solid var(--ink);font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.4;}
+
+/* ---------- 10 商业模式 ---------- */
+.bm-grid{display:grid;grid-template-columns:540px 1fr;gap:68px;margin-top:24px;flex:1;min-height:0;}
+.price-card{border:2px solid var(--ink);padding:26px 34px 22px;display:flex;flex-direction:column;}
+.price-card .pc-tag{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--brick);}
+.price-big{display:flex;align-items:baseline;gap:14px;margin-top:4px;}
+.price-big .yen{font-family:var(--serif);font-weight:900;font-size:70px;color:var(--ink);}
+.price-big .amt{font-family:var(--serif);font-weight:900;font-size:192px;line-height:1;letter-spacing:-.02em;}
+.price-big .per{font-size:26px;font-weight:600;color:var(--muted);}
+.price-card .pc-rule{height:1.5px;background:var(--ink);margin:14px 0 14px;}
+.price-card .pc-feat{font-size:23px;line-height:1.8;}
+.price-card .pc-note{margin-top:auto;font-size:15.5px;line-height:1.5;color:var(--muted);padding-top:14px;}
+.plan-head{font-size:18px;font-weight:700;letter-spacing:.14em;color:var(--brick);}
+.plan-row{display:grid;grid-template-columns:110px 184px 1fr;align-items:baseline;gap:8px;padding:15px 0;border-bottom:1px solid var(--line);}
+.plan-row .pl{font-size:21px;font-weight:700;}
+.plan-row .pv{font-family:var(--serif);font-weight:900;font-size:27px;color:var(--ink);}
+.plan-row .pd{font-size:18px;color:var(--muted);}
+.unit-box{margin-top:18px;background:var(--paper-2);padding:16px 24px 18px;}
+.unit-box .ut{font-size:16px;font-weight:700;letter-spacing:.12em;color:var(--muted);}
+.unit-eq{display:flex;align-items:baseline;gap:16px;margin-top:2px;font-family:var(--serif);font-weight:900;font-size:48px;line-height:1.3;}
+.unit-eq .op{font-size:30px;color:var(--muted);font-family:var(--sans);font-weight:400;}
+.unit-eq .lab{font-size:16px;font-family:var(--sans);font-weight:500;color:var(--muted);margin-left:6px;}
+.unit-eq .res{color:var(--brick);font-size:56px;}
+.unit-note{font-size:17px;color:var(--muted);margin-top:2px;}
+.unit-note b{color:var(--ink);}
+
+/* ---------- 11 落地计划 ---------- */
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:32px;}
+.tl .tl-line{position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line);transform-origin:left;}
+.tl-item{position:relative;padding-top:26px;}
+.tl-item::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--brick);box-shadow:0 0 0 4px var(--paper);}
+.tl-item .t-date{font-size:16px;font-weight:700;letter-spacing:.1em;color:var(--brick);}
+.tl-item h3{font-size:30px;font-weight:700;margin-top:2px;}
+.tl-item p{margin-top:5px;font-size:18.5px;line-height:1.5;color:var(--muted);max-width:360px;}
+.months{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px;}
+.month{border:1px solid var(--line);background:rgba(20,23,26,.035);padding:14px 22px 16px;}
+.month .ml{font-family:var(--serif);font-weight:900;font-size:26px;color:var(--brick);}
+.month p{margin-top:4px;font-size:18.5px;line-height:1.5;color:var(--ink-2);}
+.targets{margin-top:20px;border-top:2px solid var(--ink);padding-top:12px;}
+.targets .tg-head{font-size:17px;font-weight:700;letter-spacing:.12em;color:var(--muted);}
+.tg-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px;}
+.tg .tv{font-family:var(--serif);font-weight:900;font-size:44px;color:var(--ink);line-height:1.15;}
+.tg .tl2{font-size:17px;color:var(--muted);margin-top:2px;}
+
+/* ---------- 12 团队 ---------- */
+.team-grid{display:grid;grid-template-columns:1fr 470px;gap:64px;margin-top:22px;flex:1;min-height:0;}
+.team-left{align-self:center;}
+.member{display:grid;grid-template-columns:236px 1fr;gap:22px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line);}
+.member:first-child{border-top:1px solid var(--line);}
+.member .mn{display:flex;align-items:baseline;gap:12px;}
+.member .mn h3{font-family:var(--serif);font-weight:900;font-size:38px;}
+.member .mn span{font-size:15px;font-weight:700;letter-spacing:.1em;color:var(--brick);}
+.member .role{font-size:24px;font-weight:700;}
+.member .desc{margin-top:4px;font-size:18px;line-height:1.5;color:var(--muted);}
+.team-card{background:var(--ink);color:var(--paper);padding:32px 34px 28px;display:flex;flex-direction:column;}
+.team-card .tc-k{font-size:16px;letter-spacing:.18em;color:var(--orange);font-weight:700;}
+.team-card .tc-big{margin-top:14px;font-family:var(--serif);font-weight:900;font-size:46px;line-height:1.2;}
+.team-card .tc-rule{height:1.5px;background:rgba(244,239,227,.3);margin:18px 0 16px;}
+.team-card .tc-p{font-size:19.5px;line-height:1.6;color:#DDE4DA;}
+.team-card ul{list-style:none;margin-top:12px;}
+.team-card li{font-size:18px;line-height:1.55;color:#DDE4DA;padding-left:18px;position:relative;margin-top:6px;}
+.team-card li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--orange);}
+.team-card .tc-end{margin-top:auto;padding-top:18px;font-family:var(--serif);font-size:24px;font-weight:700;color:var(--orange);}
+
+/* ---------- 13 结尾 ---------- */
+.s-end .end-inner{position:absolute;left:var(--pad-x);top:0;bottom:0;width:1140px;display:flex;flex-direction:column;justify-content:center;z-index:2;}
+.end-k{font-size:21px;letter-spacing:.16em;color:var(--soft);}
+.end-h{margin-top:20px;font-family:var(--serif);font-weight:900;font-size:100px;line-height:1.2;color:var(--paper);}
+.end-h em{font-style:normal;color:var(--orange);}
+.end-sub{margin-top:24px;font-size:32px;font-weight:700;color:var(--paper);letter-spacing:.04em;}
+.end-rule{height:2px;background:rgba(244,239,227,.38);margin:34px 0 20px;width:880px;}
+.end-meta{font-size:21px;color:var(--soft);line-height:1.6;}
+.end-new{margin-top:18px;font-size:19px;color:var(--soft);letter-spacing:.02em;}
+.end-new b{color:var(--orange);font-weight:700;}
+.end-qr{position:absolute;right:96px;top:50%;transform:translateY(-50%);width:392px;z-index:2;}
+.qr-plate{background:var(--paper);padding:18px;border:2px solid var(--paper);}
+.qr-plate img{width:100%;height:auto;}
+.end-qr .q1{margin-top:18px;font-size:22px;font-weight:700;color:var(--paper);letter-spacing:.06em;}
+.end-qr .q2{margin-top:5px;font-size:16px;color:var(--soft);line-height:1.55;}
+.end-qr .q3{margin-top:12px;font-size:16.5px;color:var(--paper);word-break:break-all;line-height:1.55;}
+
+/* ---------- 序列显现 / 表格行 ---------- */
+.sq{opacity:0;transform:translateY(16px);transition:opacity .55s ease, transform .65s var(--ease);}
+.sq.on{opacity:1;transform:none;}
+.slide:not(.is-active) .sq{transition:none;}
+.policy{opacity:0;transform:translateY(18px);transition:opacity .55s ease, transform .65s var(--ease);}
+.policy.on{opacity:1;transform:none;}
+.slide:not(.is-active) .policy{transition:none;}
+.cmp tbody tr{opacity:0;transition:opacity .5s ease;}
+.is-active .cmp tbody tr{opacity:1;}
+.is-active .cmp tbody tr:nth-child(1){transition-delay:.30s}
+.is-active .cmp tbody tr:nth-child(2){transition-delay:.38s}
+.is-active .cmp tbody tr:nth-child(3){transition-delay:.46s}
+.is-active .cmp tbody tr:nth-child(4){transition-delay:.54s}
+.is-active .cmp tbody tr:nth-child(5){transition-delay:.62s}
+.is-active .cmp tbody tr:nth-child(6){transition-delay:.70s}
+.slide:not(.is-active) .cmp tbody tr{transition:none;}
+.unit-eq{align-items:center;}
+.unit-eq .u{display:flex;flex-direction:column;}
+.unit-eq .uv{font-family:var(--serif);font-weight:900;font-size:50px;line-height:1.05;}
+.unit-eq .ul{font-size:15.5px;font-family:var(--sans);font-weight:500;color:var(--muted);margin-top:3px;}
+.unit-eq .res .uv{color:var(--brick);font-size:56px;}
+.unit-eq .op{font-size:30px;color:var(--muted);}
+
+/* ---------- 05 · AI 员工轮盘（圆环切换） ---------- */
+.s-ring .ring-grid{display:grid;grid-template-columns:720px 1fr;gap:64px;margin-top:12px;flex:1;min-height:0;align-items:center;}
+.wheel-wrap{display:flex;flex-direction:column;align-items:center;}
+.wheel{position:relative;width:720px;height:720px;}
+.wheel-track{position:absolute;inset:0;}
+.wheel-track svg{width:100%;height:100%;}
+.wheel-faces{position:absolute;inset:0;}
+.s-ring .face{position:absolute;left:10px;top:10px;width:700px;height:700px;border-radius:50%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 190px, rgba(20,23,26,.055) 191px 192px, transparent 193px),
+    radial-gradient(circle at 50% 50%, transparent 0 262px, rgba(20,23,26,.045) 263px 264px, transparent 265px),
+    radial-gradient(circle at 50% 40%, rgba(255,255,255,.42), transparent 64%),
+    var(--tint);
+  opacity:0;transform:scale(.93);transition:opacity .5s ease, transform .85s var(--ease);}
+.s-ring[data-step="0"] .face.f0,.s-ring[data-step="1"] .face.f1,.s-ring[data-step="2"] .face.f2,.s-ring[data-step="3"] .face.f3{opacity:1;transform:none;}
+.slide:not(.is-active) .face{transition:none;}
+.face-idx{font-size:20px;font-weight:700;letter-spacing:.2em;color:var(--acc);}
+.face-idx span{opacity:.55;margin-left:4px;letter-spacing:.12em;}
+.face-char{font-family:var(--serif);font-weight:900;font-size:306px;line-height:1.02;color:var(--acc);margin-top:2px;}
+.face-name{margin-top:6px;font-size:26px;font-weight:700;letter-spacing:.24em;color:var(--ink);}
+.face-en{margin-top:6px;font-size:15px;font-weight:700;letter-spacing:.32em;color:var(--acc);}
+.wheel-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 26px rgba(20,23,26,.18));}
+.ring-rot{transform-origin:360px 360px;transform-box:view-box;transition:transform 1.05s cubic-bezier(.5,.05,.16,1);}
+.s-ring[data-step="1"] .ring-rot{transform:rotate(90deg);}
+.s-ring[data-step="2"] .ring-rot{transform:rotate(180deg);}
+.s-ring[data-step="3"] .ring-rot{transform:rotate(270deg);}
+.slide:not(.is-active) .ring-rot{transition:none;}
+.ring-shape{fill:var(--paper);stroke:rgba(20,23,26,.55);stroke-width:1.6;}
+.ring-line{fill:none;stroke:rgba(20,23,26,.15);stroke-width:1.3;stroke-dasharray:2 9;}
+.ring-dots{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px;height:26px;}
+.ring-dots .dot{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line-2);background:transparent;cursor:pointer;padding:0;transition:background .3s, border-color .3s, transform .3s;}
+.ring-dots .dot.on{background:var(--brick);border-color:var(--brick);transform:scale(1.18);}
+.ring-hint{margin-left:8px;font-size:17px;color:var(--muted);letter-spacing:.05em;}
+.ring-info{position:relative;height:560px;display:flex;align-items:center;}
+.emp-panel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(24px);transition:opacity .45s ease, transform .65s var(--ease);pointer-events:none;}
+.s-ring[data-step="0"] .emp-panel.p0,.s-ring[data-step="1"] .emp-panel.p1,.s-ring[data-step="2"] .emp-panel.p2,.s-ring[data-step="3"] .emp-panel.p3{opacity:1;transform:none;}
+.slide:not(.is-active) .emp-panel{transition:none;}
+.ep-top{display:flex;align-items:baseline;gap:10px;}
+.ep-idx{font-family:var(--serif);font-weight:900;font-size:42px;color:var(--acc);line-height:1;}
+.ep-of{font-size:19px;color:var(--muted);letter-spacing:.1em;}
+.ep-en{margin-left:14px;font-size:15px;letter-spacing:.26em;font-weight:700;color:var(--muted);}
+.ep-name{font-family:var(--serif);font-weight:900;font-size:92px;line-height:1.14;margin-top:8px;letter-spacing:.01em;}
+.ep-name em{font-style:normal;color:var(--acc);}
+.ep-tags{margin-top:4px;font-size:26px;font-weight:700;letter-spacing:.08em;color:var(--acc);}
+.ep-desc{margin-top:20px;font-size:27px;line-height:1.64;color:var(--ink-2);max-width:850px;}
+.ep-skills{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;}
+.ep-skills span{font-size:19px;padding:6px 18px;border:1px solid var(--line-2);border-radius:99px;color:var(--ink-2);background:rgba(255,255,255,.35);}
+.ep-task{margin-top:26px;background:var(--paper-2);border-left:6px solid var(--acc);padding:14px 24px 16px;max-width:850px;}
+.ep-task-label{display:block;font-size:15px;font-weight:700;letter-spacing:.16em;color:var(--muted);}
+.ep-task-text{display:block;margin-top:4px;font-family:var(--serif);font-weight:700;font-size:27px;line-height:1.45;}
+
+/* ---------- 产品实证 · 验证徽章 ---------- */
+.proof-badges{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;}
+.proof-badges span{font-size:17px;padding:7px 16px;border:1px solid var(--line-2);color:var(--ink-2);border-radius:99px;background:rgba(255,255,255,.35);}
+.proof-badges b{color:var(--brick);font-weight:700;}
+
+/* ---------- 商业模式 · 收入情景 ---------- */
+.bm-scen{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;}
+.bm-scen .sc-h{font-size:15px;font-weight:700;letter-spacing:.12em;color:var(--muted);}
+.bm-scen .sc-row{display:flex;align-items:baseline;gap:10px;font-size:19px;padding:4px 0;border-bottom:1px dashed var(--line);}
+.bm-scen .sc-l{width:44px;font-weight:700;color:var(--brick);}
+.bm-scen .sc-v{color:var(--ink-2);}
+.bm-scen .sc-r{margin-left:auto;font-family:var(--serif);font-weight:900;font-size:23px;color:var(--ink);}
+
+/* ---------- 水墨化开转场 ---------- */
+#ink{position:absolute;inset:0;z-index:80;pointer-events:none;opacity:0;color:#111815;}
+#ink.on{opacity:1;}
+#ink.fade{transition:opacity .62s ease;}
+#ink svg{width:100%;height:100%;}
+
+/* ---------- 播放器 UI ---------- */
+#progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(20,23,26,.08);z-index:60;}
+#progress i{display:block;height:100%;width:0;background:var(--brick);transition:width .6s var(--ease);}
+#hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;padding:7px 18px;border-radius:999px;background:rgba(12,16,14,.72);color:#EBE5D8;font:13px/1.4 var(--sans);letter-spacing:.04em;opacity:0;transition:opacity .5s ease;pointer-events:none;white-space:nowrap;}
+#hint.show{opacity:.9;}
+#autobadge{position:fixed;right:18px;top:18px;z-index:99;padding:5px 12px;border-radius:999px;background:rgba(185,60,27,.9);color:#fff;font:12px/1.4 var(--sans);letter-spacing:.08em;display:none;}
+body.recording #hint, body.recording #autobadge{display:none!important;}
+body.recording{cursor:none;}
+.notes-src{display:none;}
+#notes{position:fixed;left:0;right:0;bottom:0;z-index:98;background:rgba(12,16,14,.93);color:#EFE9DA;padding:18px 26px 22px;font:16px/1.65 var(--sans);display:none;}
+#notes.open{display:block;}
+#notes .nh{font-size:12px;letter-spacing:.2em;color:#F07144;margin-bottom:6px;}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- ============================================================ 01 · 封面 -->
+<section class="slide dark s-cover" data-dur="7">
+  <div class="cover-left">
+    <div>
+      <p class="cover-eyebrow rv" style="--d:.1s">上海市青年 OPC 创新创业大赛　·　方向一　AI 工具与基础技术</p>
+      <p class="cover-tag rv" style="--d:.22s">SoloOps AI 路演</p>
+      <h1 class="cover-h">
+        <span class="mask"><span style="--d:.34s">一个人的公司，</span></span>
+        <span class="mask"><span style="--d:.46s">也能有一支</span></span>
+        <span class="mask"><span style="--d:.58s"><em>AI 团队。</em></span></span>
+      </h1>
+    </div>
+    <div class="cover-bottom">
+      <div class="crule rvx" style="--d:.9s"></div>
+      <p class="rv" style="--d:1s">汇报人　刘秋宇（队长）　｜　团队　刘秋宇 · 秦蕾 · 周笑添</p>
+    </div>
+  </div>
+  <div class="cover-panel">
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 480 480">
+        <defs><path id="sealPath" d="M240,240 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0"/></defs>
+        <circle cx="240" cy="240" r="176" fill="none" stroke="rgba(244,239,227,.26)" stroke-width="1.5" stroke-dasharray="3 10"/>
+        <circle cx="240" cy="240" r="212" fill="none" stroke="rgba(244,239,227,.14)" stroke-width="1"/>
+        <text font-size="17.5" fill="rgba(244,239,227,.62)" letter-spacing="5.5"><textPath href="#sealPath">SOLOOPS AI · 单人公司智能经营操作系统 · OPC 2026 · SOLOOPS AI · </textPath></text>
+      </svg>
+    </div>
+    <div class="cp-inner">
+      <div class="cp-top rv" style="--d:.7s"><span>OPC · 2026</span><span>v1.2 演示版</span></div>
+      <div class="cp-mid">
+        <div class="cp-brand rv" style="--d:.8s"><span>SoloOps</span><span>AI</span></div>
+        <div class="cp-sub rv" style="--d:.95s">单人公司智能经营操作系统</div>
+      </div>
+      <div class="cp-bot rv" style="--d:1.05s"><span>2026.12 · 上海</span><span>SOLOOPS AI</span></div>
+    </div>
+  </div>
+  <aside class="notes-src">各位评委老师好，我们是 SoloOps AI。我们的题目是：一个人的公司，也能有一支 AI 团队。我们把获客、内容、客服、合同、记账这些经营环节，做成四位 AI 员工，让他们在一个工作台里协同，由人来审核决策。今年 12 月，产品 v1.2 还新增了应用联动：AI 生成的结果，可以一键送到 WPS、微信、飞书、腾讯会议和 QQ。</aside>
+</section>
+
+<!-- ============================================================ 02 · 痛点 -->
+<section class="slide s-pain" data-dur="9">
+  <div class="frame">
+    <div class="toprow">
+      <div class="kicker rv" style="--d:.05s"><span class="knum">01</span><span class="ksep">/</span><span>痛点</span></div>
+      <div class="pageno rv" style="--d:.05s">02 / 14</div>
+    </div>
+    <h2 class="title rv" style="--d:.12s">一个人开公司，时间被切成了很多份。</h2>
+    <div class="rule rvx" style="--d:.2s"></div>
+    <div class="pain-grid">
+      <figure class="pain-photo rv" style="--d:.3s">
+        <div class="ph"><img src="assets/pain.jpg" alt="深夜一个人在工作台前"></div>
+        <figcaption>示意图 · 深夜的一个人工位（AI 生成）</figcaption>
+      </figure>
+      <div class="pain-list">
+        <div class="pain-item rv" style="--d:.4s">
+          <span class="n">01</span>
+          <div><h3>一个人，六个岗位</h3><p>CEO、销售、客服、财务、法务、交付都得自己上，来回切换成本高。</p></div>
+        </div>
+        <div class="pain-item rv" style="--d:.5s">
+          <span class="n">02</span>
+          <div><h3>工具各管一段</h3><p>文案在写作工具，报价在文档，记账在表格，合同在网盘——任务在工具间来回搬运。</p></div>
+        </div>
+        <div class="pain-item rv" style="--d:.6s">
+          <span class="n">03</span>
+          <div><h3>请不起也养不起专业团队</h3><p>设计、财务、法务单次外包报价高；雇人又意味着固定成本与管理负担。</p></div>
+        </div>
+        <div class="pain-item rv" style="--d:.7s">
+          <span class="n">04</span>
+          <div><h3>合规与版权边界不清</h3><p>AI 内容怎么标识？客户数据能不能喂给模型？合同成果归谁？个体缺一份能照着做的清单。</p></div>
+        </div>
+        <blockquote class="pain-quote rv" style="--d:.8s">重复事务挤掉了判断时间，这是单人公司最大的隐性成本。</blockquote>
+      </div>
+    </div>
+    <div class="foot">
+      <span class="rv" style="--d:.85s">Source：团队用户访谈观察 · 2026.12　｜　图：AI 生成示意</span>
+    </div>
+  </div>
+  <aside class="notes-src">先说痛点。一个人开公司，看起来自由，其实是一个人扛六个岗位：CEO、销售、客服、财务、法务和交付。更麻烦的是工具各管一段，文案、报价、记账、合同散落在不同地方，任务在工具之间来回搬运。专业团队请不起也养不起，外包单次报价高、雇人又有固定成本。还有一条容易被忽略：合规与版权边界不清——AI 内容怎么标识、客户数据能不能喂给模型、合同成果归谁。最后被挤掉的，是真正值钱的判断时间。</aside>
+</section>
+
+<!-- ============================================================ 03 · 机会 -->
+<section class="slide dark s-opp" data-dur="11" data-enter="ink" data-ink="#111815">
+  <div class="frame">
+    <div class="toprow">
+      <div class="kicker rv" style="--d:.05s"><span class="knum">02</span><span class="ksep">/</span><span>机会</span></div>
+      <div class="pageno rv" style="--d:.05s">03 / 14</div>
+    </div>
+    <h2 class="title rv" style="--d:.12s">上海正在把「一个人的公司」当成城市机会。</h2>
+    <div class="rule rvx" style="--d:.2s"></div>
+    <div class="opp-grid">
+      <div class="opp-left">
+        <div class="opp-num"><span class="count" data-count="300" data-suffix="+" data-dur="1600">0+</span></div>
+        <div class="opp-unit rv" style="--d:.55s">个创业团队</div>
+        <div class="opp-sub rv" style="--d:.62s">入驻临港「零界魔方」</div>
+        <p class="opp-p rv" style="--d:.72s">截至 2026 年 6 月底，已有近千名创业者在这些社区里办公。</p>
+        <div class="opp-src rv" style="--d:.8s">数据来源：上海市国资委 2026-07-20</div>
+      </div>
+      <div class="opp-right" data-seq data-seq-delay="240" data-seq-start="480">
+        <div class="policy">
+          <span class="pn">01</span>
+          <div><h3>上海「十五五」规划：给 OPC 一个官方定义</h3><p>在 AI 赋能下，由个体独立完成从产品研发到市场投放的全链路闭环。</p></div>
+        </div>
+        <div class="policy">
+          <span class="pn">02</span>
+          <div><h3>临港「超级个体 288 行动」：降低创业固定成本</h3><p>「办公 + 居住」双零租金，「算力 + 语料」双供给；年销售首破 300 万 / 500 万元的团队按 5% 给予最高 50 万元一次性资助。</p></div>
+        </div>
+        <div class="policy">
+          <span class="pn">03</span>
+          <div><h3>真金白银补贴 AI 经营成本</h3><p>AI 账号订阅费、模型 API 调用费、语料购买费按 10% 补贴，最高 50 万元。</p></div>
+        </div>
+        <div class="policy">
+          <span class="pn">04</span>
+          <div><h3>徐汇发布 OPC 知识产权全链条实操指引</h3><p>全国首个聚焦「一人公司」的指引；徐汇、临港、杨浦、静安、闵行、浦东张江等形成多区矩阵。</p></div>
+        </div>
+        <div class="opp-quote">判断：OPC 已经从少数人的实验，变成可以被服务的规模市场。</div>
+      </div>
+    </div>
+    <div class="foot">
+      <span class="rv" style="--d:1s">Source：上海市国资委（2026-07-20、2026-06-03）；上海市人民政府（2026-04-26）｜公开信息整理 · 检索于 2026-12-15</span>
+    </div>
+  </div>
+  <aside class="notes-src">再看机会。上海已经在政策层面把「一个人的公司」——OPC，定义成一种新型创业形态。临港的「零界魔方」已入驻 300 多个创业团队、近千名创业者；「超级个体 288 行动」给出双零租金、双供给，年销售首破 300 万或 500 万的团队按 5% 给予最高 50 万元一次性资助，AI 订阅、API、语料费用再按 10% 最高补贴 50 万元；徐汇还发布了全国首个 OPC 知识产权全链条实操指引，多个区形成矩阵布局。我们的判断是：OPC 已经从少数人的实验，变成一个可以被服务的规模市场。</aside>
+</section>
+
+<!-- ============================================================ 04 · 方案 -->
+<section class="slide s-sol" data-dur="10" data-enter="ink" data-ink="#F4EFE3">
+  <div class="frame">
+    <div class="toprow">
+      <div class="kicker rv" style="--d:.05s"><span class="knum">03</span><span class="ksep">/</span><span>方案</span></div>
+      <div class="pageno rv" style="--d:.05s">04 / 14</div>
+    </div>
+    <h2 class="title rv" style="--d:.12s">给单人公司配 4 位 AI 员工，再加一条经营流水线。</h2>
+    <div class="rule rvx" style="--d:.2s"></div>
+    <div class="sol-grid">
+      <div>
+        <div class="sub-label rv" style="--d:.3s">4 位 AI 员工</div>
+        <div class="emp-list" style="margin-top:8px">
+          <div class="emp rv" style="--d:.38s"><div class="av">增</div><div><h3>增长官 Nova<span>内容 · 营销 · 获客</span></h3><p>选题、文案、获客动作</p></div></div>
+          <div class="emp rv" style="--d:.46s"><div class="av">客</div><div><h3>客服官 Echo<span>客户沟通 · 话术</span></h3><p>客户回复、FAQ 沉淀、跟进节奏</p></div></div>
+          <div class="emp rv" style="--d:.54s"><div class="av">财</div><div><h3>财务官 Ledger<span>报价 · 记账</span></h3><p>报价建议、经营快照、记账与现金流</p></div></div>
+          <div class="emp rv" style="--d:.62s"><div class="av">法</div><div><h3>法务官 Lex<span>合同 · 合规</span></h3><p>合同要点、合规自查、知识产权提示</p></div></div>
+        </div>
+      </div>
+      <div class="pipe">
+        <div class="sub-label rv" style="--d:.34s">一条 6 步经营流水线</div>
+        <div class="pipe-rail"></div>
+        <div class="pipe-list" data-seq data-seq-delay="340" data-seq-start="650" style="margin-top:6px;position:relative">
+          <div class="pipe-step"><span class="pn">01</span><div><h4>意图识别</h4><p>内容 / 客服 / 财务 / 法务，一句话可含多个意图</p></div></div>
+          <div class="pipe-step"><span class="pn">02</span><div><h4>任务规划</h4><p>一句话拆成带交付要求的子任务，最多 2 个并行</p></div></div>
+          <div class="pipe-step"><span class="pn">03</span><div><h4>分配 AI 员工</h4><p>按意图路由到角色智能体，带角色提示词</p></div></div>
+          <div class="pipe-step"><span class="pn">04</span><div><h4>工具与上下文</h4><p>账本快照 + 合规知识库 + 角色提示词</p></div></div>
+          <div class="pipe-step"><span class="pn">05</span><div><h4>生成结果</h4><p>云端大模型流式生成；限流自动换模型，失败降级规则引擎</p></div></div>
+          <div class="pipe-step"><span class="pn">06</span><div><h4>人工审核</h4><p>采纳 / 回滚 / 复制，结果与操作写入任务记录</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">
+      <span class="rv" style="--d:.9s">经营总览 · 指挥台 · 账本 · 合规与政策 · 应用联动 · 任务记录，收在同一条链路里</span>
+    </div>
+  </div>
+  <aside class="notes-src">我们的方案是：给单人公司配四位 AI 员工——增长官 Nova、客服官 Echo、财务官 Ledger、法务官 Lex，每一位都有明确的职责和技能标签。用户用一句人话下达任务，系统走一条六步经营流水线：意图识别、任务规划、分配 AI 员工、工具与上下文、生成结果、人工审核。经营总览、指挥台、账本、合规与政策、应用联动、任务记录，都收在这同一条链路里。</aside>
+</section>
+
+<!-- ============================================================ 05 · AI 员工轮盘（圆环切换） -->
+<section class="slide s-ring" data-dur="7" data-steps="4" data-durs="5.4,5.4,5.4,5.4" data-step="0">
+  <div class="frame">
+    <div class="toprow">
+      <div class="kicker rv" style="--d:.05s"><span class="knum">03</span><span class="ksep">/</span><span>方案 · AI 员工</span></div>
+      <div class="pageno rv" style="--d:.05s">05 / 14</div>
+    </div>
+    <h2 class="title rv" style="--d:.12s">转一下圆环，四位 AI 员工轮流上场。</h2>
+    <div class="rule rvx" style="--d:.2s"></div>
+    <div class="ring-grid">
+      <div class="wheel-wrap rv" style="--d:.34s">
+        <div class="wheel">
+          <div class="wheel-track" aria-hidden="true">
+            <svg viewBox="0 0 720 720">
+              <circle cx="360" cy="360" r="350" fill="none" stroke="#D3CABA" stroke-width="1.5" stroke-dasharray="2 12"/>
+              <circle cx="360" cy="360" r="356" fill="none" stroke="rgba(20,23,26,.12)" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="wheel-faces">
+            <div class="face f0" style="--acc:#B93C1B;--tint:#F0E1D3">
+              <span class="face-idx">01<span>/ 04</span></span>
+              <span class="face-char">增</span>
+              <span class="face-name">增长官</span>
+              <span class="face-en">NOVA</span>
+            </div>
+            <div class="face f1" style="--acc:#2F6E5B;--tint:#DDE8DE">
+              <span class="face-idx">02<span>/ 04</span></span>
+              <span class="face-char">客</span>
+              <span class="face-name">客服官</span>
+              <span class="face-en">ECHO</span>
+            </div>
+            <div class="face f2" style="--acc:#A9761C;--tint:#F1E7CD">
+              <span class="face-idx">03<span>/ 04</span></span>
+              <span class="face-char">财</span>
+              <span class="face-name">财务官</span>
+              <span class="face-en">LEDGER</span>
+            </div>
+            <div class="face f3" style="--acc:#3F4E7C;--tint:#E1E4EF">
+              <span class="face-idx">04<span>/ 04</span></span>
+              <span class="face-char">法</span>
+              <span class="face-name">法务官</span>
+              <span class="face-en">LEX</span>
+            </div>
+          </div>
+          <svg class="wheel-ring" viewBox="0 0 720 720" aria-hidden="true">
+            <g class="ring-rot">
+              <path class="ring-shape" d="M 607.5 607.5 A 350 350 0 1 1 607.5 112.5 L 517 203 A 222 222 0 1 0 517 517 Z"/>
+              <path class="ring-line" d="M 572.1 572.1 A 300 300 0 1 1 572.1 147.9"/>
+            </g>
+          </svg>
+        </div>
+        <div class="ring-dots">
+          <button class="dot on" data-step-to="0" aria-label="增长官 Nova"></button>
+          <button class="dot" data-step-to="1" aria-label="客服官 Echo"></button>
+          <button class="dot" data-step-to="2" aria-label="财务官 Ledger"></button>
+          <button class="dot" data-step-to="3" aria-label="法务官 Lex"></button>
+          <span class="ring-hint">→ 换一位</span>
+        </div>
+      </div>
+      <div class="ring-info">
+        <article class="emp-panel p0" style="--acc:#B93C1B">
+          <div class="ep-top"><span class="ep-idx">01</span><span class="ep-of">/ 04</span><span class="ep-en">GROWTH OFFICER</span></div>
+          <h3 class="ep-name">增长官 <em>Nova</em></h3>
+          <div class="ep-tags">内容 · 营销 · 获客</div>
+          <p class="ep-desc">把一句模糊的想法变成选题、文案和可立即执行的获客动作。</p>
+          <div class="ep-skills"><span>内容选题</span><span>推广文案</span><span>获客计划</span></div>
+          <div class="ep-task"><span class="ep-task-label">交给 TA 一句话</span><span class="ep-task-text">“规划本周内容，写 3 条推广文案”</span></div>
+        </article>
+        <article class="emp-panel p1" style="--acc:#2F6E5B">
+          <div class="ep-top"><span class="ep-idx">02</span><span class="ep-of">/ 04</span><span class="ep-en">CUSTOMER OFFICER</span></div>
+          <h3 class="ep-name">客服官 <em>Echo</em></h3>
+          <div class="ep-tags">客户沟通 · 话术 · 跟进</div>
+          <p class="ep-desc">把客户咨询与投诉变成专业、有温度的回复，并给出跟进节奏。</p>
+          <div class="ep-skills"><span>回复话术</span><span>FAQ 整理</span><span>跟进提醒</span></div>
+          <div class="ep-task"><span class="ep-task-label">交给 TA 一句话</span><span class="ep-task-text">“准备一份客户常见问题的回复话术”</span></div>
+        </article>
+        <article class="emp-panel p2" style="--acc:#A9761C">
+          <div class="ep-top"><span class="ep-idx">03</span><span class="ep-of">/ 04</span><span class="ep-en">FINANCE OFFICER</span></div>
+          <h3 class="ep-name">财务官 <em>Ledger</em></h3>
+          <div class="ep-tags">报价 · 记账 · 现金流</div>
+          <p class="ep-desc">看得懂账本，算得清利润：报价建议、经营快照、成本核算。</p>
+          <div class="ep-skills"><span>报价建议</span><span>经营快照</span><span>成本核算</span></div>
+          <div class="ep-task"><span class="ep-task-label">交给 TA 一句话</span><span class="ep-task-text">“做一份本月经营快照，并给我三条建议”</span></div>
+        </article>
+        <article class="emp-panel p3" style="--acc:#3F4E7C">
+          <div class="ep-top"><span class="ep-idx">04</span><span class="ep-of">/ 04</span><span class="ep-en">LEGAL OFFICER</span></div>
+          <h3 class="ep-name">法务官 <em>Lex</em></h3>
+          <div class="ep-tags">合同 · 合规 · 知识产权</div>
+          <p class="ep-desc">先把风险讲清楚，再谈合作：合同要点、合规自查、知识产权提示。</p>
+          <div class="ep-skills"><span>合同要点</span><span>合规自查</span><span>知识产权</span></div>
+          <div class="ep-task"><span class="ep-task-label">交给 TA 一句话</span><span class="ep-task-text">“帮我做一次 AI 内容合规自查”</span></div>
+        </article>
+      </div>
+    </div>
+    <div class="foot">
+      <span class="rv" style="--d:.9s">四位 AI 员工 · 各有职责边界与技能标签　｜　按 → 转动圆环，换一位上场</span>
+    </div>
+  </div>
+  <aside class="notes-src">这四位就是 SoloOps 的 AI 员工，转一下圆环换一位。增长官 Nova 把一句模糊的想法变成选题、文案和获客动作，常用指令是「规划本周内容，写 3 条推广文案」；客服官 Echo 把客户咨询与投诉变成有温度的回复和跟进节奏；财务官 Ledger 看得懂账本、算得清利润，能做报价建议和本月经营快照；法务官 Lex 先把合同、合规与知识产权的风险讲清楚，再谈合作。每位员工都有明确的职责边界与技能标签，你只需要用一句话把任务说清楚。</aside>
+</section>
+
+<!-- ============================================================ 06 · 产品实证 -->
+<section class="slide s-proof" data-dur="11">
+  <div class="frame">
+    <div class="toprow">
+      <div class="kicker rv" style="--d:.05s"><span class="knum">03</span><span class="ksep">/</span><span>方案 · 产品实证</span></div>
+      <div class="pageno rv" style="--d:.05s">06 / 14</div>
+    </div>
+    <h2 class="title rv" style="--d:.12s">一句话下达任务，实测约 6.8 秒拿到 2 份结果。</h2>
+    <div class="rule rvx" style="--d:.2s"></div>
+    <div class="proof-grid">
+      <div class="proof-left">
+        <div class="quote-box rv" style="--d:.3s">
+          <div class="ql">在演示版里输入</div>
+          <div class="qtext"><span class="typed" data-type="给新客户出一份报价，并准备一份服务合同">给新客户出一份报价，并准备一份服务合同</span><span class="caret"></span></div>
+        </div>
+        <div class="proof-item rv" style="--d:.5s">
+          <span class="n">01</span>
+          <div><h3>复合意图被拆开</h3><p>拆成「报价方案」与「合同与合规提示」两个子任务，分别派给财务官、法务官。</p></div>
+        </div>
+        <div class="proof-item rv" style="--d:.6s">
+          <span class="n">02</span>
+          <div><h3>结果带着经营上下文</h3><p>财务任务自动读取本月账本摘要（收入、支出、净利、利润率），不凭空编数。</p></div>
+        </div>
+        <div class="proof-item rv" style="--d:.7s">
+          <span class="n">03</span>
+          <div><h3>每条结果都能被审核</h3><p>标注「AI 生成 · 待审核」，支持复制、采纳或回滚，选择写入任务记录。</p></div>
+        </div>
+        <div class="proof-badges rv" style="--d:.78s">
+          <span><b>33 / 33</b> 前端交互测试</span>
+          <span><b>7 / 7</b> 云端端到端</span>
+          <span><b>15</b> 个可用模型</span>
+        </div>
+      </div>
+      <div class="shot">
+        <div class="shot-frame rv" style="--d:.42s">
+          <div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">soloops-ai.app.workbuddy.host</span></div>
+          <img src="assets/proof.jpg" alt="指挥台真实截图：财务官输出报价方案，待审核，底部可交付到 WPS、微信、飞书、腾讯会议、QQ">
+        </div>
+        <div class="shot-cap rv" style="--d:.66s"><b>真实截图 · 指挥台：</b>六步流水线完成后，财务官输出两档报价建议，法务官输出合同条款；结果标注「云端 AI 生成 · 待审核」，底部还能直接交付到 WPS、微信、飞书、腾讯会议、QQ。</div>
+      </div>
+    </div>
+    <div class="foot">
+      <span class="rv" style="--d:.9s">在线体验：soloops-ai.app.workbuddy.host（免登录）　｜　Source：演示版实测 · 2026-12　｜　实测条件：演示版 v1.2，默认 deepseek-v4-flash；耗时随模型负载波动</span>
+    </div>
+  </div>
+  <aside class="notes-src">这是产品实证。在演示版里输入一句「给新客户出一份报价，并准备一份服务合同」，复合意图被拆成两个子任务：报价方案派给财务官，合同与合规提示派给法务官。约 6.8 秒后两张结果卡出来，财务结果会自动读取本月账本摘要，不凭空编数；每条结果都带「AI 生成 · 待审核」，可以复制、采纳或回滚。大家注意截图底部：v1.2 新增了「交付到」一行，结果可以直接送进 WPS、微信、飞书、腾讯会议和 QQ。另外给一组实测数字：33 项前端交互测试全部通过，7 项云端端到端验证通过，接通 15 个可用模型。</aside>
+</section>
+
+<!-- ============================================================ 07 · 应用联动（新） -->
+<section class="slide s-link" data-dur="11">
+  <div class="frame">
+    <div class="toprow">
+      <div class="kicker rv" style="--d:.05s"><span class="knum">03</span><span class="ksep">/</span><span>方案 · 应用联动</span></div>
+      <div style="display:flex;align-items:center;gap:20px">
+        <span class="tag-new rv" style="--d:.1s">NEW · v1.2</span>
+        <span class="pageno rv" style="--d:.05s">07 / 14</span>
+      </div>
+    </div>
+    <h2 class="title rv" style="--d:.12s">AI 结果不只停在页面里，一键送进 5 类日常工具。</h2>
+    <div class="rule rvx" style="--d:.2s"></div>
+    <p class="link-sub rv" style="--d:.26s">把 AI 结果交付到日常工具：统一唤起 WPS、微信、飞书、腾讯会议与 QQ，覆盖文档处理、消息通知、会议协作与即时沟通。</p>
+    <div class="apps">
+      <div class="app rv" style="--d:.36s">
+        <div class="tok">W</div>
+        <h3>WPS / 金山文档</h3>
+        <div class="cat">文档处理</div>
+        <p>生成 Word 兼容 .doc 文档并唤起 WPS；也可改用金山文档网页版粘贴编辑。</p>
+      </div>
+      <div class="app rv" style="--d:.44s">
+        <div class="tok">微</div>
+        <h3>微信</h3>
+        <div class="cat">消息通知 · 协作沟通</div>
+        <p>复制通知或协作内容，通过系统协议唤起 PC 微信，在会话中粘贴发送。</p>
+      </div>
+      <div class="app rv" style="--d:.52s">
+        <div class="tok">会</div>
+        <h3>腾讯会议</h3>
+        <div class="cat">视频会议 · 会议邀请</div>
+        <p>复制会议邀请或议程内容并唤起；填写会议号可直达入会。</p>
+      </div>
+      <div class="app rv" style="--d:.6s">
+        <div class="tok">Q</div>
+        <h3>QQ</h3>
+        <div class="cat">即时消息 · 协作沟通</div>
+        <p>复制消息或协作内容并唤起 QQ；填写 QQ 号 / 群号直达会话。</p>
+      </div>
+      <div class="app rv" style="--d:.68s">
+        <div class="tok">飞</div>
+        <h3>飞书</h3>
+        <div class="cat">消息通知 · 协作沟通</div>
+        <p>通过飞书官方 AppLink 唤起客户端或打开网页引导页，粘贴到会话完成协作。</p>
+      </div>
+    </div>
+    <div class="scenes rv" style="--d:.82s">
+      <span class="sl">一键联动场景</span>
+      <div class="srow">
+        <span class="sc">用 WPS 打开报价草稿</span><span class="arr">→</span><span class="sc">把本月经营快报发到微信</span><span class="arr">→</span><span class="sc">在飞书发起项目协作</span><span class="arr">→</span><span class="sc">用腾讯会议发起周会邀请</span><span class="arr">→</span><span class="sc">把进度通知发到 QQ</span>
+      </div>
+    </div>
+    <p class="link-note rv" style="--d:.92s">在结果卡里，也可以把任意一条 AI 结果直接交付到 WPS、微信、飞书、腾讯会议或 QQ。　下一步：接入微信 / 飞书机器人入口。</p>
+    <div class="ba rv" style="--d:1s">
+      <div class="ba-col before"><span class="ba-tag">以前</span><span class="ba-txt">复制结果 → 找到应用 → 打开 → 粘贴 → 发送</span></div>
+      <div class="ba-col after"><span class="ba-tag">现在</span><span class="ba-txt">点「交付到」→ 权限校验 → 准备内容 → 唤起应用 → 确认 / 降级</span></div>
+    </div>
+    <div class="foot">
+      <span class="rv" style="--d:1s">Source：SoloOps AI 演示版 v1.2 · 应用联动</span>
+    </div>
+  </div>
+  <aside class="notes-src">这一页是 v1.2 最重要的更新：应用联动。以前 AI 生成完，用户还要自己复制、打开软件、粘贴；现在统一入口可以唤起五个日常工具：WPS 处理文档、微信发通知、腾讯会议发起邀请、QQ 发即时消息、飞书做协作。页面里也给了一键联动场景，比如「用 WPS 打开报价草稿」「把本月经营快报发到微信」。在结果卡里，任意一条 AI 结果都能直接交付出去。</aside>
+</section>
+
+<!-- ============================================================ 08 · 应用联动 · 统一流程 -->
+<section class="slide s-flow" data-dur="11">
+  <div class="frame">
+    <div class="toprow">
+      <div class="kicker rv" style="--d:.05s"><span class="knum">03</span><span class="ksep">/</span><span>方案 · 应用联动</span></div>
+      <div class="pageno rv" style="--d:.05s">08 / 14</div>
+    </div>
+    <h2 class="title rv" style="--d:.12s;font-size:58px">所有应用共用一套流程：先校验，再准备，能唤起，可降级。</h2>
+    <div class="rule rvx" style="--d:.2s"></div>
+    <div class="flow-grid">
+      <div class="flow-left">
+        <div data-seq data-seq-delay="320" data-seq-start="500">
+          <div class="flow-step sq"><span class="fc">①</span><div><h3>权限校验</h3><p>唤起授权 · 剪贴板权限 · 登录状态</p></div></div>
+          <div class="flow-step sq"><span class="fc">②</span><div><h3>准备内容</h3><p>复制正文 / 生成 Word 文档</p></div></div>
+          <div class="flow-step sq"><span class="fc">③</span><div><h3>唤起应用</h3><p>WPS · 微信 · 飞书 · 腾讯会议 · QQ</p></div></div>
+          <div class="flow-step sq"><span class="fc">④</span><div><h3>确认 / 降级</h3><p>我已完成 · 重试 · 网页版 · 下载</p></div></div>
+        </div>
+        <div class="boundary rv" style="--d:.75s">
+          <h4>浏览器安全边界</h4>
+          <p>网页不能直接代发消息或写入本机文档。SoloOps 会先复制内容或生成 .doc 文档，再唤起对应客户端；腾讯会议可填会议号直达入会，QQ 可填 QQ 号 / 群号直达会话。未安装、登录失效或唤起失败时，统一提供重试、复制、官网 / 网页版与下载入口。</p>
+          <div class="chips"><span class="chip">重试</span><span class="chip">复制</span><span class="chip">官网 / 网页版</span><span class="chip">下载</span><span class="chip">外联调用记录 · 可复盘</span></div>
+        </div>
+      </div>
+      <div class="flow-shot">
+        <div class="shot-frame rv" style="--d:.4s">
+          <div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">soloops-ai.app.workbuddy.host · 应用联动</span></div>
+          <img src="assets/bridge-top.jpg" alt="应用联动页面截图：统一唤起流程与 5 类应用卡片">
+        </div>
+        <div class="flow-note rv" style="--d:.62s"><b>真实截图 · 应用联动：</b>所有应用与场景共用同一套流程、权限校验与失败处理；每次校验、唤起与结果都会记入外联调用记录，仅保存在当前浏览器。</div>
+      </div>
+    </div>
+    <div class="foot">
+      <span class="rv" style="--d:.95s">Source：SoloOps AI 演示版 v1.2 · 应用联动页</span>
+    </div>
+  </div>
+  <aside class="notes-src">应用联动不是简单弹个链接。所有应用共用一套流程：先做权限校验——唤起授权、剪贴板权限、登录状态；再准备内容——复制正文或生成 Word 文档；然后唤起对应应用；最后确认或降级。因为浏览器有安全边界，网页不能直接代发消息、也不能写本机文档，所以我们的做法是「先复制内容或生成 .doc，再唤起客户端」；未安装、登录失效或唤起失败时，统一提供重试、复制、网页版和下载入口，并且每次唤起都留记录，方便复盘。</aside>
+</section>
+
+<!-- ============================================================ 09 · 技术架构 -->
+<section class="slide s-tech" data-dur="10">
+  <div class="frame">
+    <div class="toprow">
+      <div class="kicker rv" style="--d:.05s"><span class="knum">03</span><span class="ksep">/</span><span>方案 · 技术</span></div>
+      <div class="pageno rv" style="--d:.05s">09 / 14</div>
+    </div>
+    <h2 class="title rv" style="--d:.12s">双引擎、上下文、审核留痕，撑住「能交付」。</h2>
+    <div class="rule rvx" style="--d:.2s"></div>
+    <div class="layers">
+      <div class="layer sq" style="--d:0s"><div><h4>交互层</h4><div class="en">INTERACTION</div></div><p>经营总览 · 指挥台 · 智能体团队 · 经营账本 · 合规与政策 · 应用联动 · 任务记录</p></div>
+      <div class="layer sq"><div><h4>编排层</h4><div class="en">ORCHESTRATION</div></div><p>意图识别 → 任务规划 → 分配 AI 员工 → 工具与上下文 → 生成 → 人工审核</p></div>
+      <div class="layer sq"><div><h4>能力层</h4><div class="en">CAPABILITY</div></div><p>云端大模型（默认 deepseek-v4-flash · 15 个可用 · 限流自动切换）· 合规知识库 RAG · 经营账本上下文 · 本地规则引擎（兜底）· 应用联动（系统协议 / AppLink）</p></div>
+      <div class="layer sq"><div><h4>数据与治理</h4><div class="en">DATA + GOVERNANCE</div></div><p>浏览器本地存储 · 操作日志 · AI 生成标识 · 采纳 / 回滚记录 · 人工审核</p></div>
+    </div>
+    <div class="stats5">
+      <div class="stat rv" style="--d:.7s"><div class="num"><span class="count" data-count="6">6</span><small>步</small></div><div class="sl">经营流水线</div><div class="sd">从意图到人工审核，每一步可见。</div></div>
+      <div class="stat rv" style="--d:.78s"><div class="num"><span class="count" data-count="4">4</span><small>类</small></div><div class="sl">AI 员工角色</div><div class="sd">增长、客服、财务、法务全链路。</div></div>
+      <div class="stat rv" style="--d:.86s"><div class="num"><span class="count" data-count="2">2</span><small>套</small></div><div class="sl">生成引擎</div><div class="sd">云端大模型 + 本地规则引擎兜底。</div></div>
+      <div class="stat rv" style="--d:.94s"><div class="num"><span class="count" data-count="5">5</span><small>类</small></div><div class="sl">应用联动</div><div class="sd">WPS、微信、飞书、腾讯会议、QQ。</div></div>
+      <div class="stat rv" style="--d:1.02s"><div class="num"><span class="count" data-count="0">0</span><small>门槛</small></div><div class="sl">免登录体验</div><div class="sd">打开链接即可跑通完整任务。</div></div>
+    </div>
+    <div class="foot">
+      <span class="rv" style="--d:1.1s">Source：SoloOps AI 演示版架构 · 2026-12｜33/33 前端交互测试 · 7/7 云端端到端 · 15 个可用模型 · 双子任务约 6.8 秒 · 4 个静态文件</span>
+    </div>
+  </div>
+  <aside class="notes-src">技术上分四层：交互层是六个模块加应用联动；编排层就是那条六步流水线；能力层是云端大模型加合规知识库 RAG、账本上下文和本地规则引擎兜底，并且接入系统协议与 AppLink 来做应用联动；最底下是数据与治理：本地存储、操作日志、AI 标识、采纳与回滚记录。六个步骤、四类员工、两套引擎、五类应用联动、零门槛免登录——这些撑住了「能交付」。界面由 4 个静态文件组成；实测方面，33 项前端交互测试全部通过，7 项云端端到端验证通过，接通 15 个可用模型，双子任务约 6.8 秒。</aside>
+</section>
+
+<!-- ============================================================ 10 · 竞争格局 -->
+<section class="slide s-cmp" data-dur="11">
+  <div class="frame">
+    <div class="toprow">
+      <div class="kicker rv" style="--d:.05s"><span class="knum">04</span><span class="ksep">/</span><span>竞争格局</span></div>
+      <div class="pageno rv" style="--d:.05s">10 / 14</div>
+    </div>
+    <h2 class="title rv" style="--d:.12s">通用助手与垂直 SaaS 之间，缺的是经营编排。</h2>
+    <div class="rule rvx" style="--d:.2s"></div>
+    <table class="cmp">
+      <colgroup>
+        <col style="width:15%"><col style="width:16%"><col style="width:15%"><col style="width:15%"><col style="width:39%">
+      </colgroup>
+      <thead>
+        <tr class="rv" style="--d:.28s">
+          <th>对比维度</th><th>通用 AI 助手</th><th>垂直 SaaS</th><th>办公套件 AI</th><th class="cs">SoloOps AI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>覆盖经营角色</td><td class="muted">1 类</td><td class="muted">1–2 类</td><td class="muted">1 类</td><td class="cs">4 类（增长 / 客服 / 财务 / 法务）</td></tr>
+        <tr><td>任务编排</td><td class="muted">用户手工分步</td><td class="muted">固定流程</td><td class="muted">模板触发</td><td class="cs">6 步自动编排</td></tr>
+        <tr><td>合规支持</td><td class="muted">需自备资料</td><td class="muted">少量条款</td><td class="muted">依赖文档</td><td class="cs">4 类知识 + 6 项自查清单</td></tr>
+        <tr><td>审核与留痕</td><td class="muted">无</td><td class="muted">部分操作</td><td class="muted">部分记录</td><td class="cs">全量任务日志 + 采纳 / 回滚</td></tr>
+        <tr><td>应用交付</td><td class="muted">手动复制粘贴</td><td class="muted">仅站内</td><td class="muted">限自家套件</td><td class="cs">一键唤起 5 类常用应用</td></tr>
+        <tr><td>上手门槛</td><td class="muted">需写提示词</td><td class="muted">需迁移数据</td><td class="muted">绑定文档</td><td class="cs">0 登录，打开链接即用</td></tr>
+      </tbody>
+    </table>
+    <div class="cmp-note rv" style="--d:.8s">差异点：把「人—任务—结果—账本—合规—交付」收进同一条任务链；单点入口只覆盖其中一环。</div>
+    <div class="foot">
+      <span class="rv" style="--d:.9s">注：团队依据公开产品形态评估（2026-12），非第三方测评；数值为能力项计数，不代表竞品实际性能。</span>
+    </div>
+  </div>
+  <aside class="notes-src">把市面上的产品放到一张表里看：通用 AI 助手只覆盖一类角色，任务要用户自己分步；垂直 SaaS 是固定流程；办公套件 AI 绑定文档。它们各自解决一环。SoloOps 的差异是把人、任务、结果、账本、合规、交付收进同一条任务链：四类 AI 员工、六步自动编排、四类合规知识加六项自查、全量留痕，v1.2 还多了一行「应用交付」——一键唤起五类常用应用。</aside>
+</section>
+
+<!-- ============================================================ 11 · 商业模式 -->
+<section class="slide s-bm" data-dur="11">
+  <div class="frame">
+    <div class="toprow">
+      <div class="kicker rv" style="--d:.05s"><span class="knum">05</span><span class="ksep">/</span><span>商业模式</span></div>
+      <div class="pageno rv" style="--d:.05s">11 / 14</div>
+    </div>
+    <h2 class="title rv" style="--d:.12s">低价订阅 + 按次付费，单用户月毛利约 34 元。</h2>
+    <div class="rule rvx" style="--d:.2s"></div>
+    <div class="bm-grid">
+      <div class="price-card rv" style="--d:.3s">
+        <div class="pc-tag">专业版 · 月付</div>
+        <div class="price-big"><span class="yen">¥</span><span class="amt count" data-count="39" data-dur="1200">39</span><span class="per">/ 月</span></div>
+        <div class="pc-rule"></div>
+        <div class="pc-feat">
+          <div>不限任务次数*</div>
+          <div>行业模板与经营分析</div>
+          <div>优先模型与优先客服</div>
+        </div>
+        <div class="bm-scen">
+          <div class="sc-h">第 12 个月收入情景（假设）</div>
+          <div class="sc-row"><span class="sc-l">保守</span><span class="sc-v">100 人付费</span><span class="sc-r">MRR ¥3,900</span></div>
+          <div class="sc-row"><span class="sc-l">基准</span><span class="sc-v">500 人付费</span><span class="sc-r">MRR ¥21,000</span></div>
+          <div class="sc-row"><span class="sc-l">积极</span><span class="sc-v">2,000 人付费</span><span class="sc-r">MRR ¥90,000</span></div>
+        </div>
+        <div class="pc-note">* 公平使用原则；测试期拟定价格，按种子用户付费测试校准。</div>
+      </div>
+      <div class="bm-right">
+        <div class="plan-head rv" style="--d:.38s">测试期定价（拟定）</div>
+        <div class="plan-row rv" style="--d:.44s"><span class="pl">体验版</span><span class="pv">¥0</span><span class="pd">匿名限流 5 次/分钟 · 基础账本 · 合规自查</span></div>
+        <div class="plan-row rv" style="--d:.5s"><span class="pl">专业版</span><span class="pv">¥39 / 月</span><span class="pd">不限任务次数 · 模板 · 经营分析 · 优先支持</span></div>
+        <div class="plan-row rv" style="--d:.56s"><span class="pl">按次包</span><span class="pv">¥9.9 / 10 次</span><span class="pd">低频用户按需付费，不绑月费</span></div>
+        <div class="plan-row rv" style="--d:.62s"><span class="pl">模板包</span><span class="pv">¥19.9 起 / 套</span><span class="pd">设计 / 内容 / 咨询 / 电商场景工作流</span></div>
+        <div class="unit-box rv" style="--d:.7s">
+          <div class="ut">单位经济测算（专业版 · 假设）</div>
+          <div class="unit-eq">
+            <div class="u"><div class="uv">¥39</div><div class="ul">月收入</div></div>
+            <div class="op">−</div>
+            <div class="u"><div class="uv">¥5</div><div class="ul">模型约 ¥3 + 渠道约 ¥2</div></div>
+            <div class="op">=</div>
+            <div class="u res"><div class="uv">≈ ¥34</div><div class="ul">单用户月毛利 · 毛利率约 87%</div></div>
+          </div>
+        </div>
+        <div class="pc-note rv" style="--d:.78s;margin-top:14px">OPC 轻运营：3 人团队 + 4 位 AI 员工，无场地依赖；以上为测算假设，非收入承诺。</div>
+      </div>
+    </div>
+    <div class="foot">
+      <span class="rv" style="--d:.9s">Source：团队定价与收入情景测算（假设）· 2026-12｜价格与毛利以试点数据迭代</span>
+    </div>
+  </div>
+  <aside class="notes-src">商业模式很轻：体验版免费，免登录，匿名体验按 1 分钟最多 5 次任务限流；专业版 39 元一个月，不限任务次数；低频用户买 9.9 元 10 次的按次包；垂直场景卖模板包。按假设测算，专业版月收入 39 元，扣掉模型约 3 元和渠道约 2 元，单用户月毛利约 34 元，毛利率约 87%。第 12 个月三种情景：100 人付费月经常性收入约 3,900 元，500 人约 21,000 元，2,000 人约 90,000 元。三个人加四位 AI 员工，无场地依赖，是典型的 OPC 轻运营。以上均为假设，不是收入承诺。</aside>
+</section>
+
+<!-- ============================================================ 12 · 落地计划 -->
+<section class="slide s-road" data-dur="11">
+  <div class="frame">
+    <div class="toprow">
+      <div class="kicker rv" style="--d:.05s"><span class="knum">06</span><span class="ksep">/</span><span>落地计划</span></div>
+      <div class="pageno rv" style="--d:.05s">12 / 14</div>
+    </div>
+    <h2 class="title rv" style="--d:.12s">先做透一个 OPC 社区，再复制到更多场景。</h2>
+    <div class="rule rvx" style="--d:.2s"></div>
+    <div class="tl">
+      <div class="tl-line rvx" style="--d:.4s"></div>
+      <div class="tl-item rv" style="--d:.36s">
+        <div class="t-date">2026.12 · 已完成</div>
+        <h3>MVP 上线</h3>
+        <p>可运行 Web 应用（云端 AI 版 + Pages 备用版）、模型、账本合规、演示视频与开源仓库已就绪。</p>
+      </div>
+      <div class="tl-item rv" style="--d:.46s">
+        <div class="t-date">2027 Q1 · 计划</div>
+        <h3>内测</h3>
+        <p>账号与云端同步；模板市场 v1；邀请 50 名种子用户；搭建用户反馈看板。</p>
+      </div>
+      <div class="tl-item rv" style="--d:.56s">
+        <div class="t-date">2027 Q2 · 计划</div>
+        <h3>试点</h3>
+        <p>1–2 个 OPC 社区 / 高校试点；3 套行业模板；启动付费测试。</p>
+      </div>
+      <div class="tl-item rv" style="--d:.66s">
+        <div class="t-date">2027 H2 · 计划</div>
+        <h3>复制</h3>
+        <p>正式订阅版；3–5 个渠道合作；从上海社区走向更多城市。</p>
+      </div>
+    </div>
+    <div class="months">
+      <div class="month rv" style="--d:.76s"><div class="ml">第 1 月</div><p>上线账号与云端同步；20 场 1v1 访谈；确定 3 个最高频场景。</p></div>
+      <div class="month rv" style="--d:.84s"><div class="ml">第 2 月</div><p>发布 AI 内容合规自查免费工具；模板市场 v1；邀请 50 名种子用户。</p></div>
+      <div class="month rv" style="--d:.92s"><div class="ml">第 3 月</div><p>启动专业版与按次包付费试点；落地 1 个 OPC 社区 / 高校合作。</p></div>
+    </div>
+    <div class="targets rv" style="--d:.98s">
+      <div class="tg-head">试点期验证目标（待达成）</div>
+      <div class="tg-row">
+        <div class="tg"><div class="tv">≥60%</div><div class="tl2">首次任务完成率</div></div>
+        <div class="tg"><div class="tv">≥30%</div><div class="tl2">次周回访率</div></div>
+        <div class="tg"><div class="tv">≥50%</div><div class="tl2">AI 结果采纳率</div></div>
+        <div class="tg"><div class="tv">≥5%</div><div class="tl2">付费转化率</div></div>
+      </div>
+    </div>
+    <div class="foot">
+      <span class="rv" style="--d:1.05s">说明：2026.12 前为已完成事项；Q1–H2 为目标计划，验证指标为试点期目标、尚未达成。</span>
+    </div>
+  </div>
+  <aside class="notes-src">落地节奏按 V1.1 计划书：2026 年 12 月前，MVP 已经完成——可运行 Web 应用、云端模型、账本合规、任务记录、演示视频与开源仓库都已就绪，33 项交互测试和 7 项云端端到端验证全部通过。2027 年第一季度内测：账号与云端同步、模板市场 v1、邀请 50 名种子用户和反馈看板；第二季度在 1 到 2 个 OPC 社区或高校试点，3 套行业模板，启动专业版与按次包付费测试；下半年做订阅版、渠道合作和跨城市复制。前三个月的 90 天计划：第 1 月上线账号与云端同步、20 场 1v1 访谈；第 2 月发布 AI 内容合规自查免费工具和模板市场 v1；第 3 月启动付费试点并落地 1 个社区或高校合作。四个验证目标——首次任务完成率 60%、次周回访 30%、AI 结果采纳率 50%、付费转化 5%——是试点期目标，仍待达成。</aside>
+</section>
+
+<!-- ============================================================ 13 · 团队 -->
+<section class="slide s-team" data-dur="9">
+  <div class="frame">
+    <div class="toprow">
+      <div class="kicker rv" style="--d:.05s"><span class="knum">07</span><span class="ksep">/</span><span>团队</span></div>
+      <div class="pageno rv" style="--d:.05s">13 / 14</div>
+    </div>
+    <h2 class="title rv" style="--d:.12s">3 个人 + 4 位 AI 员工，先做自己的第一位客户。</h2>
+    <div class="rule rvx" style="--d:.2s"></div>
+    <div class="team-grid">
+      <div class="team-left">
+        <div class="member rv" style="--d:.3s">
+          <div class="mn"><h3>刘秋宇</h3><span>队长</span></div>
+          <div><div class="role">产品负责人</div><div class="desc">产品定义与交互 · 原型实现 · AI 能力接入与技术方案把关</div></div>
+        </div>
+        <div class="member rv" style="--d:.4s">
+          <div class="mn"><h3>秦蕾</h3><span>成员</span></div>
+          <div><div class="role">商业与市场负责人</div><div class="desc">市场调研与竞品分析 · 商业模式与财务测算 · 项目计划书</div></div>
+        </div>
+        <div class="member rv" style="--d:.5s">
+          <div class="mn"><h3>周笑添</h3><span>成员</span></div>
+          <div><div class="role">运营与视觉负责人</div><div class="desc">路演材料与演示视频 · 品牌视觉与内容运营 · 用户反馈跟进</div></div>
+        </div>
+        <p class="rv" style="--d:.62s;margin-top:18px;font-size:19px;color:var(--muted)">3 人团队，符合大赛「团队人数最多 3 人（含项目负责人）」要求。</p>
+      </div>
+      <div class="team-card rv" style="--d:.42s">
+        <div class="tc-k">我们也是 OPC 用户</div>
+        <div class="tc-big">3 个人<br>+ 4 位 AI 员工</div>
+        <div class="tc-rule"></div>
+        <p class="tc-p">用 SoloOps 管理自己的任务、内容与账本；AI 出初稿，人做判断。</p>
+        <ul>
+          <li>每周对齐一次，每日异步同步</li>
+          <li>上线前按清单做合规自查</li>
+          <li>33/33 项交互测试 · 7/7 项云端端到端通过</li>
+          <li>产品、商业、视觉各守一端</li>
+        </ul>
+        <div class="tc-end">产品，就是我们的第一位客户。</div>
+      </div>
+    </div>
+    <div class="foot">
+      <span class="rv" style="--d:.8s">团队信息与报名表一致；成员姓名、院校及联系方式以项目报名表为准。</span>
+    </div>
+  </div>
+  <aside class="notes-src">最后是团队。我们三个人：刘秋宇负责产品定义与交互、原型实现和技术把关；秦蕾负责市场调研、竞品分析、商业模式与财务测算；周笑添负责路演材料、演示视频和品牌视觉。我们只有三个人，但用四位 AI 员工补上增长、客服、财务和法务的能力。我们自己就是 OPC 用户——产品，就是我们的第一位客户。</aside>
+</section>
+
+<!-- ============================================================ 14 · 结尾 -->
+<section class="slide dark s-end" data-dur="9">
+  <div class="end-inner">
+    <div class="end-k rv" style="--d:.1s">SoloOps AI · 2026.12</div>
+    <h1 class="end-h">
+      <span class="mask"><span style="--d:.2s">一个人的公司，</span></span>
+      <span class="mask"><span style="--d:.32s">也能有一支 <em>AI 团队。</em></span></span>
+    </h1>
+    <div class="end-sub rv" style="--d:.55s">你负责决策，AI 负责执行。</div>
+    <div class="end-rule rvx" style="--d:.7s"></div>
+    <div class="end-meta rv" style="--d:.8s">刘秋宇（队长）· 秦蕾 · 周笑添　｜　上海市青年 OPC 创新创业大赛 · 方向一</div>
+    <div class="end-new rv" style="--d:.9s">v1.2 新能力 <b>应用联动</b>　WPS · 微信 · 飞书 · 腾讯会议 · QQ</div>
+  </div>
+  <div class="end-qr">
+    <div class="qr-plate pop" style="--d:.5s"><img src="assets/qr.svg" alt="扫码免登录体验 SoloOps AI"></div>
+    <div class="q1 rv" style="--d:.8s">扫码免登录体验</div>
+    <div class="q2 rv" style="--d:.88s">支持真实云端大模型 · 安卓 / iOS 均可</div>
+    <div class="q3 rv" style="--d:.96s">soloops-ai.app.workbuddy.host</div>
+    <div class="q2 rv" style="--d:1.04s">开源仓库：github.com/Moonstar-walker/soloops-ai</div>
+  </div>
+  <aside class="notes-src">这就是 SoloOps AI：一个人的公司，也能有一支 AI 团队。你负责决策，AI 负责执行。现在扫码就能免登录体验，打开链接也能直接使用；源码已经开源。谢谢各位评委老师。</aside>
+</section>
+
+
+<div id="ink" aria-hidden="true">
+  <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <filter id="inkNoise" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.0055 0.009" numOctaves="4" seed="23" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="260" xChannelSelector="R" yChannelSelector="G"/>
+        <feGaussianBlur stdDeviation="1.4"/>
+      </filter>
+      <filter id="inkHaze" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.016" numOctaves="3" seed="7" result="n2"/>
+        <feDisplacementMap in="SourceGraphic" in2="n2" scale="120" xChannelSelector="R" yChannelSelector="G"/>
+        <feGaussianBlur stdDeviation="26"/>
+      </filter>
+    </defs>
+    <g filter="url(#inkHaze)" opacity=".5"><circle id="inkHalo" cx="960" cy="540" r="0" fill="currentColor"/></g>
+    <g filter="url(#inkNoise)"><circle id="inkCircle" cx="960" cy="540" r="0" fill="currentColor"/></g>
+  </svg>
+</div>
+</div>
+<!-- ============================================================ 播放器 -->
+<div id="progress"><i></i></div>
+<div id="hint">← → / 空格 翻页　·　F 全屏　·　P 自动播放　·　N 讲稿</div>
+<div id="autobadge">AUTO ▶</div>
+<div id="notes"><div class="nh">SPEAKER NOTES · 按 N 关闭</div><div id="notesText"></div></div>
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var total=slides.length;
+  var bar=document.querySelector('#progress i');
+  var hint=document.getElementById('hint');
+  var notesPanel=document.getElementById('notes');
+  var notesText=document.getElementById('notesText');
+  var autobadge=document.getElementById('autobadge');
+  var inkLayer=document.getElementById('ink');
+  var inkCircle=document.getElementById('inkCircle');
+  var inkHalo=document.getElementById('inkHalo');
+  var idx=-1, curStep=0, auto=false, autoTimer=null, seqTimers=[], inkBusy=false;
+
+  function fit(){
+    var s=Math.min(window.innerWidth/1920, window.innerHeight/1080);
+    stage.style.transform='scale('+s+')';
+  }
+  window.addEventListener('resize', fit); fit();
+
+  function clearTimers(){ seqTimers.forEach(function(t){ clearTimeout(t); clearInterval(t); }); seqTimers=[]; }
+
+  function runSeq(slide){
+    slide.querySelectorAll('[data-seq]').forEach(function(box){
+      var items=[].slice.call(box.children);
+      var delay=+(box.dataset.seqDelay||300);
+      var start=+(box.dataset.seqStart||400);
+      items.forEach(function(el,i){
+        seqTimers.push(setTimeout(function(){ el.classList.add('on'); }, start+i*delay));
+      });
+    });
+    slide.querySelectorAll('.sq').forEach(function(el,i){
+      if(el.closest('[data-seq]')) return;
+      seqTimers.push(setTimeout(function(){ el.classList.add('on'); }, 320+i*190));
+    });
+  }
+
+  function runCounters(slide){
+    slide.querySelectorAll('.count').forEach(function(el){
+      var to=parseFloat(el.dataset.count||'0');
+      var from=parseFloat(el.dataset.from||'0');
+      var dur=+(el.dataset.dur||1400);
+      var suffix=el.dataset.suffix||'';
+      var prefix=el.dataset.prefix||'';
+      var dec=+(el.dataset.dec||0);
+      var t0=performance.now();
+      function fmt(v){ return prefix + (dec? v.toFixed(dec): Math.round(v)) + suffix; }
+      el.textContent=fmt(from);
+      function tick(t){
+        var p=Math.min(1,(t-t0)/dur);
+        var e=1-Math.pow(1-p,3);
+        el.textContent=fmt(from+(to-from)*e);
+        if(p<1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  function runType(slide){
+    slide.querySelectorAll('.typed').forEach(function(el){
+      var full=el.dataset.type||el.textContent;
+      el.textContent='';
+      var i=0;
+      var timer=setInterval(function(){
+        i++;
+        el.textContent=full.slice(0,i);
+        if(i>=full.length) clearInterval(timer);
+      },46);
+      seqTimers.push(timer);
+    });
+  }
+
+  function resetSlide(slide){
+    slide.querySelectorAll('.on').forEach(function(e){ e.classList.remove('on'); });
+    slide.querySelectorAll('.typed').forEach(function(e){ e.textContent=e.dataset.type||e.textContent; });
+  }
+
+  function stepCount(){ return +(slides[idx].dataset.steps||1); }
+
+  function updateBar(){
+    var s=slides[idx]; if(!s) return;
+    var st=+(s.dataset.steps||1);
+    var frac=(idx+((st>1)?(curStep+1)/st:1))/total;
+    bar.style.width=Math.min(100,frac*100).toFixed(2)+'%';
+  }
+
+  function paintStep(){
+    var s=slides[idx]; if(!s) return;
+    s.dataset.step=curStep;
+    s.querySelectorAll('.ring-dots .dot').forEach(function(d){
+      d.classList.toggle('on', +d.dataset.stepTo===curStep);
+    });
+    updateBar();
+  }
+
+  function setStep(n){
+    curStep=Math.max(0,Math.min(stepCount()-1,n));
+    paintStep();
+    if(auto) scheduleAuto();
+  }
+
+  function activate(n){
+    clearTimers();
+    if(idx>=0){
+      var old=slides[idx];
+      resetSlide(old); old.classList.remove('is-active'); old.classList.add('is-leaving');
+      (function(o){ setTimeout(function(){ o.classList.remove('is-leaving'); }, 680); })(old);
+    }
+    idx=n; curStep=0;
+    var s=slides[idx];
+    s.classList.remove('is-leaving');
+    s.dataset.step=0;
+    s.classList.add('is-active');
+    paintStep();
+    runSeq(s); runCounters(s); runType(s);
+    try{ history.replaceState(null,'','#/'+(idx+1)); }catch(e){}
+    var note=s.querySelector('.notes-src');
+    notesText.textContent=note?note.textContent:'';
+    if(auto) scheduleAuto();
+  }
+
+  function playInk(n){
+    inkBusy=true;
+    var s=slides[n];
+    inkLayer.style.color=s.dataset.ink||'#111815';
+    inkLayer.classList.remove('fade');
+    inkCircle.setAttribute('r','0');
+    if(inkHalo) inkHalo.setAttribute('r','0');
+    inkLayer.classList.add('on');
+    var t0=performance.now(), dur=920;
+    function frame(t){
+      var p=Math.min(1,(t-t0)/dur);
+      var e=p*p*(3-2*p);
+      inkCircle.setAttribute('r',(1780*e).toFixed(1));
+      if(inkHalo) inkHalo.setAttribute('r',(1900*e).toFixed(1));
+      if(p<1){ requestAnimationFrame(frame); return; }
+      activate(n);
+      setTimeout(function(){
+        inkLayer.classList.add('fade');
+        inkLayer.classList.remove('on');
+        setTimeout(function(){ inkBusy=false; }, 640);
+      }, 150);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function goto(n, opts){
+    opts=opts||{};
+    n=Math.max(0,Math.min(total-1,n));
+    if(n===idx && !opts.force) return;
+    if(inkBusy) return;
+    var s=slides[n];
+    if(!opts.skipInk && n===idx+1 && s.dataset.enter==='ink'){ playInk(n); return; }
+    activate(n);
+  }
+
+  function next(){
+    if(inkBusy) return;
+    if(curStep<stepCount()-1){ setStep(curStep+1); return; }
+    goto(idx+1);
+  }
+  function prev(){
+    if(inkBusy) return;
+    if(curStep>0){ setStep(curStep-1); return; }
+    goto(idx-1);
+  }
+
+  function scheduleAuto(){
+    clearTimeout(autoTimer);
+    var s=slides[idx];
+    var st=+(s.dataset.steps||1);
+    var d;
+    if(st>1){
+      var arr=(s.dataset.durs||'').split(',').map(Number);
+      d=(arr[curStep]||arr[arr.length-1]||6);
+    } else {
+      d=+(s.dataset.dur||8);
+    }
+    autoTimer=setTimeout(function(){
+      if(curStep<stepCount()-1){ setStep(curStep+1); return; }
+      if(idx<total-1) goto(idx+1); else stopAuto();
+    }, d*1000);
+  }
+  function startAuto(){ auto=true; autobadge.style.display='block'; scheduleAuto(); }
+  function stopAuto(){ auto=false; clearTimeout(autoTimer); autobadge.style.display='none'; }
+
+  document.addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' '||e.key==='PageDown'){ e.preventDefault(); next(); }
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='PageUp'){ e.preventDefault(); prev(); }
+    else if(e.key==='Home'){ goto(0); }
+    else if(e.key==='End'){ goto(total-1); }
+    else if(e.key==='f'||e.key==='F'){ if(!document.fullscreenElement){ document.documentElement.requestFullscreen().catch(function(){}); } else { document.exitFullscreen(); } }
+    else if(e.key==='p'||e.key==='P'){ auto?stopAuto():startAuto(); }
+    else if(e.key==='n'||e.key==='N'){ notesPanel.classList.toggle('open'); }
+    else if(e.key==='Escape'){ notesPanel.classList.remove('open'); }
+    hideHint();
+  });
+
+  document.addEventListener('click', function(e){
+    var dot=e.target.closest('.ring-dots .dot');
+    if(dot){ if(inkBusy) return; setStep(+dot.dataset.stepTo); hideHint(); return; }
+    if(e.target.closest('a,button')) return;
+    if(notesPanel.classList.contains('open')){ notesPanel.classList.remove('open'); return; }
+    if(e.clientX < window.innerWidth*0.25) prev(); else next();
+  });
+
+  var tx=0;
+  document.addEventListener('touchstart', function(e){ tx=e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(e){ var dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50){ dx<0?next():prev(); } }, {passive:true});
+
+  var hintTimer=null;
+  function hideHint(){ hint.classList.remove('show'); clearTimeout(hintTimer); }
+  function showHint(){ hint.classList.add('show'); hintTimer=setTimeout(hideHint, 4500); }
+
+  var q=new URLSearchParams(location.search);
+  if(q.get('record')==='1'||q.get('auto')==='1') document.body.classList.add('recording');
+  var start=0, mm=location.hash.match(/#\/(\d+)/); if(mm) start=+mm[1]-1;
+  activate(Math.max(0,Math.min(total-1,start)));
+  if(q.get('auto')==='1'||q.get('record')==='1'){ startAuto(); } else { showHint(); }
+
+  window.__deck={ next:next, prev:prev, goto:goto, get index(){return idx;}, get step(){return curStep;}, setStep:setStep, total:total, startAuto:startAuto, stopAuto:stopAuto };
+})();
+</script>
+</body>
+</html>
