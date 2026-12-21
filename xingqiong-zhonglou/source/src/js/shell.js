@@ -386,8 +386,7 @@ var Shell = {
       if (st.final) {
         html += '<div class="stage boss final" data-i="' + i + '">' +
           '<div><div class="sn"><span class="finTag">最终关卡</span>' + st.name + '</div>' +
-          '<div class="sd">' + st.desc + '</div>' +
-          '<div class="sd" style="color:#e3c58b;font-size:9px;margin-top:3px">终末报时姬 · 星铃 —— 三幕演出 + 终幕弹幕，致敬《崩坏：星穹铁道》</div></div>' +
+          '<div class="sd">' + st.desc + '</div></div>' +
           '<button class="sbtn">' + (S.cleared[i] ? "再战" : "挑战") + '</button></div>';
       } else {
         var unlocked = i === 0 || S.cleared[i - 1];
