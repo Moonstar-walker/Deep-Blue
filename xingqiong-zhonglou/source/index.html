@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>异变纪元：星穹钟楼 · 终章</title>
+<meta name="theme-color" content="#07040f" />
+<meta name="description" content="异变纪元终章：星穹钟楼 · 终末报时姬 —— 致敬崩坏：星穹铁道的竖屏回合制最终 Boss 战。" />
+<link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+<div id="viewport">
+  <div id="stageWrap">
+    <canvas id="stage" width="720" height="1280"></canvas>
+
+    <!-- ===== battle HUD ===== -->
+    <div id="hud" class="hidden">
+      <div id="topLeft">
+        <span id="roundTxt">回合 1/30</span>
+        <span id="timerTxt">00:00</span>
+      </div>
+      <div id="sysBtns">
+        <button id="btnAuto" title="自动战斗 (Tab)">Auto</button>
+        <button id="btnFast" title="倍速">×1</button>
+        <button id="btnSkipCut" title="跳过终结技动画">跳过演出</button>
+        <button id="btnPause" title="暂停 (Esc)">Ⅱ</button>
+        <button id="btnMute" title="静音">♪</button>
+      </div>
+      <div id="bossHud">
+        <div class="bossNameRow">
+          <span class="bossTitle">终末报时姬</span><b>星铃</b><span id="phaseTxt">PHASE 1</span>
+        </div>
+        <div id="hpBar">
+          <div id="hpLag"></div><div id="hpFill"></div>
+          <i class="mk mk60"></i><i class="mk mk25"></i>
+          <span id="hpTxt"></span>
+        </div>
+        <div id="subBars">
+          <div id="shieldBar"><i id="shieldFill"></i><span>护盾</span></div>
+          <div id="breakBar"><i id="breakFill"></i><span id="breakLbl">破防 100%</span></div>
+        </div>
+        <div id="bossStates"></div>
+      </div>
+      <div id="barrierTag" class="hidden">星穹屏障 · 演出中 · 不可击破</div>
+      <div id="orderBar"></div>
+      <div id="comboBox"><div id="rankTxt">D</div><div id="comboTxt">连携 0</div></div>
+      <div id="bossLine" class="hidden"><span id="bossLineTxt"></span></div>
+      <div id="turnHint">选择行动</div>
+
+      <div id="bottomPanel">
+        <div id="partyRow"></div>
+        <div id="spRow"><span class="spLbl">战技点</span><span id="spPips"></span><span class="spMax" id="spMaxTxt">3/5</span></div>
+        <div id="cmdBar">
+          <button id="btnBasic" data-cmd="basic"><i>⚔</i><em>普攻</em><small id="basicSub">+1 战技点</small></button>
+          <button id="btnSkill" data-cmd="skill"><i>✦</i><em>战技</em><small id="skillSub">−1 战技点</small></button>
+          <button id="btnUlt" data-cmd="ult"><i>✹</i><em>终结技</em><small id="ultSub">能量 0%</small></button>
+          <button id="btnTarget" data-cmd="target"><i>◎</i><em>目标</em><small id="targetSub">星铃</small></button>
+        </div>
+      </div>
+
+      <div id="guardPrompt" class="hidden">
+        <div class="gRing"></div>
+        <div class="gTxt">空格 / 点击屏幕 · 完美敲钟</div>
+      </div>
+    </div>
+
+    <!-- ===== title screen ===== -->
+    <div id="title">
+      <div class="tTop">
+        <span class="tBadge">异变纪元 · 终章</span>
+        <span class="tBadge2">单文件网页特别篇</span>
+      </div>
+      <div class="tMain">
+        <div class="tEn">CLOCKWORK · STARLIGHT</div>
+        <h1 class="tTitle"><span>星穹</span><span>钟楼</span></h1>
+        <div class="tSub">终章 · 终末报时姬</div>
+      </div>
+      <div class="tQuote">「今晚的压轴商品，是你们的——命。」</div>
+      <div class="tBottom">
+        <div class="nameRow"><label for="nameInput">宿主名</label><input id="nameInput" maxlength="8" placeholder="宿主" autocomplete="off" /></div>
+        <button id="btnStart" class="big gold">开 始 挑 战</button>
+        <button id="btnDemo" class="big ghost">Auto 演示</button>
+        <div class="tRow">
+          <button id="btnDiff" class="pill">难度 · Normal</button>
+          <button id="btnHelp" class="pill">操作说明</button>
+          <button id="btnTitleMute" class="pill">♪ 音量</button>
+        </div>
+        <div class="tBest" id="bestTxt"></div>
+        <div class="tFoot">致敬《崩坏：星穹铁道》· 资源全内嵌 · 离线可玩</div>
+      </div>
+    </div>
+
+    <!-- ===== overlays ===== -->
+    <div id="banner" class="hidden">
+      <div class="bnSub"></div>
+      <div class="bnTitle"></div>
+    </div>
+
+    <div id="narration" class="hidden">
+      <div class="narLines"></div>
+      <div class="narHint">点击 / 空格 继续</div>
+      <button class="narSkip" id="narSkip">跳过</button>
+    </div>
+
+    <div id="bossIntro" class="hidden">
+      <div class="biImgWrap"><img id="biImg" src="assets/img/boss_intro.jpg" alt="" /></div>
+      <div class="biGrad"></div>
+      <div class="biText">
+        <div class="biTop">星穹钟楼 · 终章</div>
+        <div class="biTitle">终末报时姬</div>
+        <div class="biName">星 铃</div>
+        <div class="biSub">STARLIGHT BELL · THE FINAL BROADCAST</div>
+      </div>
+    </div>
+
+    <div id="adOverlay" class="hidden">
+      <div class="adBox">
+        <div class="adTag">应急广告位 · 模拟播放</div>
+        <div class="adTitle">【天命广告】浏览即变强</div>
+        <div class="adCount" id="adCount">3</div>
+        <div class="adDesc">广告播放结束后，全员复活并回满能量</div>
+      </div>
+    </div>
+
+    <div id="ending" class="hidden">
+      <div class="edImgWrap"><img id="edImg" src="assets/img/ending_cg.jpg" alt="" /></div>
+      <div class="edGrad"></div>
+      <div class="edLines" id="edLines"></div>
+      <div class="edHint">点击继续</div>
+    </div>
+
+    <div id="modalLayer" class="hidden"></div>
+    <div id="toast"></div>
+    <div id="fader"></div>
+  </div>
+</div>
+
+<div id="loading">
+  <div class="ldTitle">星穹钟楼</div>
+  <div class="ldSub">正在校准钟表…</div>
+</div>
+
+<script src="src/js/assets.js"></script>
+<script src="src/js/persist.js"></script>
+<script src="src/js/audio.js"></script>
+<script src="src/js/camera.js"></script>
+<script src="src/js/particles.js"></script>
+<script src="src/js/units.js"></script>
+<script src="src/js/damage.js"></script>
+<script src="src/js/boss.js"></script>
+<script src="src/js/turn.js"></script>
+<script src="src/js/auto.js"></script>
+<script src="src/js/cutin.js"></script>
+<script src="src/js/render.js"></script>
+<script src="src/js/ui.js"></script>
+<script src="src/js/input.js"></script>
+<script src="src/js/main.js"></script>
+</body>
+</html>
