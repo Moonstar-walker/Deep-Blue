@@ -12,7 +12,7 @@
 | **桃源里** · Taoyuanli | 《桃花源记》主题 HD-2D 微缩盒景：Canvas 程序化像素贴图、SSAO、移轴景深、选择性 Bloom、昼夜与漫步 | https://moonstar-walker.github.io/Deep-Blue/taoyuanli/ | [`taoyuanli/source/`](taoyuanli/source/) |
 | **世外桃源** · The Peach Blossom Spring | 《桃花源记》主题 HD-2D 微缩盒景：Canvas 程序化像素贴图、朝向相机的公告板、花瓣与流萤粒子、SSAO、移轴景深、局部 Bloom、昼昏夜光影与漫步 | https://moonstar-walker.github.io/Deep-Blue/taohuayuan/ | [`taohuayuan/source/`](taohuayuan/source/) |
 | **SoloOps AI 动态路演** · SoloOps AI Pitch Deck | 14 页 16:9 动态路演：缺角圆环旋转切换四位 AI 员工、墨色从中心晕开的水墨转场、自动播放与讲稿 | https://moonstar-walker.github.io/Deep-Blue/soloops-ai/ | [`soloops-ai/`](soloops-ai/) |
-| **异变纪元：星穹钟楼** · Clockwork & Starlight | 致敬《崩坏：星穹铁道》演出的竖屏 9:16 回合制最终 Boss 战：行动条、战技点、终结技三段 cut-in、破防击破、三幕＋终幕 Last Spell、三层无缝动态 BGM、Auto 演示与单文件离线分发 | https://moonstar-walker.github.io/Deep-Blue/xingqiong-zhonglou/ | [`xingqiong-zhonglou/source/`](xingqiong-zhonglou/source/) |
+| **异变纪元：星穹钟楼** · Clockwork & Starlight | 《异变纪元》完整版：6 格开场过场 CG、大厅主界面（副本 / 编队 / 养成 / 天命广告系统 / 我的）、教学楼与图书馆前两章 6 关回合副本，以及作为最后一关的终章最终 Boss 战（行动条、战技点、终结技三段 cut-in、破防击破、三幕＋终幕 Last Spell、三层无缝动态 BGM、Auto 演示与单文件离线分发） | https://moonstar-walker.github.io/Deep-Blue/xingqiong-zhonglou/ | [`xingqiong-zhonglou/source/`](xingqiong-zhonglou/source/) |
 
 ## 仓库结构
 

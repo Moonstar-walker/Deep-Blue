@@ -15,7 +15,7 @@ glow = glow.filter(ImageFilter.GaussianBlur(150))
 bg = Image.blend(bg, glow, 0.75)
 black = Image.new("RGB", (W, H), (0, 0, 0))
 
-panels = [("01_title.png", 40, 40), ("29_restart.png", 438, 20), ("07_cutin.png", 836, 40)]
+panels = [("01_title.png", 40, 40), ("s03_lobby.png", 438, 20), ("07_cutin.png", 836, 40)]
 pw, ph = 405, 720
 for name, x, y in panels:
     im = Image.open(os.path.join(SHOTS, name)).convert("RGB").resize((pw, ph), Image.LANCZOS)

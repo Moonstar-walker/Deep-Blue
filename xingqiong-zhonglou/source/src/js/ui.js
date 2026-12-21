@@ -32,7 +32,7 @@ var UI = {
       "hpLag", "hpFill", "hpTxt", "shieldBar", "shieldFill", "breakBar", "breakFill", "breakLbl", "bossStates", "barrierTag",
       "orderBar", "rankTxt", "comboTxt", "bossLine", "bossLineTxt", "turnHint", "partyRow", "spPips", "spMaxTxt",
       "cmdBar", "btnBasic", "btnSkill", "btnUlt", "btnTarget", "basicSub", "skillSub", "ultSub", "targetSub",
-      "guardPrompt", "nameInput", "btnStart", "btnDemo", "btnDiff", "btnHelp", "btnTitleMute", "bestTxt"];
+      "guardPrompt", "nameInput", "btnStart", "btnFinale", "btnDemo", "btnDiff", "btnHelp", "btnTitleMute", "bestTxt"];
     for (var i = 0; i < ids.length; i++) this.el[ids[i]] = $id(ids[i]);
     this.el.narLines = document.querySelector("#narration .narLines");
     this.el.bnSub = document.querySelector("#banner .bnSub");
@@ -47,8 +47,9 @@ var UI = {
     });
     ["btnAuto", "btnFast", "btnSkipCut", "btnPause", "btnMute"].forEach(function (id) { self.el[id].addEventListener("click", function () { self.sysClick(id); }); });
 
-    this.el.btnStart.addEventListener("click", function () { AUDIO.sfx("click"); Game.startRun(false, Store.data.diff || "normal"); });
-    this.el.btnDemo.addEventListener("click", function () { AUDIO.sfx("click"); Game.startRun(true, Store.data.diff || "normal"); });
+    this.el.btnStart.addEventListener("click", function () { AUDIO.sfx("click"); self.armAudioFromGesture(); Shell.enterFromTitle(); });
+    this.el.btnFinale.addEventListener("click", function () { AUDIO.sfx("click"); self.armAudioFromGesture(); Shell.startFinale(); });
+    this.el.btnDemo.addEventListener("click", function () { AUDIO.sfx("click"); self.armAudioFromGesture(); Shell.startFinaleAuto(); });
     this.el.btnDiff.addEventListener("click", function () {
       var d = Store.data.diff === "hell" ? "normal" : "hell";
       Store.set("diff", d);
@@ -64,6 +65,13 @@ var UI = {
 
     Store.data.diff = Store.data.diff === "hell" ? "hell" : "normal";
     this.updateTitleTexts();
+  },
+
+  armAudioFromGesture: function () {
+    if (!AUDIO.ctx) {
+      AUDIO.volume = Store.data.volume; AUDIO.muted = !!Store.data.muted;
+      AUDIO.init();
+    }
   },
 
   sysClick: function (id) {
@@ -368,6 +376,7 @@ var UI = {
       '<div class="mBtns">' +
       '<button class="mBtn gold" id="pmResume">继续战斗</button>' +
       '<button class="mBtn" id="pmRestart">重新开始</button>' +
+      '<button class="mBtn" id="pmLobby">返回大厅</button>' +
       '<button class="mBtn" id="pmTitle">返回标题</button>' +
       '<button class="mBtn small" id="pmAuto">Auto：' + (B.auto ? "开" : "关") + '</button>' +
       '<button class="mBtn small" id="pmSkip">跳过演出：' + (B.skipCut ? "开" : "关") + '</button>' +
@@ -376,6 +385,7 @@ var UI = {
     this.openModal(html, function (root) {
       root.querySelector("#pmResume").onclick = function () { self.closeModal(); setPaused(false); };
       root.querySelector("#pmRestart").onclick = function () { self.closeModal(); Game.restart(); };
+      root.querySelector("#pmLobby").onclick = function () { self.closeModal(); Game.toLobby(); };
       root.querySelector("#pmTitle").onclick = function () { self.closeModal(); Game.toTitle(); };
       root.querySelector("#pmAuto").onclick = function () { setAuto(!B.auto); this.textContent = "Auto：" + (B.auto ? "开" : "关"); };
       root.querySelector("#pmSkip").onclick = function () { setSkipCut(!B.skipCut); this.textContent = "跳过演出：" + (B.skipCut ? "开" : "关"); };
@@ -424,7 +434,8 @@ var UI = {
       var best = Store.data.best && Store.data.best[r.difficulty];
       if (best) html += '<div class="resBest">最佳记录：' + best.rank + ' · ' + fmtTime(best.time) + ' · 连携 ' + best.maxRank + ' · 受击 ' + best.hits + '</div>';
       if (r.adUsed) html += '<div class="resBest" style="color:#b9a9e0">本局曾使用应急广告位复活</div>';
-      html += '<div class="mBtns"><button class="mBtn gold" id="rsAgain">再来一次 (R)</button><button class="mBtn" id="rsTitle">返回标题</button>' +
+      html += '<div class="mBtns"><button class="mBtn gold" id="rsAgain">再来一次 (R)</button><button class="mBtn" id="rsLobby">返回大厅</button>' +
+        '<button class="mBtn" id="rsTitle">返回标题</button>' +
         '<button class="mBtn small" id="rsDiff">切换难度 · ' + (r.difficulty === "hell" ? "Normal" : "Hell") + '</button></div>';
     } else {
       html = '<h2>挑战失败</h2><div class="resRank" style="font-size:calc(var(--u)*72);background:linear-gradient(180deg,#ffd0d0,#c05070);-webkit-background-clip:text;background-clip:text">' + (r.reason || "力竭") + '</div>' +
@@ -433,11 +444,13 @@ var UI = {
         '<div class="resItem"><div class="rk">最高连携</div><div class="rv">' + r.maxRank + ' · ' + r.maxCombo + '</div></div>' +
         '<div class="resItem"><div class="rk">受击数</div><div class="rv">' + r.hitsTaken + '</div></div>' +
         '<div class="resItem"><div class="rk">总伤害</div><div class="rv">' + fmt(r.dealt) + '</div></div></div>' +
-        '<div class="mBtns"><button class="mBtn gold" id="rsAgain">再来一次 (R)</button><button class="mBtn" id="rsTitle">返回标题</button></div>';
+        '<div class="mBtns"><button class="mBtn gold" id="rsAgain">再来一次 (R)</button><button class="mBtn" id="rsLobby">返回大厅</button><button class="mBtn" id="rsTitle">返回标题</button></div>';
     }
     this.openModal(html, function (root) {
       root.querySelector("#rsAgain").onclick = function () { self.closeModal(); Game.restart(); };
       root.querySelector("#rsTitle").onclick = function () { self.closeModal(); Game.toTitle(); };
+      var lb = root.querySelector("#rsLobby");
+      if (lb) lb.onclick = function () { self.closeModal(); Game.toLobby(); };
       var dd = root.querySelector("#rsDiff");
       if (dd) dd.onclick = function () { self.closeModal(); Game.restart(r.difficulty === "hell" ? "normal" : "hell"); };
     }, "result");

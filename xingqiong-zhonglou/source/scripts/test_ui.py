@@ -66,7 +66,7 @@ def main():
         shot(pg, "02_help")
         pg.click("#helpOk")
 
-        pg.click("#btnStart")
+        pg.click("#btnFinale")
         pg.wait_for_timeout(900)
         shot(pg, "03_narration")
         pg.click("#narSkip")

@@ -7,7 +7,10 @@ function resize() {
   var wrap = $id("stageWrap");
   if (!wrap) return;
   var r = wrap.getBoundingClientRect();
-  if (r.width > 0) wrap.style.setProperty("--u", (r.width / 720) + "px");
+  if (r.width > 0) {
+    wrap.style.setProperty("--u", (r.width / 720) + "px");
+    wrap.style.setProperty("--ls", (r.width / 460).toFixed(5));
+  }
 }
 
 function releaseCmd() {
@@ -94,6 +97,25 @@ var Game = {
     }
   },
 
+  toLobby: function () {
+    releaseCmd();
+    B.abort = true; B.over = true; B.running = false; B.paused = false;
+    TIME.scale = 1;
+    CAM.reset();
+    FX.clear();
+    UI.closeModal();
+    UI.hideAllOverlays();
+    UI.setHudVisible(false);
+    UI.setBarrier(false);
+    UI.hideTitle();
+    AUDIO.stopBattle(0.6);
+    AUDIO.mode = "title";
+    B.mode = "lobby";
+    APP.state = "lobby";
+    Shell.open("lobby");
+    if (AUDIO.ctx) AUDIO.playTitle();
+  },
+
   toTitle: function () {
     releaseCmd();
     B.abort = true; B.over = true; B.running = false; B.paused = false;
@@ -104,6 +126,7 @@ var Game = {
     UI.hideAllOverlays();
     UI.setHudVisible(false);
     UI.setBarrier(false);
+    $id("shRoot").classList.add("hidden");
     AUDIO.stopBattle(0.7);
     AUDIO.mode = "title";
     B.mode = "title";
@@ -163,8 +186,10 @@ function frame(now) {
   var STEP = 1 / 60, n = 0;
   while (_acc >= STEP && n < 6) { update(STEP); _acc -= STEP; n++; }
   if (n === 6) _acc = 0;
-  if (!B.headless) UI.sync();
-  R.render();
+  if (APP.state === "title" || APP.state === "battle") {
+    if (!B.headless) UI.sync();
+    R.render();
+  }
 }
 
 function armAudio() {
@@ -186,6 +211,8 @@ async function boot() {
   B.skipCut = !!Store.data.skipCut;
   await loadImages();
   UI.init();
+  Shell.init();
+  LegacyBattle.bind();
   Input.init();
   CTX = $id("stage").getContext("2d");
   FX.init();

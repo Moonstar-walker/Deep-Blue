@@ -47,7 +47,7 @@ def main():
         pg.goto(url)
         pg.wait_for_function("window.UI && document.getElementById('loading').classList.contains('hidden')", timeout=30000)
         pg.wait_for_timeout(600)
-        pg.click("#btnStart")
+        pg.click("#btnFinale")
         pg.wait_for_timeout(500)
         pg.click("#narSkip")
         pg.wait_for_timeout(3300)

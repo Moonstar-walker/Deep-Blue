@@ -1,5 +1,6 @@
 """Inline all CSS / JS / images / audio into one self-contained HTML file."""
 import base64
+import glob
 import os
 import re
 import sys
@@ -28,19 +29,14 @@ def data_uri(rel):
 def main():
     html = open(SRC, encoding="utf-8").read()
 
-    # css
-    css_path = os.path.join(ROOT, "src", "styles.css")
-    css = open(css_path, encoding="utf-8").read()
-    tag = '<link rel="stylesheet" href="src/styles.css" />'
-    if tag not in html:
-        # try single quotes or no self close
-        m = re.search(r'<link[^>]+href="src/styles\.css"[^>]*>', html)
-        if not m:
-            raise SystemExit("css link not found")
-        tag = m.group(0)
-    html = html.replace(tag, "<style>\n" + css + "\n</style>")
+    # css links -> inline <style>
+    for m in re.findall(r'<link[^>]+href="(src/[^"]+\.css)"[^>]*>', html):
+        css = open(os.path.join(ROOT, m), encoding="utf-8").read()
+        tag = re.search(r'<link[^>]+href="%s"[^>]*>' % re.escape(m), html).group(0)
+        html = html.replace(tag, "<style>\n" + css + "\n</style>")
+        print("inlined css:", m)
 
-    # js
+    # scripts -> inline <script>
     scripts = re.findall(r'<script src="(src/js/[^"]+)"></script>', html)
     for s in scripts:
         code = open(os.path.join(ROOT, s), encoding="utf-8").read()
@@ -49,11 +45,14 @@ def main():
         html = html.replace('<script src="%s"></script>' % s, "<script>\n" + code + "\n</script>")
     print("inlined scripts:", len(scripts))
 
-    # assets referenced in ASSETS / AUDIO_FILES manifests + html
-    assets_src = open(os.path.join(ROOT, "src", "js", "assets.js"), encoding="utf-8").read()
-    paths = set(re.findall(r'"(assets/(?:img|audio)/[^"]+)"', assets_src))
-    paths.update(re.findall(r'src="(assets/[^"]+)"', html))
-    missing = [p for p in paths if not os.path.exists(os.path.join(ROOT, p))]
+    # discover every asset referenced from html / css / js sources
+    paths = set()
+    sources = [SRC] + glob.glob(os.path.join(ROOT, "src", "*.css")) + glob.glob(os.path.join(ROOT, "src", "js", "*.js"))
+    for sp in sources:
+        txt = open(sp, encoding="utf-8").read()
+        paths.update(re.findall(r'assets/(?:img|audio)/[A-Za-z0-9_.\-]+', txt))
+    paths = {p for p in paths if not p.endswith(("_", "-", ".")) and os.path.splitext(p)[1] != ""}
+    missing = [p for p in sorted(paths) if not os.path.exists(os.path.join(ROOT, p.replace("/", os.sep)))]
     if missing:
         print("missing assets:", missing)
         sys.exit(1)
@@ -67,7 +66,7 @@ def main():
     print("inlined assets:", len(paths), "b64 chars:", total)
 
     # sanity: no leftover local refs
-    left = re.findall(r'(?:src|href)="(assets/[^"]+)"', html)
+    left = re.findall(r'(?:src|href|url\()\s*["\']?(assets/[^"\')]+)', html)
     if left:
         print("leftover asset refs:", left[:5])
 

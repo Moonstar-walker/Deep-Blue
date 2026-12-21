@@ -36,6 +36,27 @@ var Input = {
       if (tag === "INPUT" || tag === "TEXTAREA") return;
       var key = e.key;
 
+      if (Shell.cgActive) {
+        if (key === " " || key === "Enter") { e.preventDefault(); Shell.cgNext(); }
+        else if (key === "Escape") Shell.cgEnd();
+        return;
+      }
+      if (APP.state === "legacy") {
+        if (key === "Escape") { e.preventDefault(); LegacyBattle.quit(); }
+        else if (key === "m" || key === "M") UI.toggleMute();
+        return;
+      }
+      if (APP.state === "lobby") {
+        if (key === "m" || key === "M") { UI.toggleMute(); return; }
+        if (key === "Escape") {
+          var ov = $id("overlay");
+          if (ov && !ov.classList.contains("hidden")) { Shell.closePanel(); return; }
+          var cur = $id("shRoot").querySelector(".screen.active");
+          if (cur && cur.id !== "scr-lobby") Shell.open("lobby");
+        }
+        return;
+      }
+
       if (!UI.el.narration.classList.contains("hidden")) {
         if (key === " " || key === "Enter") { e.preventDefault(); UI.el.narration.click(); }
         if (key === "Escape") UI.el.narSkip.click();

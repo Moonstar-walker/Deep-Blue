@@ -710,6 +710,7 @@ async function finishBattle(win, reason) {
       };
       Store.save();
     }
+    if (!B.headless && typeof Shell !== "undefined" && Shell.onFinaleWin) Shell.onFinaleWin(B.result);
   }
   await wait(win ? 250 : 550);
   B.mode = "result";

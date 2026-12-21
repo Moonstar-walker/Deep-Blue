@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#07040f" />
 <meta name="description" content="异变纪元终章：星穹钟楼 · 终末报时姬 —— 致敬崩坏：星穹铁道的竖屏回合制最终 Boss 战。" />
 <link rel="stylesheet" href="src/styles.css" />
+<link rel="stylesheet" href="src/shell.css" />
 </head>
 <body>
 <div id="viewport">
@@ -67,8 +68,8 @@
     <!-- ===== title screen ===== -->
     <div id="title">
       <div class="tTop">
-        <span class="tBadge">异变纪元 · 终章</span>
-        <span class="tBadge2">单文件网页特别篇</span>
+        <span class="tBadge">异变纪元 · 完整版</span>
+        <span class="tBadge2">序章 · 前两章 · 终章</span>
       </div>
       <div class="tMain">
         <div class="tEn">CLOCKWORK · STARLIGHT</div>
@@ -78,15 +79,18 @@
       <div class="tQuote">「今晚的压轴商品，是你们的——命。」</div>
       <div class="tBottom">
         <div class="nameRow"><label for="nameInput">宿主名</label><input id="nameInput" maxlength="8" placeholder="宿主" autocomplete="off" /></div>
-        <button id="btnStart" class="big gold">开 始 挑 战</button>
-        <button id="btnDemo" class="big ghost">Auto 演示</button>
+        <button id="btnStart" class="big gold">开 始 游 戏</button>
+        <div class="tRow2">
+          <button id="btnFinale" class="big ghost">终章挑战</button>
+          <button id="btnDemo" class="big ghost">Auto 演示</button>
+        </div>
         <div class="tRow">
           <button id="btnDiff" class="pill">难度 · Normal</button>
           <button id="btnHelp" class="pill">操作说明</button>
           <button id="btnTitleMute" class="pill">♪ 音量</button>
         </div>
         <div class="tBest" id="bestTxt"></div>
-        <div class="tFoot">致敬《崩坏：星穹铁道》· 资源全内嵌 · 离线可玩</div>
+        <div class="tFoot">序章 CG · 教学楼/图书馆 前两章 · 终章星穹钟楼 · 资源全内嵌离线可玩</div>
       </div>
     </div>
 
@@ -129,6 +133,164 @@
       <div class="edHint">点击继续</div>
     </div>
 
+    <!-- ===== story shell: lobby / chapters / opening CG / legacy battles ===== -->
+    <div id="shRoot" class="hidden">
+      <!-- 大厅主界面 -->
+      <section id="scr-lobby" class="screen active">
+        <div class="lobby-bg" style="background-image:url(assets/img/bg_scene.jpg)"></div>
+        <div class="topbar">
+          <div class="pcard">
+            <div class="avat"><img src="assets/img/hero_q.jpg" alt=""></div>
+            <div class="pmeta"><div class="n" id="lobbyName">无名宿主</div><div>Lv.<span id="lobbyLv">1</span> · <span class="b" id="lobbyPower">战力 1,200</span></div></div>
+          </div>
+          <div class="cur">
+            <div class="cbar g"><img class="cico" src="assets/img/x_coin.jpg" alt=""><span id="curGold">0</span></div>
+            <div class="cbar f"><img class="cico" src="assets/img/x_fategem.jpg" alt=""><span id="curFate">0</span></div>
+          </div>
+        </div>
+        <div class="heroStage"><img src="assets/img/hero_stand.png" alt=""><div class="powerTag" id="powerTag">战力 1,200</div></div>
+        <div class="fateEntry" onclick="AUDIO.sfx('click');Shell.open('gacha')">
+          <div class="l">天命广告系统</div>
+          <div class="r" id="lobbyFateTxt">今日剩余 <b id="lobbyFateLeft">10</b>/10 次 ›</div>
+        </div>
+        <div class="sideEntry">
+          <div class="final" onclick="AUDIO.sfx('click');Shell.open('stages')">终章</div>
+          <div onclick="Shell.doSign()">签到<span class="dot" id="dotSign"></span></div>
+          <div onclick="Shell.toast('限时活动：诡异潮汐，敬请期待')">活动</div>
+        </div>
+        <div class="navbar" id="navbar">
+          <div data-go="stages" class="on"><span>◇</span>副本</div>
+          <div data-go="team"><span>◈</span>编队</div>
+          <div data-go="grow"><span>✦</span>养成</div>
+          <div data-go="gacha"><span>✧</span>天命系统</div>
+          <div data-go="me"><span>◉</span>我的</div>
+        </div>
+      </section>
+
+      <!-- 副本：前两章 + 终章 -->
+      <section id="scr-stages" class="screen">
+        <div class="page">
+          <div class="ptop"><button class="mini" onclick="AUDIO.sfx('click');Shell.open('lobby')">返回</button><span class="t">副本</span></div>
+          <div id="stageList"></div>
+          <div class="card" style="font-size:10px;color:#6f6688;line-height:1.9;margin-top:6px">
+            第一章「教学楼 · 晚自习不下课」与第二章「图书馆 · 闭馆之后」沿用回合战斗：敌方最多 6 只、分批增援，我方 6 人，开局先上 1–3 人，空位可增援。<br>
+            最后一关「终章 · 校钟楼顶层」为星穹演播厅的最终 BOSS 战（行动条 / 战技点 / 终结技 cut-in / 击破 / 终幕弹幕）。
+          </div>
+        </div>
+      </section>
+
+      <!-- 编队 -->
+      <section id="scr-team" class="screen">
+        <div class="page">
+          <div class="ptop"><button class="mini" onclick="AUDIO.sfx('click');Shell.open('lobby')">返回</button><span class="t">编队 · 上场 6 人</span></div>
+          <div id="teamList"></div>
+          <div class="secT">未上场</div>
+          <div id="benchList"></div>
+        </div>
+      </section>
+
+      <!-- 养成 -->
+      <section id="scr-grow" class="screen">
+        <div class="page">
+          <div class="ptop"><button class="mini" onclick="AUDIO.sfx('click');Shell.open('lobby')">返回</button><span class="t">养成 · 宿主</span></div>
+          <div id="growBox"></div>
+        </div>
+      </section>
+
+      <!-- 天命系统 -->
+      <section id="scr-gacha" class="screen">
+        <div class="page">
+          <div class="ptop"><button class="mini" onclick="AUDIO.sfx('click');Shell.open('lobby')">返回</button><span class="t">天命广告系统</span></div>
+          <div class="gwrap">
+            <div class="gintro">叮 —— 恭喜宿主觉醒天命广告系统，浏览天命广告即可获得不同奖励，提升战力，一路逆袭。</div>
+            <div class="gnote" id="gNewbie">新手奖励：首次免费天命浏览 ×1</div>
+            <div class="gcount">今日剩余天命浏览 <b id="gFateLeft">10</b>/10（凌晨刷新）</div>
+            <div class="gcard" id="gCard"><div class="q">?</div></div>
+            <button class="actbtn" id="btnDraw">免费浏览</button>
+            <div class="pity" id="pityTxt"></div>
+          </div>
+          <div class="secT">天命商城</div>
+          <div id="shopList"></div>
+          <div class="card" style="font-size:10px;color:#6f6688;line-height:1.8;margin-top:8px">
+            浏览为盲抽：奖励随机，品质随境界提升，概率公示见养成页。<br>
+            重复获得的物品自动折算为天命值，可在商城定向兑换。
+          </div>
+        </div>
+      </section>
+
+      <!-- 我的 -->
+      <section id="scr-me" class="screen">
+        <div class="page">
+          <div class="ptop"><button class="mini" onclick="AUDIO.sfx('click');Shell.open('lobby')">返回</button><span class="t">我的</span></div>
+          <div id="meBox"></div>
+        </div>
+      </section>
+
+      <!-- 角色属性 -->
+      <section id="scr-hero" class="screen">
+        <div class="page">
+          <div class="ptop"><button class="mini" onclick="AUDIO.sfx('click');Shell.open('team')">返回</button><span class="t">宿主 · 属性</span></div>
+          <div id="heroContent"></div>
+        </div>
+      </section>
+
+      <!-- 前两章回合战斗 -->
+      <section id="scr-battle" class="screen">
+        <div class="btop">
+          <span class="chap">✦　<b id="btStage">教学楼 · 第一章</b></span>
+          <span class="rnd" id="btRound">回合 1/30</span>
+          <button class="mini on" id="btnSpeed">×2</button>
+          <button class="mini" id="btnQuit">退出</button>
+        </div>
+        <div class="queue" id="queueBar"></div>
+        <div class="field" id="field">
+          <div class="arena">
+            <div class="camp ally" id="campAlly"></div>
+            <div class="camp enemy" id="campEnemy"></div>
+          </div>
+          <div class="logWin" id="logWin"></div>
+          <div class="pops" id="pops"></div>
+        </div>
+        <div class="cmdpanel">
+          <div class="pbar">
+            <div class="pface"><img id="pFaceImg" alt=""></div>
+            <div class="pinfo">
+              <div class="pname" id="pName">宿主</div>
+              <div class="pline hp"><i></i><b id="hsHp">1200/1200</b></div>
+              <div class="pline en"><i></i><b id="hsEn">0</b></div>
+            </div>
+            <div class="pturn">当前回合 <em>→</em></div>
+            <div class="pdots"><span>◈</span><span>✦</span><span>❖</span></div>
+          </div>
+          <div class="cmds" id="cmds">
+            <button data-act="attack"><i>⚔</i><em>攻击</em></button>
+            <button data-act="skill"><i>✦</i><em>技能</em><s id="skCost">100/60 能量</s></button>
+            <button data-act="item"><i>⚗</i><em>道具</em><s id="itemCount">×2</s></button>
+            <button data-act="refill"><i>▤</i><em>召唤</em><s id="refillCount">后备 0</s></button>
+            <button data-act="defend"><i>⛨</i><em>防御</em><s>减伤 50%</s></button>
+          </div>
+          <div class="sub hidden" id="subMenu"></div>
+          <div class="hint"><span id="hint">选择行动</span><b>?</b></div>
+        </div>
+      </section>
+
+      <div class="cutin hidden" id="cutin"><img alt=""></div>
+      <div class="overlay hidden" id="overlay"></div>
+
+      <!-- 开场剧情 CG -->
+      <div id="cgView">
+        <div class="cgStage" id="cgStage"></div>
+        <div class="cgTap" id="cgTap"></div>
+        <div class="cgTop">
+          <span class="t">序章 · 异变之夜</span>
+          <span class="cgSkip" id="cgSkip">跳过</span>
+        </div>
+        <div class="cgCap" id="cgCap"></div>
+        <div class="cgFoot"><span class="cgDots" id="cgDots"></span></div>
+        <div class="cgHint">轻触继续 ›</div>
+      </div>
+    </div>
+
     <div id="modalLayer" class="hidden"></div>
     <div id="toast"></div>
     <div id="fader"></div>
@@ -152,6 +314,8 @@
 <script src="src/js/auto.js"></script>
 <script src="src/js/cutin.js"></script>
 <script src="src/js/render.js"></script>
+<script src="src/js/shell.js"></script>
+<script src="src/js/legacybattle.js"></script>
 <script src="src/js/ui.js"></script>
 <script src="src/js/input.js"></script>
 <script src="src/js/main.js"></script>
