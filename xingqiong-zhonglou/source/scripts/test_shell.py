@@ -73,6 +73,7 @@ def main():
         pg.click('#navbar div[data-go="team"]')
         pg.wait_for_timeout(700)
         shot(pg, "s04_team")
+        print("team:", pg.evaluate("({team: Shell.S.team.length, owned: Object.keys(Shell.S.owned).length, note: document.querySelector('#benchList').innerText.slice(0,26)})"))
         pg.click("#scr-team .ptop .mini")
         pg.wait_for_timeout(500)
         pg.click('#navbar div[data-go="grow"]')
@@ -114,7 +115,13 @@ def main():
                 break
             cmd = pg.evaluate("!document.getElementById('cmds').classList.contains('hidden') && !!LegacyBattle.state.resolve")
             if cmd:
-                if i % 7 == 6:
+                if i < 2:
+                    pg.click('#cmds button[data-act="refill"]')
+                    pg.wait_for_timeout(400)
+                    pg.click('#subMenu button')
+                    pg.wait_for_timeout(800)
+                    print("refill -> field allies:", pg.evaluate("LegacyBattle.state.allies.filter(u=>u.alive).length"), "reserve:", pg.evaluate("LegacyBattle.state.reserve.length"))
+                elif i % 7 == 6:
                     pg.click('#cmds button[data-act="defend"]')
                 else:
                     pg.click('#cmds button[data-act="attack"]')

@@ -81,15 +81,19 @@ var Shell = {
   COMPS: [
     { id: "zhaotie", name: "赵铁", role: "坦克", ch: "赵", hp: 1900, atk: 70, def: 150, spd: 88, rarity: "精良",
       fig: "assets/img/fig_zhaotie.png", icon: "assets/img/av_zhaotie.jpg",
+      card: "assets/img/ult_zhaotie.jpg", ult: "assets/img/ult_zhaotie.jpg",
       skill: { name: "挡在前面", type: "guard", ratio: 0.3, desc: "自身回血并减伤一回合" } },
     { id: "linyi", name: "林一", role: "输出", ch: "林", hp: 900, atk: 140, def: 70, spd: 112, rarity: "精良",
       fig: "assets/img/fig_linyi.png", icon: "assets/img/av_linyi.jpg",
+      card: "assets/img/ult_linyi.jpg", ult: "assets/img/ult_linyi.jpg",
       skill: { name: "一笔判", type: "single", ratio: 2.2, desc: "单体 220% 伤害" } },
     { id: "bailu", name: "白露", role: "群攻", ch: "白", hp: 1000, atk: 110, def: 80, spd: 104, rarity: "精良",
       fig: "assets/img/fig_bailu.png", icon: "assets/img/av_bailu.jpg",
+      card: "assets/img/ult_bailu.jpg", ult: "assets/img/ult_bailu.jpg",
       skill: { name: "晚风过场", type: "aoe", ratio: 1.3, desc: "全体 130% 伤害" } },
     { id: "chenmo", name: "陈默", role: "控制", ch: "陈", hp: 950, atk: 95, def: 85, spd: 120, rarity: "精良",
       fig: "assets/img/fig_chenmo.png", icon: "assets/img/av_chenmo.jpg",
+      card: "assets/img/ult_chenmo.jpg", ult: "assets/img/ult_chenmo.jpg",
       skill: { name: "噤声", type: "stun", ratio: 0.8, desc: "80% 伤害并眩晕 1 回合" } },
     { id: "shenzhiwei", name: "沈知微", role: "术刃", ch: "沈", rarity: "史诗",
       img: "assets/img/shen_q.jpg", card: "assets/img/shen_card.jpg", pose: "assets/img/shen_pose.jpg", ult: "assets/img/shen_ult.jpg",
@@ -148,7 +152,8 @@ var Shell = {
   defaultState: function () {
     return {
       name: "无名宿主", lv: 1, gold: 800, fate: 0, mats: 0,
-      owned: { shenzhiwei: true }, team: ["shenzhiwei"],
+      owned: { shenzhiwei: true, zhaotie: true, linyi: true, bailu: true, chenmo: true },
+      team: ["shenzhiwei", "zhaotie", "linyi", "bailu", "chenmo"], teamAll: 1,
       cleared: [false, false, false, false, false, false, false],
       pity: 0, fateLeft: 10, daily: shToday(), signed: "",
       powerBonus: 0, hpBonus: 0, defBonus: 0, skillBonus: 0, nextBuff: false, buffTurns: 0, seenCg: 0, freeUsed: 0,
@@ -171,6 +176,12 @@ var Shell = {
     if (!this.S.cleared) this.S.cleared = [];
     while (this.S.cleared.length < this.STAGES.length) this.S.cleared.push(false);
     if (!this.S.bag) this.S.bag = d.bag;
+    if (!this.S.owned) this.S.owned = {};
+    var ids = this.COMPS.map(function (c) { return c.id; });
+    for (var ci = 0; ci < ids.length; ci++) this.S.owned[ids[ci]] = true;
+    if (!Array.isArray(this.S.team)) this.S.team = [];
+    this.S.team = this.S.team.filter(function (x) { return ids.indexOf(x) >= 0; });
+    if (!this.S.teamAll) { this.S.team = ids.slice(); this.S.teamAll = 1; }
     this.dailyCheck();
   },
   dailyCheck: function () {
@@ -505,12 +516,15 @@ var Shell = {
       }
       bl.appendChild(row);
     });
+    if (!bl.children.length) {
+      bl.innerHTML = '<div class="card" style="font-size:10.5px;color:#8f84b0;line-height:1.9;text-align:center">全部同伴已上阵：宿主 + 沈知微 / 赵铁 / 林一 / 白露 / 陈默<br>前两章战斗开局先上 3 人，其余 2 人可在战斗中「召唤」增援补位。</div>';
+    }
   },
   openCompCard: function (id) {
     var self = this, c = this.compsById(id); if (!c) return;
     var s = this.compStats(c);
     var head = c.card
-      ? '<img src="' + c.card + '" style="width:100%;border-radius:10px;display:block;margin-bottom:11px" alt="">'
+      ? '<img src="' + c.card + '" style="width:100%;max-height:318px;object-fit:cover;object-position:center 22%;border-radius:10px;display:block;margin-bottom:11px" alt="">'
       : '<div style="height:148px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:6px"><img src="' + c.fig + '" style="height:100%;object-fit:contain" alt=""></div>';
     this.panel('<div class="panel" style="padding:12px">' + head +
       '<div class="ptitle" style="font-size:20px">' + c.name + '</div>' +
