@@ -127,7 +127,7 @@ try {
       await evaluate('window.__STARWISH__.setFpsCap(8)');
       await sleep(300);
       const shot = await send('Page.captureScreenshot', { format: 'png', fromSurface: true });
-      await evaluate('window.__STARWISH__.setFpsCap(40)');
+      await evaluate('window.__STARWISH__.setFpsCap(60)');
       await sleep(120);
       const file = join(outDir, `${tag}${s.name}.png`);
       writeFileSync(file, Buffer.from(shot.data, 'base64'));

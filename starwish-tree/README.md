@@ -80,12 +80,12 @@ npm run verify
 
 ## 五、性能与稳定性设计
 
-- **帧率上限 40fps**：无头环境 rAF 不限帧，统一限帧避免 GPU 命令队列堆积。
-- **渲染分辨率预算**：`basePR` 初始质量 0.86，像素预算 1.05e6；`autoQuality` 在持续低于 32fps 时按 0.1 步进降至 0.58。
-- **着色器预热**：启动时临时显示全部隐藏对象，调用 `renderer.compileAsync(scene, camera)` 预编译所有材质（含 `shockProto` 冲击环母材质），避免播放中途首次编译造成卡顿。
+- **帧率上限 60fps**：无头环境 rAF 不限帧，统一限帧避免 GPU 命令队列堆积。
+- **渲染分辨率预算**：像素预算 1.05e6（1440×900 下 DPR 约 0.9），初始质量 1.0；`autoQuality` 在持续低于 30fps 时按 0.12 步进降至 0.64。
+- **着色器预热**：启动时临时显示全部隐藏对象，调用 `renderer.compileAsync(scene, camera)` 预编译所有材质，避免播放中途首次编译造成卡顿。
 - **轻量材质**：装饰球 / 礼物 / 冰晶使用 `MeshStandardMaterial` 而非 `MeshPhysicalMaterial`，减少 clearcoat 逐片元开销；仅保留 2 盏点光源 + 平行光 + 半球光。
 - **点精灵限幅**：各粒子 Shader 对 `gl_PointSize` 设上限（松枝团 92、针叶 64、光带 72、灯串光晕 72、雪花 30、烟花 56），控制加色混合 overdraw。
-- **对象池与实例化**：雪花、尘埃、烟花全部为预分配 `BufferGeometry` + 对象池；装饰球按 5 种材质分组 `InstancedMesh`，每帧仅更新矩阵；冲击环共享 `RingGeometry(0.9, 1.0, 64)`，材质 `.clone()` 复用已编译程序。
+- **对象池与实例化**：雪花、尘埃、烟花全部为预分配 `BufferGeometry` + 对象池，并带并发粒子上限与连续许愿降载；装饰球按 5 种材质分组 `InstancedMesh`，每帧仅更新矩阵；冲击感由星芒脉冲、屏幕闪光与烟花承担，不额外叠加全屏冲击环网格。
 - **时间无关动画**：全部动画基于 `dt` 更新，`dt` 上限 0.05s，暂停 / 后台切换不跳变。
 - **上下文兜底**：监听 `webglcontextlost`（`preventDefault`）与 `webglcontextrestored`（自动重载恢复）。
 - **移动端适配**：`compact` 布局 + `Q = 0.64` 精简针叶 / 内芯 / 光带 / 灯串 / 星点 / 雪量。
@@ -94,15 +94,17 @@ npm run verify
 
 ## 六、实测结果
 
-验收命令：`npm run verify`（Windows 11 / Node v22 / Chrome headless / AMD Radeon 610M D3D11）
+验收命令：`npm run verify`（Windows 11 / Node v22 / Chrome headless / NVIDIA GeForce RTX 4060 Laptop GPU，ANGLE D3D11）
+
+> 验收分三段各自使用全新浏览器会话（交互检查 / 自然全流程播放 / 移动端布局），避免单页长时间压力累积导致的无头驱动波动。
 
 - 自动化检查：**26 / 26 全部通过**，`errors = 0`，`warnings = 0`，无外部请求。
-- 自然全流程播放：49.4 秒内 `T=0 → 47.1`，依次经过章节 0–6，终章祝福显示，峰值烟花粒子 313，最大卡顿 0ms，全程 `contextLost = false`。
-- 帧率：稳定 30–40fps（默认 40fps 上限；终章重负载自动质量 0.58、DPR 0.52 下保持 30fps）。
-- 多时间点截图（`npm run shots`）：7 张桌面截图全部成功，0 报错 / 0 警告 / 0 上下文丢失。
+- 自然全流程播放：50.3 秒内 `T=0 → 47.17`，依次经过章节 0–6，终章祝福显示，峰值烟花粒子 254，最大卡顿 0ms，全程 `contextLost = false`。
+- 帧率：终章实测渲染帧率 **51.4fps**（`quality = 1`，`dpr = 0.9`，60fps 上限）；自然播放阶段平滑帧率最低 48fps，无长卡顿。
+- 多时间点截图（`npm run shots`）：7 张桌面截图全部成功，0 报错 / 0 警告 / 0 上下文丢失，恢复播放后实测 52.2fps。
 - 关键对象计数（桌面）：`blobs 1008, needles 9504, ribbon 2200, garland 540, ornaments 60, gifts 11, snow 1450, stars 1750, fwMax 4200, dust 380`。
 
-> 说明：在无头 / 远程桌面等 rAF 不受垂直同步约束的环境里，若长时间以 60fps 提交超出集显能力的渲染量，可能触发驱动 TDR 造成 WebGL 上下文丢失。本项目已通过限帧 40fps、分辨率预算、着色器预热与轻量材质消除该问题；如遇偶发上下文丢失页面会自动重载恢复。
+> 硬件提示：在双显卡笔记本上，若浏览器默认使用核显（如 AMD Radeon 610M），长时间高负载 WebGL 可能触发驱动 TDR 造成上下文丢失。建议在 Windows「设置 → 系统 → 屏幕 → 显示卡」中把浏览器设为「高性能」（本机已为 Chrome 设置 NVIDIA 高性能首选项）；页面同时内置上下文丢失自动重载恢复、限帧与自适应降质兜底。
 
 ---
 
@@ -120,7 +122,7 @@ npm run verify
 ├─ scripts/
 │  ├─ export-standalone.mjs # dist/index.html → 星愿圣诞树.html
 │  ├─ preview.mjs           # 多时间点无头截图 + 状态 / FPS / 日志
-│  └─ verify.mjs            # 26 项自动验收 + 自然播放 + 移动端检查
+│  └─ verify.mjs            # 26 项自动验收（交互 / 自然播放 / 移动端三段独立会话）
 ├─ preview/
 │  ├─ final/                # 最终 7 张预览截图
 │  └─ verify-report.json    # 最近一次验收报告

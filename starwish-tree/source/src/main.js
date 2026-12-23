@@ -1391,9 +1391,17 @@ function spawnParticle(x, y, z, vx, vy, vz, life, size, c, drag, grav, twAmt) {
   fw.r[i] = c.r; fw.g[i] = c.g; fw.b[i] = c.b;
   fw.drag[i] = drag; fw.grav[i] = grav; fw.phase[i] = rand(TAU); fw.twAmt[i] = twAmt;
 }
+function fwLive() {
+  let n = 0;
+  for (let i = 0; i < FW_MAX; i++) if (fw.active[i]) n++;
+  return n;
+}
 function emitBurst(x, y, z, opts = {}) {
+  const live = fwLive();
+  if (live > 560) return;
   const pal = getPalette(opts.palette || 'gold');
-  const count = Math.round((opts.count ?? 160) * (compact ? 0.85 : 1));
+  let count = Math.round((opts.count ?? 160) * (compact ? 0.85 : 1));
+  if (live > 320) count = Math.max(12, Math.round(count * 0.5));
   const baseSpeed = opts.speed ?? 4.4;
   const lifeBase = opts.life ?? 1.7;
   const sizeBase = opts.size ?? 0.085;
@@ -1494,52 +1502,20 @@ function clearFireworks() {
 }
 
 const shocks = [];
-const shockGeo = new THREE.RingGeometry(0.9, 1.0, 64);
-const shockProtoMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, side: THREE.DoubleSide, fog: false });
-const shockProto = new THREE.Mesh(shockGeo, shockProtoMat);
-shockProto.visible = false;
-scene.add(shockProto);
-function spawnShock(pos, { color = '#ffe0a4', start = 0.4, end = 13, dur = 1.35, opacity = 0.85 } = {}) {
-  const mat = shockProtoMat.clone();
-  mat.color.copy(C(color));
-  mat.opacity = opacity;
-  const mesh = new THREE.Mesh(shockGeo, mat);
-  mesh.position.copy(pos);
-  mesh.renderOrder = 10;
-  scene.add(mesh);
-  shocks.push({ mesh, mat, t: 0, dur, start, end, opacity });
-}
-function clearShocks() {
-  for (const s of shocks) { scene.remove(s.mesh); s.mat.dispose(); }
-  shocks.length = 0;
-}
-function updateShocks(dt) {
-  for (let i = shocks.length - 1; i >= 0; i--) {
-    const s = shocks[i];
-    s.t += dt;
-    const k = s.t / s.dur;
-    if (k >= 1) {
-      scene.remove(s.mesh);
-      s.mat.dispose();
-      shocks.splice(i, 1);
-      continue;
-    }
-    s.mesh.scale.setScalar(lerp(s.start, s.end, easeOutCubic(k)));
-    s.mat.opacity = s.opacity * Math.pow(1 - k, 2.0);
-    s.mesh.quaternion.copy(camera.quaternion);
-  }
-}
+function spawnShock() {}
+function clearShocks() { shocks.length = 0; }
+function updateShocks() {}
 
 /* ============================================================
    Scripted fireworks & state
    ============================================================ */
 const SCRIPTED = [
-  { t: 34.2, from: [-6.2, 0.9, -2.6], to: [-5.2, 7.6, -3.4], count: 125, palette: 'rose', speed: 4.2, life: 1.6, dur: 0.78 },
-  { t: 35.25, from: [6.3, 0.9, -2.4], to: [5.2, 8.0, -3.9], count: 125, palette: 'cyan', speed: 4.2, life: 1.6, dur: 0.78 },
-  { t: 36.3, from: [0.5, 1.0, -1.6], to: [0.0, 8.3, -4.8], count: 175, palette: 'gold', speed: 4.6, life: 1.8, grav: 1.35, dur: 0.85 },
-  { t: 37.5, from: [-4.2, 0.9, -4.4], to: [-3.6, 7.9, -5.6], count: 130, palette: 'violet', speed: 4.0, life: 1.7, dur: 0.82 },
-  { t: 38.6, from: [4.6, 0.9, -4.2], to: [4.0, 8.2, -5.8], count: 130, palette: 'candy', speed: 4.0, life: 1.7, dur: 0.82 },
-  { t: 39.7, from: [0, 0.8, 0.6], to: [-0.2, 8.0, -2.8], count: 190, palette: 'gold', speed: 4.7, life: 1.9, grav: 1.25, dur: 0.8 },
+  { t: 34.2, from: [-6.2, 0.9, -2.6], to: [-5.2, 7.6, -3.4], count: 105, palette: 'rose', speed: 4.2, life: 1.6, dur: 0.78 },
+  { t: 35.25, from: [6.3, 0.9, -2.4], to: [5.2, 8.0, -3.9], count: 105, palette: 'cyan', speed: 4.2, life: 1.6, dur: 0.78 },
+  { t: 36.3, from: [0.5, 1.0, -1.6], to: [0.0, 8.3, -4.8], count: 140, palette: 'gold', speed: 4.5, life: 1.8, grav: 1.35, dur: 0.85 },
+  { t: 37.5, from: [-4.2, 0.9, -4.4], to: [-3.6, 7.9, -5.6], count: 105, palette: 'violet', speed: 4.0, life: 1.7, dur: 0.82 },
+  { t: 38.6, from: [4.6, 0.9, -4.2], to: [4.0, 8.2, -5.8], count: 105, palette: 'candy', speed: 4.0, life: 1.7, dur: 0.82 },
+  { t: 39.7, from: [0, 0.8, 0.6], to: [-0.2, 8.0, -2.8], count: 150, palette: 'gold', speed: 4.6, life: 1.9, grav: 1.25, dur: 0.8 },
 ].map((s) => ({ ...s, done: false }));
 
 const seq = {
@@ -1552,12 +1528,13 @@ const BURST_SKY = [
   [-5.2, 7.6, -3.4], [5.2, 8.0, -3.9], [0.0, 8.3, -4.8], [-3.6, 7.9, -5.6], [4.0, 8.2, -5.8], [0.2, 8.0, -2.8],
 ];
 function idleBurst() {
+  if (fwLive() > 220) return;
   const pal = ['gold', 'rose', 'cyan', 'violet', 'candy', 'emerald', 'gold'][(rand() * 7) | 0];
   const p = BURST_SKY[(rand() * BURST_SKY.length) | 0];
   launchShell({
     from: [p[0] * 0.45 + rand(-1, 1), 0.9, p[2] + rand(-0.6, 0.8)],
     to: [p[0] + rand(-0.6, 0.6), p[1] + rand(-0.3, 0.4), p[2] + rand(-0.5, 0.4)],
-    count: rand(125, 175), palette: pal, speed: rand(3.9, 4.6), life: rand(1.5, 1.9), dur: rand(0.7, 0.95),
+    count: rand(100, 145), palette: pal, speed: rand(3.9, 4.6), life: rand(1.5, 1.9), dur: rand(0.7, 0.95),
     ring: rand() < 0.2, willow: rand() < 0.16,
   });
 }
@@ -1769,20 +1746,25 @@ function doWish() {
   seq.wishIdx = (seq.wishIdx + 1) % WISH_LINES.length;
   setWishLine(WISH_LINES[seq.wishIdx], true);
   triggerFlash();
+  clearShocks();
+  const live = fwLive();
   const starPos = _v3.set(0, starGroup.position.y, 0).clone();
-  spawnShock(starPos, { color: '#ffe3b0', start: 0.3, end: 6.5, dur: 1.3, opacity: 0.55 });
-  spawnShock(new THREE.Vector3(0, 0.6, 0), { color: '#8fe7ff', start: 0.4, end: 4.5, dur: 1.1, opacity: 0.28 });
-  emitBurst(0, starGroup.position.y, 0, { count: 150, palette: seq.wishIdx % 2 === 0 ? 'gold' : 'rose', speed: 3.4, life: 2.1, size: 0.085, drag: 1.15, grav: 1.05, twinkle: 0.45 });
-  emitBurst(0, starGroup.position.y, 0, { count: 70, palette: 'white', speed: 2.0, life: 2.4, size: 0.068, drag: 1.5, grav: 0.55, willow: true });
-  emitBurst(0, 0.7, 0, { count: 64, palette: 'gold', speed: 1.3, life: 1.7, size: 0.058, drag: 1.6, grav: -0.25, ring: true });
+  spawnShock(starPos, { color: '#ffe3b0', start: 0.3, end: 5.5, dur: 1.2, opacity: 0.5 });
+  if (live < 430) {
+    const k = live > 240 ? 0.5 : 1;
+    emitBurst(0, starGroup.position.y, 0, { count: Math.round(115 * k), palette: seq.wishIdx % 2 === 0 ? 'gold' : 'rose', speed: 3.6, life: 2.0, size: 0.085, drag: 1.15, grav: 1.05, twinkle: 0.45 });
+    emitBurst(0, starGroup.position.y, 0, { count: Math.round(50 * k), palette: 'white', speed: 2.0, life: 2.2, size: 0.068, drag: 1.5, grav: 0.55, willow: true });
+    emitBurst(0, 0.7, 0, { count: Math.round(45 * k), palette: 'gold', speed: 1.3, life: 1.6, size: 0.058, drag: 1.6, grav: -0.25, ring: true });
+  }
   const picks = [0, 2, 5, 3, 1];
-  for (let i = 0; i < 2; i++) {
+  const shellN = live > 260 ? 1 : 2;
+  for (let i = 0; i < shellN; i++) {
     const p = BURST_SKY[picks[(seq.wishIdx + i) % picks.length]];
     const pal = ['gold', 'rose', 'cyan', 'violet', 'candy'][(seq.wishIdx + i) % 5];
     launchShell({
       from: [p[0] * 0.4, 0.9, p[2] + 0.7],
       to: [p[0] + rand(-0.4, 0.4), p[1] + rand(0, 0.3), p[2]],
-      count: 150, palette: pal, speed: rand(4.3, 4.8), life: 1.8, dur: 0.5 + i * 0.1, grav: 1.45,
+      count: 120, palette: pal, speed: rand(4.2, 4.6), life: 1.7, dur: 0.5 + i * 0.1, grav: 1.45,
     });
   }
 }
@@ -1795,11 +1777,13 @@ function skipToFinale() {
   seq.flags.finaleShock = true;
   seq.flags.finaleBurst = true;
   seq.pulse = 1;
-  spawnShock(new THREE.Vector3(0, STAR_Y, 0), { color: '#ffe3b0', start: 0.3, end: 6.5, dur: 1.3, opacity: 0.55 });
+  spawnShock(new THREE.Vector3(0, STAR_Y, 0), { color: '#ffe3b0', start: 0.3, end: 5.5, dur: 1.2, opacity: 0.5 });
   triggerFlash();
-  for (let i = 0; i < 2; i++) {
+  const liveSkip = fwLive();
+  const skipN = liveSkip > 420 ? 1 : 2;
+  for (let i = 0; i < skipN; i++) {
     const p = BURST_SKY[[0, 2][i]];
-    launchShell({ from: [p[0] * 0.35, 0.9, p[2] + 0.7], to: p, count: 165, palette: ['gold', 'rose'][i], speed: 4.5, life: 1.8, dur: 0.55 + i * 0.12, grav: 1.45 });
+    launchShell({ from: [p[0] * 0.35, 0.9, p[2] + 0.7], to: p, count: 130, palette: ['gold', 'rose'][i], speed: 4.4, life: 1.7, dur: 0.55 + i * 0.12, grav: 1.45 });
   }
   seq.nextIdle = seq.T + 3.2;
   seq.user.azGoal = 0; seq.user.polarGoal = 0; seq.user.zoomGoal = 0;
@@ -2157,7 +2141,7 @@ function applyVisuals(dt, allowPop) {
    ============================================================ */
 let viewW = 1, viewH = 1;
 let basePR = 1;
-let qualityScale = 0.86;
+let qualityScale = 1;
 let currentDPR = 1;
 let autoQuality = true;
 function applySize() {
@@ -2194,7 +2178,7 @@ window.__perfLog = [];
 window.__ctxLog = [];
 canvas.addEventListener('webglcontextlost', () => window.__ctxLog.push({ ev: 'lost', ms: Math.round(performance.now()), T: Math.round(seq.T * 100) / 100 }));
 canvas.addEventListener('webglcontextrestored', () => window.__ctxLog.push({ ev: 'restored', ms: Math.round(performance.now()), T: Math.round(seq.T * 100) / 100 }));
-let fpsCap = 40;
+let fpsCap = 60;
 let readyTime = 0;
 let renderedFrames = 0;
 let renderPaused = false;
@@ -2232,8 +2216,8 @@ function frame(now) {
       if (perfAcc >= 2.0) {
         const fps = perfFrames / perfAcc;
         perfAcc = 0; perfFrames = 0;
-        if (autoQuality && fps < Math.min(30, fpsCap * 0.8) && qualityScale > 0.58 && perfCooldown <= 0 && !document.hidden) {
-          qualityScale = Math.max(0.58, qualityScale - 0.1);
+        if (autoQuality && fps < 30 && qualityScale > 0.64 && perfCooldown <= 0 && !document.hidden) {
+          qualityScale = Math.max(0.64, qualityScale - 0.12);
           perfCooldown = 2.2;
           applySize();
         }
