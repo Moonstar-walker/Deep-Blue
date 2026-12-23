@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#030616" />
+  <meta name="description" content="星愿圣诞树 — 一棵被星光缓缓点亮的圣诞树，带粒子、烟花与圣诞祝福。" />
+  <title>星愿圣诞树 · Starwish Christmas Tree</title>
+</head>
+<body>
+  <canvas id="scene" aria-label="星愿圣诞树 3D 场景"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+
+  <header class="brand">
+    <span class="brand-star" aria-hidden="true">✦</span>
+    <div class="brand-text">
+      <div class="brand-name">星愿圣诞树</div>
+      <div class="brand-sub">STARWISH TREE · 2026</div>
+    </div>
+  </header>
+
+  <nav class="controls" aria-label="场景控制">
+    <button class="pill" id="musicBtn" type="button" aria-pressed="false" title="播放 / 暂停音乐盒">
+      <span class="ico">♪</span><span class="lbl">音乐盒</span>
+    </button>
+    <button class="pill" id="skipBtn" type="button" title="直接来到点亮时刻">
+      <span class="lbl">跳过等待</span>
+    </button>
+    <button class="pill" id="replayBtn" type="button" title="从星光降临开始重播">
+      <span class="lbl">重新点亮</span>
+    </button>
+  </nav>
+
+  <section class="wish" id="wish" aria-live="polite">
+    <div class="wish-eyebrow">MERRY CHRISTMAS · 2026</div>
+    <h1 class="wish-title" aria-label="圣诞快乐">
+      <span>圣</span><span>诞</span><span>快</span><span>乐</span>
+    </h1>
+    <p class="wish-line" id="wishLine">愿星光落满你的心愿，愿长夜总有灯火可亲。</p>
+    <button class="wish-btn" id="wishBtn" type="button"><i>✦</i> 点一颗星，许一个愿</button>
+  </section>
+
+  <footer class="timeline" aria-label="点亮进度">
+    <div class="chapter" id="chapter">
+      <span class="ch-idx" id="chIdx">01</span>
+      <div class="ch-body">
+        <div class="ch-name" id="chName">星火初临</div>
+        <div class="ch-en" id="chEn">A STAR IS BORN</div>
+      </div>
+    </div>
+    <div class="track" id="track">
+      <div class="track-fill" id="trackFill"></div>
+      <div class="track-dots" id="trackDots"></div>
+    </div>
+  </footer>
+
+  <div class="hint" id="hint">拖动旋转 · 滚轮缩放 · 点亮后点击星星许愿</div>
+
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-star" aria-hidden="true">✦</div>
+      <div class="loader-text">正在点亮星光</div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

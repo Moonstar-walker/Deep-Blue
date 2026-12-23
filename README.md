@@ -14,6 +14,7 @@
 | **SoloOps AI 动态路演** · SoloOps AI Pitch Deck | 14 页 16:9 动态路演：缺角圆环旋转切换四位 AI 员工、墨色从中心晕开的水墨转场、自动播放与讲稿 | https://moonstar-walker.github.io/Deep-Blue/soloops-ai/ | [`soloops-ai/`](soloops-ai/) |
 | **异变纪元：星穹钟楼** · Clockwork & Starlight | 《异变纪元》完整版：6 格开场过场 CG、大厅主界面（副本 / 编队 / 养成 / 天命广告系统 / 我的）、教学楼与图书馆前两章 6 关回合副本，以及作为最后一关的终章最终 Boss 战（行动条、战技点、终结技三段 cut-in、破防击破、三幕＋终幕 Last Spell、三层无缝动态 BGM、Auto 演示与单文件离线分发） | https://moonstar-walker.github.io/Deep-Blue/xingqiong-zhonglou/ | [`xingqiong-zhonglou/source/`](xingqiong-zhonglou/source/) |
 | **雪绒冬境** · Snowveil Globe | Three.js 可交互圣诞水晶球微缩场景：PBR 材质与玻璃菲涅耳着色器、原木小屋与可开关木门、壁炉 / 沙发室内陈设、麋鹿与圣诞树、雪花与烟雾对象池、风与昼夜控制 | https://moonstar-walker.github.io/Deep-Blue/snowveil-globe/ | [`snowveil-globe/source/`](snowveil-globe/source/) |
+| **星愿圣诞树** · Starwish Christmas Tree | Three.js 七章点亮动画：五角星拖尾降临、螺旋光带、自生长松枝粒子树、灯串与 60 颗装饰球、11 个礼盒、极光夜空与对象池许愿烟花、程序化八音盒 | https://moonstar-walker.github.io/Deep-Blue/starwish-tree/ | [`starwish-tree/source/`](starwish-tree/source/) |
 
 ## 仓库结构
 
@@ -26,7 +27,8 @@ Deep-Blue/
 ├─ taohuayuan/                # 03 世外桃源：index.html + README + source/
 ├─ soloops-ai/                # 04 SoloOps AI 动态路演：index.html + assets + README
 ├─ xingqiong-zhonglou/        # 05 异变纪元：星穹钟楼：index.html + README + source/（原生 HTML/CSS/JS 多模块工程、素材与音频脚本）
-└─ snowveil-globe/            # 06 雪绒冬境：index.html + README + source/
+├─ snowveil-globe/            # 06 雪绒冬境：index.html + README + source/
+└─ starwish-tree/             # 07 星愿圣诞树：index.html + README + source/
 ```
 
 ## 发布约定
