@@ -1,0 +1,1043 @@
+{
+  "ok": true,
+  "generatedAt": "2026-12-23T09:46:59.190Z",
+  "artifact": "C:\\Users\\moon-\\Documents\\字节跳动\\雪绒冬境\\雪绒冬境.html",
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 1
+  },
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "loadedInMs": 9879,
+  "readyMs": 9856,
+  "domDay": {
+    "title": "雪绒冬境 · Snowveil Globe",
+    "mode": "day",
+    "snowVal": "小雪",
+    "snowActive": "1",
+    "windVal": "微风 · 28",
+    "dirVal": "吹向东南 · 130°",
+    "dirArrow": "rotate(130deg)",
+    "windPreset": "windBreeze",
+    "timeVal": "白天 · 清透晴雪",
+    "timeActive": "day",
+    "loaderHidden": true,
+    "canvas": [
+      1296,
+      810,
+      1440,
+      900
+    ],
+    "panelVisible": true,
+    "externalTags": 0
+  },
+  "domHeavy": {
+    "title": "雪绒冬境 · Snowveil Globe",
+    "mode": "day",
+    "snowVal": "大雪",
+    "snowActive": "2",
+    "windVal": "微风 · 28",
+    "dirVal": "吹向东南 · 130°",
+    "dirArrow": "rotate(130deg)",
+    "windPreset": "windBreeze",
+    "timeVal": "白天 · 清透晴雪",
+    "timeActive": "day",
+    "loaderHidden": true,
+    "canvas": [
+      1152,
+      720,
+      1440,
+      900
+    ],
+    "panelVisible": true,
+    "externalTags": 0
+  },
+  "domOff": {
+    "title": "雪绒冬境 · Snowveil Globe",
+    "mode": "day",
+    "snowVal": "停雪",
+    "snowActive": "0",
+    "windVal": "微风 · 28",
+    "dirVal": "吹向东南 · 130°",
+    "dirArrow": "rotate(130deg)",
+    "windPreset": "windBreeze",
+    "timeVal": "白天 · 清透晴雪",
+    "timeActive": "day",
+    "loaderHidden": true,
+    "canvas": [
+      1152,
+      720,
+      1440,
+      900
+    ],
+    "panelVisible": true,
+    "externalTags": 0
+  },
+  "domLight": {
+    "title": "雪绒冬境 · Snowveil Globe",
+    "mode": "day",
+    "snowVal": "小雪",
+    "snowActive": "1",
+    "windVal": "微风 · 28",
+    "dirVal": "吹向东南 · 130°",
+    "dirArrow": "rotate(130deg)",
+    "windPreset": "windBreeze",
+    "timeVal": "白天 · 清透晴雪",
+    "timeActive": "day",
+    "loaderHidden": true,
+    "canvas": [
+      1152,
+      720,
+      1440,
+      900
+    ],
+    "panelVisible": true,
+    "externalTags": 0
+  },
+  "domWindEast": {
+    "title": "雪绒冬境 · Snowveil Globe",
+    "mode": "day",
+    "snowVal": "大雪",
+    "snowActive": "2",
+    "windVal": "强风 · 90",
+    "dirVal": "吹向东 · 90°",
+    "dirArrow": "rotate(90deg)",
+    "windPreset": "windStrong",
+    "timeVal": "白天 · 清透晴雪",
+    "timeActive": "day",
+    "loaderHidden": true,
+    "canvas": [
+      1152,
+      720,
+      1440,
+      900
+    ],
+    "panelVisible": true,
+    "externalTags": 0
+  },
+  "domCalm": {
+    "title": "雪绒冬境 · Snowveil Globe",
+    "mode": "day",
+    "snowVal": "大雪",
+    "snowActive": "2",
+    "windVal": "无风 · 0",
+    "dirVal": "吹向西 · 270°",
+    "dirArrow": "rotate(270deg)",
+    "windPreset": "windCalm",
+    "timeVal": "白天 · 清透晴雪",
+    "timeActive": "day",
+    "loaderHidden": true,
+    "canvas": [
+      1152,
+      720,
+      1440,
+      900
+    ],
+    "panelVisible": true,
+    "externalTags": 0
+  },
+  "domNight": {
+    "title": "雪绒冬境 · Snowveil Globe",
+    "mode": "night",
+    "snowVal": "小雪",
+    "snowActive": "1",
+    "windVal": "微风 · 28",
+    "dirVal": "吹向东南 · 130°",
+    "dirArrow": "rotate(130deg)",
+    "windPreset": "windBreeze",
+    "timeVal": "夜晚 · 灯火流萤",
+    "timeActive": "night",
+    "loaderHidden": true,
+    "canvas": [
+      1152,
+      720,
+      1440,
+      900
+    ],
+    "panelVisible": true,
+    "externalTags": 0
+  },
+  "domBackDay": {
+    "title": "雪绒冬境 · Snowveil Globe",
+    "mode": "day",
+    "snowVal": "小雪",
+    "snowActive": "1",
+    "windVal": "微风 · 28",
+    "dirVal": "吹向东南 · 130°",
+    "dirArrow": "rotate(130deg)",
+    "windPreset": "windBreeze",
+    "timeVal": "白天 · 清透晴雪",
+    "timeActive": "day",
+    "loaderHidden": true,
+    "canvas": [
+      1152,
+      720,
+      1440,
+      900
+    ],
+    "panelVisible": true,
+    "externalTags": 0
+  },
+  "initial": {
+    "ready": true,
+    "frames": 75,
+    "fps": 38.5,
+    "emaFps": 42.7,
+    "time": 2.02,
+    "mode": "day",
+    "nightTarget": 0,
+    "nightMix": 0,
+    "snowLevel": 1,
+    "snow": {
+      "level": 1,
+      "activeCount": 235,
+      "visibleCount": 235,
+      "target": 235,
+      "maxRadius": 4.61,
+      "limitRadius": 4.61,
+      "insideViolations": 0,
+      "emitted": 271,
+      "windX": 0.509,
+      "windZ": 0.427,
+      "avgVelocityX": 0.646,
+      "avgVelocityZ": 0.548
+    },
+    "smoke": {
+      "activeCount": 25,
+      "emitted": 32,
+      "avgDriftX": 0.541,
+      "avgDriftZ": 0.407,
+      "maxRadius": 4.47
+    },
+    "windValue": 28,
+    "windAngle": 130,
+    "wind": {
+      "x": 0.516,
+      "z": 0.433
+    },
+    "door": {
+      "open": false,
+      "target": 0,
+      "progress": 0,
+      "angle": 0,
+      "maxAngle": 1.62,
+      "pivotWorld": [
+        -0.04,
+        2.835,
+        0.902
+      ],
+      "centerWorld": [
+        0.263,
+        3.355,
+        0.915
+      ]
+    },
+    "camera": {
+      "az": 0.45,
+      "polar": 1.12,
+      "dist": 25.2,
+      "target": [
+        0.25,
+        5.5,
+        0
+      ],
+      "pos": [
+        10.12,
+        16.48,
+        20.42
+      ],
+      "fov": 38
+    },
+    "qualityScale": 0.9,
+    "dpr": 0.9,
+    "renderSize": [
+      1296,
+      810
+    ],
+    "counts": {
+      "forestTrees": 8,
+      "forestBoughs": 272,
+      "forestSnow": 144,
+      "heroBulbs": 46,
+      "gifts": 6
+    },
+    "lights": {
+      "sun": 2.98,
+      "hemi": 0.94,
+      "fire": 5.84,
+      "lantern": 0.35,
+      "interior": 2.1,
+      "exposure": 0.98,
+      "lanternEmissive": 0.28,
+      "starEmissive": 0.8008373255404395
+    },
+    "hoverDoor": false,
+    "tipShown": false,
+    "tipText": "点击开门"
+  },
+  "framing": {
+    "hatTop": {
+      "x": 761.6225210063709,
+      "y": 127.61632227174685,
+      "ndcZ": 0.9881515684984686,
+      "visible": true
+    },
+    "baseFront": {
+      "x": 707.1309662873789,
+      "y": 862.7726225589246,
+      "ndcZ": 0.9887415905999518,
+      "visible": true
+    },
+    "baseLeft": {
+      "x": 457.6170979970919,
+      "y": 665.7496782710282,
+      "ndcZ": 0.9909653111943922,
+      "visible": true
+    },
+    "baseRight": {
+      "x": 961.0021649778862,
+      "y": 665.7496782710282,
+      "ndcZ": 0.9909653111943922,
+      "visible": true
+    },
+    "width": 1440,
+    "height": 900
+  },
+  "objectsPresent": [
+    "sofa",
+    "fireplace",
+    "doorPivot",
+    "windowWreath",
+    "porchLantern",
+    "reindeer",
+    "woodpile",
+    "sled",
+    "heroTree",
+    "forest",
+    "chimney",
+    "porch",
+    "roof",
+    "santaHat",
+    "glassShell",
+    "snowTerrain",
+    "river",
+    "reindeerPatch",
+    "snowParticles",
+    "chimneySmoke"
+  ],
+  "requiredNames": [
+    "sofa",
+    "fireplace",
+    "doorPivot",
+    "windowWreath",
+    "porchLantern",
+    "reindeer",
+    "woodpile",
+    "sled",
+    "heroTree",
+    "forest",
+    "chimney",
+    "porch",
+    "roof",
+    "santaHat",
+    "glassShell",
+    "snowTerrain",
+    "river",
+    "reindeerPatch",
+    "snowParticles",
+    "chimneySmoke"
+  ],
+  "fps": {
+    "day": {
+      "tag": "day-idle",
+      "fps": 39.6,
+      "samples": [
+        {
+          "fps": 40.9,
+          "dpr": 0.9
+        },
+        {
+          "fps": 40.9,
+          "dpr": 0.9
+        },
+        {
+          "fps": 40.9,
+          "dpr": 0.9
+        },
+        {
+          "fps": 40.9,
+          "dpr": 0.9
+        },
+        {
+          "fps": 38.7,
+          "dpr": 0.9
+        },
+        {
+          "fps": 38.9,
+          "dpr": 0.9
+        }
+      ],
+      "minSampled": 38.7,
+      "dpr": 0.9,
+      "qualityScale": 0.9
+    },
+    "drag": {
+      "tag": "day-dragging",
+      "fps": 45,
+      "samples": [
+        {
+          "fps": 46.2,
+          "dpr": 0.8
+        },
+        {
+          "fps": 45.2,
+          "dpr": 0.8
+        },
+        {
+          "fps": 45.2,
+          "dpr": 0.8
+        },
+        {
+          "fps": 45.5,
+          "dpr": 0.8
+        },
+        {
+          "fps": 45.5,
+          "dpr": 0.8
+        }
+      ],
+      "minSampled": 45.2,
+      "dpr": 0.8,
+      "qualityScale": 0.8
+    },
+    "night": {
+      "tag": "night-idle",
+      "fps": 44.8,
+      "samples": [
+        {
+          "fps": 42.1,
+          "dpr": 0.8
+        },
+        {
+          "fps": 43.7,
+          "dpr": 0.8
+        },
+        {
+          "fps": 43.7,
+          "dpr": 0.8
+        },
+        {
+          "fps": 45.9,
+          "dpr": 0.8
+        },
+        {
+          "fps": 45.9,
+          "dpr": 0.8
+        }
+      ],
+      "minSampled": 42.1,
+      "dpr": 0.8,
+      "qualityScale": 0.8
+    },
+    "min": 39.6,
+    "meets30fps": true
+  },
+  "interactions": {
+    "hover": {
+      "door": {
+        "hover": true,
+        "cursor": "door-hover",
+        "tipShown": true,
+        "tipText": "点击开门"
+      },
+      "wall": {
+        "hover": false,
+        "cursor": "",
+        "tipShown": false,
+        "tipText": "点击开门"
+      },
+      "openDoor": {
+        "hover": true,
+        "cursor": "door-hover",
+        "tipShown": true,
+        "tipText": "点击关门"
+      }
+    },
+    "wallClick": {
+      "doorOpen": false,
+      "progress": 0
+    },
+    "dragOnDoor": {
+      "doorOpen": false,
+      "progress": 0,
+      "cameraMoved": 0.458
+    },
+    "door": {
+      "mid": {
+        "open": true,
+        "progress": 0.237,
+        "angle": -0.086
+      },
+      "fullOpen": {
+        "open": true,
+        "target": 1,
+        "progress": 1,
+        "angle": -1.62,
+        "maxAngle": 1.62,
+        "pivotWorld": [
+          -0.04,
+          2.835,
+          0.902
+        ],
+        "centerWorld": [
+          -0.069,
+          3.355,
+          1.204
+        ]
+      },
+      "closing": {
+        "open": false,
+        "progress": 0.758
+      },
+      "closed": {
+        "open": false,
+        "target": 0,
+        "progress": 0,
+        "angle": 0,
+        "maxAngle": 1.62,
+        "pivotWorld": [
+          -0.04,
+          2.835,
+          0.902
+        ],
+        "centerWorld": [
+          0.263,
+          3.355,
+          0.915
+        ]
+      }
+    },
+    "orbit": {
+      "before": {
+        "az": 0.45,
+        "polar": 1.12,
+        "dist": 25.2,
+        "target": [
+          0.25,
+          5.5,
+          0
+        ],
+        "pos": [
+          10.12,
+          16.48,
+          20.42
+        ],
+        "fov": 38
+      },
+      "after": {
+        "az": -0.085,
+        "polar": 1.228,
+        "dist": 25.2,
+        "target": [
+          0.25,
+          5.5,
+          0
+        ],
+        "pos": [
+          -1.77,
+          13.97,
+          23.65
+        ],
+        "fov": 38
+      },
+      "dampingGap": 0.29697798779684254,
+      "settled": {
+        "az": -0.3794,
+        "polar": 1.2875,
+        "dist": 25.2,
+        "target": [
+          0.25,
+          5.5,
+          0
+        ],
+        "pos": [
+          -8.71,
+          12.54,
+          22.47
+        ],
+        "fov": 38
+      }
+    },
+    "polarLimit": 0.6061,
+    "zoom": {
+      "in": 7.8,
+      "out": 24.5
+    },
+    "pan": {
+      "before": [
+        0.25,
+        5.5,
+        0
+      ],
+      "after": [
+        -3.34,
+        7.23,
+        1.94
+      ]
+    },
+    "reset": {
+      "az": 0.45,
+      "polar": 1.12,
+      "dist": 25.2,
+      "target": [
+        0.25,
+        5.5,
+        0
+      ],
+      "pos": [
+        10.11,
+        16.48,
+        20.43
+      ],
+      "fov": 38
+    },
+    "touch": {
+      "pinchBefore": 25.2,
+      "pinchAfter": 14.91,
+      "azAfterPinch": 0.45,
+      "azAfterRotate": -0.1093
+    }
+  },
+  "snow": {
+    "heavy": {
+      "level": 2,
+      "activeCount": 609,
+      "visibleCount": 603,
+      "target": 760,
+      "maxRadius": 4.61,
+      "limitRadius": 4.61,
+      "insideViolations": 0,
+      "emitted": 2436,
+      "windX": 0.516,
+      "windZ": 0.433,
+      "avgVelocityX": 0.576,
+      "avgVelocityZ": 0.49
+    },
+    "stopStart": {
+      "level": 0,
+      "activeCount": 611,
+      "visibleCount": 604,
+      "target": 0,
+      "maxRadius": 4.61,
+      "limitRadius": 4.61,
+      "insideViolations": 0,
+      "emitted": 2536,
+      "windX": 0.516,
+      "windZ": 0.433,
+      "avgVelocityX": 0.578,
+      "avgVelocityZ": 0.476
+    },
+    "stopCurve": [
+      {
+        "t": 0.38,
+        "active": 611
+      },
+      {
+        "t": 1.04,
+        "active": 543
+      },
+      {
+        "t": 1.7,
+        "active": 465
+      },
+      {
+        "t": 2.37,
+        "active": 386
+      },
+      {
+        "t": 3.03,
+        "active": 310
+      },
+      {
+        "t": 3.7,
+        "active": 264
+      },
+      {
+        "t": 4.36,
+        "active": 213
+      },
+      {
+        "t": 5.02,
+        "active": 159
+      },
+      {
+        "t": 5.68,
+        "active": 130
+      },
+      {
+        "t": 6.35,
+        "active": 98
+      },
+      {
+        "t": 7.02,
+        "active": 72
+      },
+      {
+        "t": 7.67,
+        "active": 48
+      },
+      {
+        "t": 8.34,
+        "active": 36
+      },
+      {
+        "t": 9,
+        "active": 26
+      },
+      {
+        "t": 9.66,
+        "active": 17
+      },
+      {
+        "t": 10.33,
+        "active": 8
+      },
+      {
+        "t": 10.98,
+        "active": 6
+      },
+      {
+        "t": 11.65,
+        "active": 2
+      },
+      {
+        "t": 12.32,
+        "active": 1
+      },
+      {
+        "t": 12.98,
+        "active": 1
+      },
+      {
+        "t": 13.64,
+        "active": 0
+      }
+    ],
+    "zeroMs": 13256,
+    "afterZero": {
+      "level": 0,
+      "activeCount": 0,
+      "visibleCount": 0,
+      "target": 0,
+      "maxRadius": 0,
+      "limitRadius": 4.61,
+      "insideViolations": 0,
+      "emitted": 2536,
+      "windX": 0.516,
+      "windZ": 0.433,
+      "avgVelocityX": 0,
+      "avgVelocityZ": 0
+    },
+    "light": {
+      "level": 1,
+      "activeCount": 235,
+      "visibleCount": 235,
+      "target": 235,
+      "maxRadius": 4.61,
+      "limitRadius": 4.61,
+      "insideViolations": 0,
+      "emitted": 2794,
+      "windX": 0.516,
+      "windZ": 0.433,
+      "avgVelocityX": 0.635,
+      "avgVelocityZ": 0.527
+    },
+    "violationMaxRadius": 4.61
+  },
+  "wind": {
+    "east": {
+      "wind": {
+        "x": 2.488,
+        "z": 0
+      },
+      "snow": {
+        "level": 2,
+        "activeCount": 760,
+        "visibleCount": 758,
+        "target": 760,
+        "maxRadius": 4.61,
+        "limitRadius": 4.61,
+        "insideViolations": 0,
+        "emitted": 3665,
+        "windX": 2.485,
+        "windZ": 0.001,
+        "avgVelocityX": 1.259,
+        "avgVelocityZ": -0.042
+      },
+      "smoke": {
+        "activeCount": 27,
+        "emitted": 413,
+        "avgDriftX": 2.468,
+        "avgDriftZ": 0.079,
+        "maxRadius": 4.47
+      }
+    },
+    "west": {
+      "wind": {
+        "x": -2.488,
+        "z": 0
+      },
+      "snow": {
+        "level": 2,
+        "activeCount": 760,
+        "visibleCount": 759,
+        "target": 760,
+        "maxRadius": 4.61,
+        "limitRadius": 4.61,
+        "insideViolations": 0,
+        "emitted": 4349,
+        "windX": -2.488,
+        "windZ": 0,
+        "avgVelocityX": -1.306,
+        "avgVelocityZ": 0.004
+      },
+      "smoke": {
+        "activeCount": 27,
+        "emitted": 440,
+        "avgDriftX": -2.133,
+        "avgDriftZ": 0.076,
+        "maxRadius": 4.47
+      }
+    },
+    "calm": {
+      "windValue": 0,
+      "wind": {
+        "x": 0,
+        "z": 0
+      },
+      "snowVelocity": -0.061
+    }
+  },
+  "dayNight": {
+    "early": {
+      "nightMix": 0.113,
+      "exposure": 0.998
+    },
+    "mid": {
+      "nightMix": 0.362,
+      "exposure": 1.038,
+      "sun": 2.55,
+      "hemi": 0.83
+    },
+    "night": {
+      "nightMix": 1,
+      "lights": {
+        "sun": 1.78,
+        "hemi": 0.64,
+        "fire": 10.61,
+        "lantern": 5.2,
+        "interior": 4.2,
+        "exposure": 1.14,
+        "lanternEmissive": 2.55,
+        "starEmissive": 2.1841938940659738
+      },
+      "cam": {
+        "az": 0.4613,
+        "polar": 1.12,
+        "dist": 25.2,
+        "target": [
+          0.25,
+          5.5,
+          0
+        ],
+        "pos": [
+          10.35,
+          16.48,
+          20.31
+        ],
+        "fov": 38
+      }
+    },
+    "dayMid": {
+      "nightMix": 0.705,
+      "exposure": 1.093
+    },
+    "backDay": {
+      "nightMix": 0,
+      "lights": {
+        "sun": 2.98,
+        "hemi": 0.94,
+        "fire": 4.42,
+        "lantern": 0.35,
+        "interior": 2.1,
+        "exposure": 0.98,
+        "lanternEmissive": 0.26,
+        "starEmissive": 0.9488319310361295
+      }
+    }
+  },
+  "resize": {
+    "inner": [
+      1280,
+      720
+    ],
+    "canvas": [
+      1024,
+      576
+    ],
+    "ratioOk": true
+  },
+  "selfContained": true,
+  "network": {
+    "totalRequests": 1,
+    "externalRequests": []
+  },
+  "checks": {
+    "noErrors": true,
+    "noWarnings": true,
+    "ready": true,
+    "loaderHidden": true,
+    "selfContained": true,
+    "noExternalRequests": true,
+    "initialFraming": true,
+    "cameraInitial": true,
+    "objectsPresent": true,
+    "dayMode": true,
+    "fpsDay": true,
+    "fpsDrag": true,
+    "fpsNight": true,
+    "hoverDoor": true,
+    "hoverWall": true,
+    "wallClickNoDoor": true,
+    "dragNotClickDoor": true,
+    "doorSmoothOpen": true,
+    "doorMovesIndependently": true,
+    "hoverOpenDoor": true,
+    "doorSmoothClose": true,
+    "orbitWorks": true,
+    "polarLimit": true,
+    "zoomWorks": true,
+    "panWorks": true,
+    "resetWorks": true,
+    "touchWorks": true,
+    "snowHeavy": true,
+    "snowStopGradual": true,
+    "snowLight": true,
+    "windUi": true,
+    "windEastConsistent": true,
+    "windWestFlips": true,
+    "windCalmStops": true,
+    "nightSmooth": true,
+    "nightState": true,
+    "daySmoothBack": true,
+    "resizeOk": true
+  },
+  "shots": {
+    "day": "C:\\Users\\moon-\\Documents\\字节跳动\\雪绒冬境\\preview\\day.png",
+    "hover": "C:\\Users\\moon-\\Documents\\字节跳动\\雪绒冬境\\preview\\door_hover.png",
+    "doorOpen": "C:\\Users\\moon-\\Documents\\字节跳动\\雪绒冬境\\preview\\door_open.png",
+    "heavy": "C:\\Users\\moon-\\Documents\\字节跳动\\雪绒冬境\\preview\\snow_heavy.png",
+    "night": "C:\\Users\\moon-\\Documents\\字节跳动\\雪绒冬境\\preview\\night.png",
+    "nightCabin": "C:\\Users\\moon-\\Documents\\字节跳动\\雪绒冬境\\preview\\night_cabin.png"
+  },
+  "errors": [],
+  "warnings": [],
+  "consoleTail": [],
+  "final": {
+    "ready": true,
+    "frames": 3638,
+    "fps": 47.7,
+    "emaFps": 51.8,
+    "time": 84.77,
+    "mode": "day",
+    "nightTarget": 0,
+    "nightMix": 0,
+    "snowLevel": 1,
+    "snow": {
+      "level": 1,
+      "activeCount": 235,
+      "visibleCount": 235,
+      "target": 235,
+      "maxRadius": 4.61,
+      "limitRadius": 4.61,
+      "insideViolations": 0,
+      "emitted": 5168,
+      "windX": 0.516,
+      "windZ": 0.433,
+      "avgVelocityX": 0.488,
+      "avgVelocityZ": 0.424
+    },
+    "smoke": {
+      "activeCount": 28,
+      "emitted": 545,
+      "avgDriftX": 0.648,
+      "avgDriftZ": 0.542,
+      "maxRadius": 4.47
+    },
+    "windValue": 28,
+    "windAngle": 130,
+    "wind": {
+      "x": 0.516,
+      "z": 0.433
+    },
+    "door": {
+      "open": false,
+      "target": 0,
+      "progress": 0,
+      "angle": 0,
+      "maxAngle": 1.62,
+      "pivotWorld": [
+        -0.04,
+        2.835,
+        0.902
+      ],
+      "centerWorld": [
+        0.263,
+        3.355,
+        0.915
+      ]
+    },
+    "camera": {
+      "az": 0.45,
+      "polar": 1.12,
+      "dist": 25.2,
+      "target": [
+        0.25,
+        5.5,
+        0
+      ],
+      "pos": [
+        10.12,
+        16.48,
+        20.42
+      ],
+      "fov": 38
+    },
+    "qualityScale": 0.8,
+    "dpr": 0.8,
+    "renderSize": [
+      1152,
+      720
+    ],
+    "counts": {
+      "forestTrees": 8,
+      "forestBoughs": 272,
+      "forestSnow": 144,
+      "heroBulbs": 46,
+      "gifts": 6
+    },
+    "lights": {
+      "sun": 2.98,
+      "hemi": 0.94,
+      "fire": 6.35,
+      "lantern": 0.35,
+      "interior": 2.1,
+      "exposure": 0.98,
+      "lanternEmissive": 0.27,
+      "starEmissive": 0.8048731435521322
+    },
+    "hoverDoor": false,
+    "tipShown": false,
+    "tipText": "点击开门"
+  }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>雪绒冬境 · Snowveil Globe</title>
+  <meta name="description" content="雪绒冬境——一座可旋转、缩放、近距离观赏的圣诞水晶球微缩三维场景，使用 Three.js 实时渲染。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='30' r='22' fill='%23eaf4ff' stroke='%237a2030' stroke-width='5'/%3E%3Cpath d='M32 18v24M20 30h24M24 21l16 18M40 21L24 39' stroke='%237cc4e8' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='14' y='50' width='36' height='8' rx='4' fill='%2354131f'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body data-mode="day">
+  <canvas id="scene" aria-label="雪绒冬境 3D 圣诞水晶球"></canvas>
+  <div id="vignette" aria-hidden="true"></div>
+
+  <header class="title-block">
+    <div class="title-kicker"><span class="rule"></span>SNOWVEIL GLOBE · 2026</div>
+    <h1>雪绒冬境</h1>
+    <p>一座安放在冬夜里的微缩圣诞水晶球</p>
+  </header>
+
+  <aside id="panel" aria-label="场景控制面板">
+    <div class="panel-section">
+      <div class="row-head">
+        <span class="label">雪量</span>
+        <span class="value" id="snowVal">小雪</span>
+      </div>
+      <div class="seg" role="group" aria-label="雪量">
+        <button type="button" id="snowOff" data-snow="0">停雪</button>
+        <button type="button" id="snowLight" data-snow="1" class="active">小雪</button>
+        <button type="button" id="snowHeavy" data-snow="2">大雪</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="row-head">
+        <span class="label">风力</span>
+        <span class="value" id="windVal">微风 · 28</span>
+      </div>
+      <input id="windRange" class="range" type="range" min="0" max="100" step="1" value="28" aria-label="风力" />
+      <div class="chips" role="group" aria-label="风力预设">
+        <button type="button" id="windCalm" class="chip">无风</button>
+        <button type="button" id="windBreeze" class="chip active">微风</button>
+        <button type="button" id="windStrong" class="chip">强风</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="row-head">
+        <span class="label">风向</span>
+        <span class="value" id="dirVal">东南 · 130°</span>
+      </div>
+      <div class="dir-row">
+        <div class="compass" aria-hidden="true">
+          <span class="compass-n">N</span>
+          <svg id="dirArrow" viewBox="0 0 24 24" width="22" height="22" style="transform: rotate(130deg)">
+            <path d="M12 3l4 16-4-3-4 3z" fill="currentColor"/>
+          </svg>
+        </div>
+        <input id="dirRange" class="range" type="range" min="0" max="359" step="1" value="130" aria-label="风向角度" />
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="row-head">
+        <span class="label">昼夜</span>
+        <span class="value" id="timeVal">白天 · 清透晴雪</span>
+      </div>
+      <div class="seg" role="group" aria-label="昼夜">
+        <button type="button" id="dayBtn" class="active"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></g></svg>白天</button>
+        <button type="button" id="nightBtn"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M19.5 14.6A8.2 8.2 0 0 1 9.4 4.5a8.2 8.2 0 1 0 10.1 10.1z" fill="currentColor"/></svg>夜晚</button>
+      </div>
+    </div>
+
+    <div class="panel-hint">
+      左键拖拽旋转 · 右键 / Shift 拖拽平移<br />滚轮缩放 · 点击木门开关
+    </div>
+  </aside>
+
+  <div id="doorTip" aria-hidden="true"><span class="tip-dot"></span><span id="doorTipText">点击开门</span></div>
+
+  <div id="loader">
+    <div class="loader-inner">
+      <svg class="loader-flake" viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+          <path d="M32 6v52M9.5 19l45 26M54.5 19l-45 26"/>
+          <path d="M32 14l-6-5M32 14l6-5M32 50l-6 5M32 50l6 5M16 25l-7-1M18 34l-6 4M48 25l7-1M46 34l6 4"/>
+        </g>
+      </svg>
+      <div class="loader-title">雪绒冬境</div>
+      <div class="loader-sub">正在堆砌一场雪…</div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

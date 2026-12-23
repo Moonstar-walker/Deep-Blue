@@ -13,6 +13,7 @@
 | **世外桃源** · The Peach Blossom Spring | 《桃花源记》主题 HD-2D 微缩盒景：Canvas 程序化像素贴图、朝向相机的公告板、花瓣与流萤粒子、SSAO、移轴景深、局部 Bloom、昼昏夜光影与漫步 | https://moonstar-walker.github.io/Deep-Blue/taohuayuan/ | [`taohuayuan/source/`](taohuayuan/source/) |
 | **SoloOps AI 动态路演** · SoloOps AI Pitch Deck | 14 页 16:9 动态路演：缺角圆环旋转切换四位 AI 员工、墨色从中心晕开的水墨转场、自动播放与讲稿 | https://moonstar-walker.github.io/Deep-Blue/soloops-ai/ | [`soloops-ai/`](soloops-ai/) |
 | **异变纪元：星穹钟楼** · Clockwork & Starlight | 《异变纪元》完整版：6 格开场过场 CG、大厅主界面（副本 / 编队 / 养成 / 天命广告系统 / 我的）、教学楼与图书馆前两章 6 关回合副本，以及作为最后一关的终章最终 Boss 战（行动条、战技点、终结技三段 cut-in、破防击破、三幕＋终幕 Last Spell、三层无缝动态 BGM、Auto 演示与单文件离线分发） | https://moonstar-walker.github.io/Deep-Blue/xingqiong-zhonglou/ | [`xingqiong-zhonglou/source/`](xingqiong-zhonglou/source/) |
+| **雪绒冬境** · Snowveil Globe | Three.js 可交互圣诞水晶球微缩场景：PBR 材质与玻璃菲涅耳着色器、原木小屋与可开关木门、壁炉 / 沙发室内陈设、麋鹿与圣诞树、雪花与烟雾对象池、风与昼夜控制 | https://moonstar-walker.github.io/Deep-Blue/snowveil-globe/ | [`snowveil-globe/source/`](snowveil-globe/source/) |
 
 ## 仓库结构
 
@@ -20,26 +21,12 @@
 Deep-Blue/
 ├─ index.html                 # Deep Blue 作品主页
 ├─ assets/                    # 主页使用的预览图（压缩 JPG）
-├─ yunlan-feipu/
-│  ├─ index.html              # 云岚飞瀑 · 可直接运行的独立单文件
-│  ├─ README.md               # 作品说明与在线地址
-│  └─ source/                 # 完整 Vite + Three.js 工程源码、构建与验收脚本
-└─ taoyuanli/
-   ├─ index.html              # 桃源里 · 可直接运行的独立单文件
-   ├─ README.md               # 作品说明与在线地址
-   └─ source/                 # 完整 Vite + Three.js 工程源码、构建与验收脚本
-├─ taohuayuan/
-│  ├─ index.html              # 世外桃源 · 可直接运行的独立单文件
-│  ├─ README.md               # 作品说明与在线地址
-│  └─ source/                 # 完整 Vite + Three.js 工程源码、构建与验收脚本
-└─ soloops-ai/
-   ├─ index.html              # SoloOps AI 动态路演 · 14 页 16:9 独立单文件
-   ├─ assets/                 # 路演内用到的图片与二维码素材
-   └─ README.md               # 作品说明与在线地址
-└─ xingqiong-zhonglou/
-   ├─ index.html              # 异变纪元：星穹钟楼 · 资源全内嵌的单文件分发版
-   ├─ README.md               # 作品说明、玩法、模块结构与音频管线
-   └─ source/                 # 原生 HTML/CSS/JS 多模块工程源码、素材与音频生成/构建/自检脚本
+├─ yunlan-feipu/              # 01 云岚飞瀑：index.html + README + source/
+├─ taoyuanli/                 # 02 桃源里：index.html + README + source/
+├─ taohuayuan/                # 03 世外桃源：index.html + README + source/
+├─ soloops-ai/                # 04 SoloOps AI 动态路演：index.html + assets + README
+├─ xingqiong-zhonglou/        # 05 异变纪元：星穹钟楼：index.html + README + source/（原生 HTML/CSS/JS 多模块工程、素材与音频脚本）
+└─ snowveil-globe/            # 06 雪绒冬境：index.html + README + source/
 ```
 
 ## 发布约定
