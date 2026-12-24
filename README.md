@@ -15,6 +15,7 @@
 | **异变纪元：星穹钟楼** · Clockwork & Starlight | 《异变纪元》完整版：6 格开场过场 CG、大厅主界面（副本 / 编队 / 养成 / 天命广告系统 / 我的）、教学楼与图书馆前两章 6 关回合副本，以及作为最后一关的终章最终 Boss 战（行动条、战技点、终结技三段 cut-in、破防击破、三幕＋终幕 Last Spell、三层无缝动态 BGM、Auto 演示与单文件离线分发） | https://moonstar-walker.github.io/Deep-Blue/xingqiong-zhonglou/ | [`xingqiong-zhonglou/source/`](xingqiong-zhonglou/source/) |
 | **雪绒冬境** · Snowveil Globe | Three.js 可交互圣诞水晶球微缩场景：PBR 材质与玻璃菲涅耳着色器、原木小屋与可开关木门、壁炉 / 沙发室内陈设、麋鹿与圣诞树、雪花与烟雾对象池、风与昼夜控制 | https://moonstar-walker.github.io/Deep-Blue/snowveil-globe/ | [`snowveil-globe/source/`](snowveil-globe/source/) |
 | **星愿圣诞树** · Starwish Christmas Tree | Three.js 七章点亮动画：五角星拖尾降临、螺旋光带、自生长松枝粒子树、灯串与 60 颗装饰球、11 个礼盒、极光夜空与对象池许愿烟花、程序化八音盒 | https://moonstar-walker.github.io/Deep-Blue/starwish-tree/ | [`starwish-tree/source/`](starwish-tree/source/) |
+| **全民觉醒：只有我的系统要看广告** · Only My System Wants Ads | 竖屏系统流商业化小游戏：4 屏漫剧式觉醒大典、首次激励视频后 UI 永久切换、三选一 SSR 本命能力、三关回合擂台、5 个自愿广告触点、不点广告也能通关、Canvas 觉醒战报 | https://moonstar-walker.github.io/Deep-Blue/quanmin-juexing/ | [`quanmin-juexing/source/`](quanmin-juexing/source/) |
 
 ## 仓库结构
 
@@ -28,7 +29,8 @@ Deep-Blue/
 ├─ soloops-ai/                # 04 SoloOps AI 动态路演：index.html + assets + README
 ├─ xingqiong-zhonglou/        # 05 异变纪元：星穹钟楼：index.html + README + source/（原生 HTML/CSS/JS 多模块工程、素材与音频脚本）
 ├─ snowveil-globe/            # 06 雪绒冬境：index.html + README + source/
-└─ starwish-tree/             # 07 星愿圣诞树：index.html + README + source/
+├─ starwish-tree/             # 07 星愿圣诞树：index.html + README + source/
+└─ quanmin-juexing/           # 08 全民觉醒：只有我的系统要看广告：index.html + README + source/ + shots/
 ```
 
 ## 发布约定

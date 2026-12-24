@@ -1,0 +1,1844 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>全民觉醒：只有我的系统要看广告</title>
+<meta name="description" content="全民觉醒时代，别人靠天赋，我靠看完这条广告。竖屏系统流小游戏。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b18'/%3E%3Cpath d='M32 8 52 32 32 56 12 32Z' fill='none' stroke='%2365f3ff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23ffd36b'/%3E%3C/svg%3E" />
+<style>
+:root {
+  --bg: #04060d;
+  --bg-2: #081326;
+  --panel: rgba(8, 18, 35, 0.88);
+  --panel-2: rgba(13, 28, 54, 0.92);
+  --line: rgba(126, 224, 255, 0.2);
+  --line-strong: rgba(126, 224, 255, 0.52);
+  --text: #eff8ff;
+  --muted: #8ea8c7;
+  --cyan: #65f3ff;
+  --cyan-2: #1b9bd2;
+  --gold: #ffd36b;
+  --gold-2: #ff9f43;
+  --red: #ff4d6d;
+  --green: #5cf2a7;
+  --violet: #9a7cff;
+  --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--font); }
+body {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(900px 680px at 18% 12%, rgba(30, 115, 190, 0.32), transparent 62%),
+    radial-gradient(820px 680px at 86% 82%, rgba(255, 150, 70, 0.16), transparent 60%),
+    radial-gradient(700px 600px at 70% 0%, rgba(120, 85, 255, 0.18), transparent 64%),
+    #04060d;
+}
+body::before {
+  content: "";
+  position: fixed; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(130, 205, 255, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(130, 205, 255, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 45%, black, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, black, transparent 80%);
+}
+button { font-family: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+button:disabled { cursor: not-allowed; }
+h1, h2, h3, p { margin: 0; }
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+.phone {
+  position: relative; z-index: 2;
+  width: min(100vw, 460px); height: min(100dvh, 920px);
+  overflow: hidden; isolation: isolate;
+  background: linear-gradient(180deg, #07101f 0%, #040812 100%);
+  border: 1px solid rgba(140, 220, 255, 0.22);
+  border-radius: 34px;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.65), 0 0 0 8px rgba(8, 16, 31, 0.7);
+}
+@media (max-width: 520px) {
+  .phone { width: 100vw; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
+}
+.phone::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(480px 380px at 50% 0%, rgba(52, 170, 255, 0.18), transparent 70%), radial-gradient(420px 380px at 100% 80%, rgba(255, 158, 72, 0.12), transparent 68%);
+}
+.scanlines { position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: 0.16; background: repeating-linear-gradient(0deg, transparent 0, transparent 3px, rgba(180, 240, 255, 0.1) 3px, rgba(180, 240, 255, 0.1) 4px); mix-blend-mode: screen; }
+.vignette { position: absolute; inset: 0; z-index: 49; pointer-events: none; box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.7); border-radius: inherit; }
+.screen { position: absolute; inset: 0; z-index: 5; display: none; flex-direction: column; overflow: hidden; }
+.screen.active { display: flex; }
+.screen-scroll { overflow-y: auto; scrollbar-width: none; }
+.screen-scroll::-webkit-scrollbar { display: none; }
+.grow { flex: 1; }
+.kicker { font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--cyan); font-weight: 800; }
+.muted { color: var(--muted); }
+.gold-text { color: var(--gold); }
+.cyan-text { color: var(--cyan); }
+
+.btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 0 20px; border-radius: 14px;
+  border: 1px solid var(--line); background: rgba(12, 28, 52, 0.75);
+  color: #eaf7ff; font-weight: 800; font-size: 14px; letter-spacing: 0.04em;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.btn:hover { border-color: var(--line-strong); background: rgba(20, 44, 82, 0.88); }
+.btn:active { transform: scale(0.97); }
+.btn.primary { background: linear-gradient(135deg, #2bd7ff 0%, #1677ff 55%, #6d55ff 100%); color: #03111f; border-color: rgba(190, 248, 255, 0.8); box-shadow: 0 10px 28px rgba(36, 172, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45); }
+.btn.gold { background: linear-gradient(135deg, #fff0a8 0%, #ffc84d 48%, #ff9643 100%); color: #2b1300; border-color: rgba(255, 245, 196, 0.9); box-shadow: 0 10px 30px rgba(255, 170, 60, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.65); }
+.btn.ghost { background: rgba(6, 16, 32, 0.62); color: #c8e3f8; }
+.btn.big { min-height: 54px; font-size: 16px; border-radius: 16px; width: 100%; }
+.btn.small { min-height: 36px; padding: 0 12px; font-size: 12px; border-radius: 11px; }
+.btn:disabled { opacity: 0.42; filter: saturate(0.6); box-shadow: none; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 34px; padding: 0 10px; border-radius: 11px; border: 1px solid var(--line); background: rgba(7, 18, 36, 0.74); color: #cfeaff; font-size: 12px; font-weight: 700; transition: background .18s, border-color .18s; }
+.icon-btn:hover { background: rgba(20, 48, 88, 0.82); border-color: var(--line-strong); }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: rgba(7, 18, 36, 0.72); font-size: 10px; letter-spacing: 0.14em; color: var(--cyan); font-weight: 800; }
+.panel { border: 1px solid var(--line); background: linear-gradient(160deg, rgba(13, 30, 56, 0.88), rgba(6, 14, 28, 0.9)); border-radius: 18px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+.hidden { display: none !important; }
+
+/* ===== Title ===== */
+#screen-title { padding: 22px 20px 18px; }
+.title-top { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 2; }
+.title-art { position: relative; height: 244px; margin: 2px -4px 0; flex-shrink: 0; display: grid; place-items: center; }
+.title-halo { position: absolute; width: 286px; height: 286px; border-radius: 50%; border: 1px dashed rgba(101, 243, 255, 0.34); animation: spin 26s linear infinite; }
+.title-halo.two { width: 214px; height: 214px; border-style: solid; border-color: rgba(255, 211, 107, 0.28); animation: spinReverse 18s linear infinite; }
+.title-halo.three { width: 344px; height: 344px; border-color: rgba(140, 110, 255, 0.16); animation-duration: 38s; }
+.title-hero { position: relative; width: 176px; height: 218px; filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 24px rgba(70, 220, 255, 0.28)); z-index: 2; }
+.title-hero svg { width: 100%; height: 100%; display: block; }
+.title-sys { position: absolute; right: 28px; bottom: 12px; width: 76px; height: 76px; filter: drop-shadow(0 0 18px rgba(255, 211, 107, 0.55)); animation: floaty 3.8s ease-in-out infinite; z-index: 3; }
+.title-sys svg { width: 100%; height: 100%; }
+.title-copy { text-align: center; position: relative; z-index: 2; margin-top: 2px; }
+.title-copy .kicker { margin-bottom: 6px; }
+.title-copy h1 { font-size: clamp(46px, 12vw, 58px); line-height: 1.02; font-weight: 900; letter-spacing: 0.06em; background: linear-gradient(180deg, #ffffff 0%, #b6eeff 46%, #5cbcff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 8px 22px rgba(35, 150, 255, 0.3)); }
+.title-copy h2 { margin-top: 6px; font-size: 18px; letter-spacing: 0.18em; color: var(--gold); font-weight: 900; text-shadow: 0 0 18px rgba(255, 190, 80, 0.35); }
+.title-copy p { margin-top: 12px; color: #a9c2de; font-size: 13px; line-height: 1.8; }
+.title-status { margin: 12px 0 4px; padding: 10px 12px; display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: #c6e2f7; }
+.title-status span { display: flex; flex-direction: column; gap: 2px; align-items: center; flex: 1; }
+.title-status b { font-size: 14px; color: var(--cyan); }
+.title-status span:first-child b { color: var(--gold); }
+.title-actions { margin-top: 12px; display: grid; gap: 9px; position: relative; z-index: 2; }
+.title-meta { display: flex; justify-content: center; gap: 7px; flex-wrap: wrap; margin-top: 12px; position: relative; z-index: 2; }
+.title-meta span { font-size: 10px; color: #8faac8; padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(130, 200, 255, 0.14); background: rgba(6, 15, 30, 0.5); }
+.title-foot { margin-top: auto; padding-top: 8px; text-align: center; font-size: 10px; color: #5f7897; letter-spacing: 0.08em; }
+.pre-awake .title-art { filter: grayscale(0.92) brightness(0.82); }
+.pre-awake .title-copy h2 { color: #b9c5d4; text-shadow: none; }
+
+/* ===== Story ===== */
+#screen-story { background: #050912; }
+.story-top { display: flex; align-items: center; justify-content: space-between; padding: 18px 18px 8px; z-index: 3; position: relative; }
+.story-dots { display: flex; gap: 6px; }
+.story-dots i { width: 18px; height: 4px; border-radius: 999px; background: rgba(150, 200, 240, 0.2); transition: all .3s; }
+.story-dots i.on { width: 30px; background: var(--cyan); box-shadow: 0 0 10px rgba(101, 243, 255, 0.6); }
+.story-skip { font-size: 11px; color: var(--muted); border-bottom: 1px solid rgba(142, 168, 199, 0.3); padding-bottom: 2px; }
+.story-stage { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 20px 12px; position: relative; cursor: pointer; user-select: none; }
+.story-art { height: 310px; display: grid; place-items: center; position: relative; margin-bottom: 8px; }
+.story-art::before { content: ""; position: absolute; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(70, 170, 255, 0.18), transparent 66%); }
+.story-copy { position: relative; z-index: 2; }
+.story-copy .kicker { margin-bottom: 7px; }
+.story-copy h2 { font-size: 31px; line-height: 1.18; font-weight: 900; letter-spacing: 0.02em; color: #f4fbff; text-shadow: 0 6px 22px rgba(0, 0, 0, 0.45); }
+.story-copy p { margin-top: 12px; color: #aac2dd; font-size: 14px; line-height: 1.85; }
+.story-bottom { padding: 0 20px 22px; z-index: 4; position: relative; }
+.story-buttons { display: grid; gap: 10px; }
+.story-hint { text-align: center; font-size: 11px; color: #7892b1; letter-spacing: 0.12em; animation: blink 1.5s ease-in-out infinite; }
+.story-note { text-align: center; font-size: 10px; color: #6f88a7; margin-top: 9px; line-height: 1.6; }
+.art-18 { width: 254px; height: 270px; position: relative; display: grid; place-items: center; }
+.art-18 .num { font-size: 186px; font-weight: 900; line-height: 1; letter-spacing: -0.08em; background: linear-gradient(180deg, #f8fdff 8%, #88ddff 55%, #2a75be 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 12px 30px rgba(34, 144, 255, 0.3)); opacity: 0.92; }
+.art-18 .crystal { position: absolute; width: 102px; height: 150px; clip-path: polygon(50% 0%, 100% 28%, 84% 82%, 50% 100%, 16% 82%, 0% 28%); background: linear-gradient(135deg, rgba(220, 252, 255, 0.98), rgba(68, 202, 255, 0.9) 42%, rgba(81, 95, 255, 0.92)); box-shadow: 0 0 60px rgba(80, 220, 255, 0.65); border: 1px solid #fff; animation: floaty 4s ease-in-out infinite; }
+.art-18 .crystal::after { content: ""; position: absolute; inset: 12px 18px; clip-path: polygon(50% 0%, 100% 30%, 78% 82%, 50% 100%, 22% 82%, 0% 30%); background: linear-gradient(135deg, rgba(255, 255, 255, 0.65), rgba(70, 180, 255, 0.1)); }
+.art-18 .ring { position: absolute; width: 244px; height: 244px; border: 1px dashed rgba(130, 225, 255, 0.44); border-radius: 50%; animation: spin 18s linear infinite; }
+.art-systems { width: 100%; height: 280px; position: relative; }
+.sys-float { position: absolute; min-width: 154px; padding: 13px 14px; border-radius: 16px; background: rgba(8, 18, 36, 0.9); border: 1px solid rgba(130, 220, 255, 0.35); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); }
+.sys-float small { display: block; font-size: 9px; letter-spacing: 0.18em; color: var(--muted); margin-bottom: 4px; }
+.sys-float b { font-size: 18px; font-weight: 900; }
+.sys-float em { float: right; font-style: normal; font-weight: 900; font-size: 18px; color: var(--gold); }
+.sys-float.s1 { left: 4px; top: 22px; transform: rotate(-5deg); border-color: rgba(101, 243, 255, 0.55); }
+.sys-float.s2 { right: 2px; top: 88px; transform: rotate(4deg); border-color: rgba(255, 211, 107, 0.62); }
+.sys-float.s3 { left: 42px; top: 172px; transform: rotate(2deg); border-color: rgba(160, 130, 255, 0.55); }
+.sys-float.s2 b { color: var(--gold); }
+.art-erank { width: 100%; height: 280px; display: flex; align-items: center; justify-content: center; gap: 10px; position: relative; }
+.erank-badge { width: 118px; height: 138px; border-radius: 22px; border: 1px solid rgba(170, 190, 210, 0.42); background: linear-gradient(160deg, #253145, #111a29); display: grid; place-items: center; font-size: 96px; font-weight: 900; color: #bcc9d8; text-shadow: 0 8px 0 rgba(0, 0, 0, 0.25); transform: rotate(-6deg); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
+.erank-card { width: 194px; padding: 18px 15px; border-radius: 18px; background: rgba(13, 21, 36, 0.96); border: 1px solid rgba(182, 200, 222, 0.38); transform: rotate(3deg); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45); position: relative; }
+.erank-card::before, .erank-card::after { content: ""; position: absolute; background: rgba(220, 236, 255, 0.3); height: 1px; width: 68px; }
+.erank-card::before { left: 12px; top: 31px; transform: rotate(22deg); }
+.erank-card::after { right: 10px; bottom: 30px; transform: rotate(-28deg); }
+.erank-card small { font-size: 9px; letter-spacing: 0.2em; color: #8fa1b8; }
+.erank-card b { display: block; margin-top: 8px; font-size: 24px; color: #d6e0ed; line-height: 1.25; }
+.erank-card span { display: block; margin-top: 10px; font-size: 11px; line-height: 1.6; color: #8599b3; }
+.art-loading { width: 100%; height: 280px; display: grid; place-items: center; position: relative; }
+.load-core { width: 230px; padding: 22px 20px 18px; border-radius: 22px; border: 1px solid rgba(170, 195, 220, 0.38); background: rgba(9, 15, 26, 0.92); text-align: center; box-shadow: 0 0 60px rgba(90, 160, 255, 0.16); }
+.load-core .load-num { font-size: 64px; font-weight: 900; line-height: 1; color: #d7e4f2; letter-spacing: -0.04em; }
+.load-core .load-label { font-size: 10px; letter-spacing: 0.24em; color: #8fa3bb; margin-top: 8px; }
+.load-bar { height: 8px; border-radius: 999px; background: rgba(170, 200, 230, 0.16); margin-top: 16px; overflow: hidden; }
+.load-bar i { display: block; height: 100%; width: 99%; background: linear-gradient(90deg, #6e88a6, #d8e8f8); border-radius: inherit; animation: loadPulse 1.3s ease-in-out infinite; }
+.load-note { margin-top: 11px; font-size: 11px; color: #9fb3ca; }
+.load-rings { position: absolute; width: 280px; height: 280px; border: 1px dashed rgba(175, 205, 235, 0.28); border-radius: 50%; animation: spin 24s linear infinite; }
+.load-rings::after { content: ""; position: absolute; inset: 22px; border: 1px solid rgba(175, 205, 235, 0.18); border-radius: 50%; }
+.art-declined { width: 100%; height: 260px; display: grid; place-items: center; position: relative; opacity: 0.8; }
+.art-declined .wait-card { padding: 20px 22px; border-radius: 20px; border: 1px dashed rgba(165, 190, 215, 0.4); background: rgba(8, 14, 25, 0.8); text-align: center; }
+.art-declined .wait-card b { display: block; font-size: 22px; color: #c2d2e4; }
+.art-declined .wait-card span { display: block; margin-top: 8px; font-size: 11px; color: #8498b0; }
+.pre-awake .story-art { filter: grayscale(0.9) brightness(0.92); }
+
+/* ===== Awaken ===== */
+#screen-awaken { background: radial-gradient(480px 420px at 50% 18%, rgba(255, 205, 105, 0.18), transparent 68%), linear-gradient(180deg, #071326 0%, #040812 100%); }
+.awaken-wrap { position: relative; height: 100%; padding: 16px 18px 18px; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 11px; }
+.awaken-wrap::-webkit-scrollbar { display: none; }
+.announce { position: relative; overflow: hidden; border-radius: 13px; border: 1px solid rgba(255, 211, 107, 0.45); background: linear-gradient(90deg, rgba(255, 190, 72, 0.18), rgba(255, 190, 72, 0.05)); padding: 9px 11px; display: flex; align-items: center; gap: 10px; animation: glow 2.4s ease-in-out infinite; }
+.announce-label { flex-shrink: 0; font-size: 10px; font-weight: 900; letter-spacing: 0.14em; color: #2b1600; background: linear-gradient(135deg, #fff0a8, #ffba43); padding: 4px 8px; border-radius: 6px; }
+.announce-text { font-size: 11px; font-weight: 800; color: #ffe8ae; line-height: 1.45; }
+.awaken-hero { display: flex; align-items: center; gap: 12px; padding: 4px 2px 0; }
+.awaken-core { width: 84px; height: 84px; flex-shrink: 0; filter: drop-shadow(0 0 24px rgba(255, 205, 105, 0.55)); animation: floaty 3.6s ease-in-out infinite; }
+.awaken-core svg { width: 100%; height: 100%; }
+.awaken-title span { display: inline-block; font-size: 11px; letter-spacing: 0.2em; color: var(--gold); font-weight: 800; }
+.awaken-title strong { display: block; font-size: 29px; line-height: 1.15; font-weight: 900; background: linear-gradient(180deg, #fffef4 0%, #ffe08b 72%, #ffad4c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.awaken-info { display: grid; grid-template-columns: repeat(3, 1fr); padding: 10px 8px; text-align: center; }
+.awaken-info div { font-size: 11px; color: var(--muted); }
+.awaken-info b { display: block; font-size: 14px; color: #ecf8ff; margin-top: 2px; }
+.awaken-copy { text-align: center; font-size: 12px; line-height: 1.7; color: #b5cbe3; padding: 0 6px; }
+.ability-grid { display: grid; gap: 9px; }
+.ability-card { width: 100%; text-align: left; display: flex; gap: 12px; align-items: center; padding: 12px 13px; border-radius: 16px; border: 1px solid rgba(130, 205, 255, 0.2); background: linear-gradient(135deg, rgba(11, 26, 48, 0.92), rgba(6, 14, 28, 0.94)); transition: all .18s ease; position: relative; }
+.ability-card:hover { border-color: rgba(130, 220, 255, 0.55); transform: translateY(-1px); }
+.ability-card.selected { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(255, 211, 107, 0.4), 0 10px 30px rgba(255, 170, 60, 0.16); background: linear-gradient(135deg, rgba(55, 38, 12, 0.72), rgba(9, 24, 44, 0.95)); }
+.ability-glyph { width: 48px; height: 48px; flex-shrink: 0; border-radius: 14px; display: grid; place-items: center; font-size: 21px; font-weight: 900; color: #04101d; background: linear-gradient(135deg, #b9f7ff, #4ed9ff 55%, #8d7bff); box-shadow: 0 6px 16px rgba(80, 200, 255, 0.25); }
+.ability-card.selected .ability-glyph { background: linear-gradient(135deg, #fff5b8, #ffc84d 58%, #ff9a45); }
+.ability-main { flex: 1; min-width: 0; }
+.ability-main b { display: flex; align-items: center; gap: 7px; font-size: 15px; color: #f1f9ff; }
+.ability-main b em { font-style: normal; font-size: 10px; color: var(--gold); border: 1px solid rgba(255, 211, 107, 0.35); border-radius: 5px; padding: 1px 5px; font-weight: 700; }
+.ability-main p { margin-top: 4px; font-size: 11px; line-height: 1.55; color: #a2bdd9; }
+.ability-main small { display: block; margin-top: 4px; font-size: 10px; color: #728dad; }
+.ability-check { font-size: 10px; color: var(--gold); font-weight: 800; white-space: nowrap; }
+
+/* ===== Battle ===== */
+#screen-battle { background: linear-gradient(180deg, #081528 0%, #050b16 55%, #040811 100%); }
+.battle-hud { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 12px 4px; }
+.hud-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.sys-mini { width: 30px; height: 30px; flex-shrink: 0; }
+.sys-mini svg { width: 100%; height: 100%; display: block; }
+.hud-left b { display: block; font-size: 12px; color: #f0fbff; letter-spacing: 0.02em; white-space: nowrap; }
+.hud-left small { display: block; font-size: 10px; color: var(--gold); font-weight: 800; }
+.hud-center { text-align: center; min-width: 0; }
+.hud-center b { display: block; font-size: 12px; color: #eaf8ff; white-space: nowrap; }
+.hud-center small { display: block; font-size: 9px; color: var(--muted); margin-top: 1px; }
+.hud-right { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.hud-right .icon-btn { min-width: 32px; height: 30px; padding: 0 7px; font-size: 10px; border-radius: 9px; }
+.awaken-strip { display: flex; align-items: center; justify-content: space-between; padding: 2px 14px 7px; font-size: 10px; color: #89a6c6; }
+.awaken-strip b { color: var(--cyan); font-size: 11px; }
+.arena { position: relative; flex: 1; min-height: 318px; margin: 0 10px; border-radius: 22px; border: 1px solid rgba(120, 200, 255, 0.18); background: radial-gradient(ellipse at 50% 48%, rgba(42, 120, 210, 0.22), transparent 68%), linear-gradient(180deg, rgba(9, 24, 46, 0.9), rgba(5, 12, 24, 0.95)); overflow: hidden; }
+.arena::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(120, 200, 255, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 200, 255, 0.055) 1px, transparent 1px); background-size: 30px 30px; mask-image: linear-gradient(180deg, black 20%, transparent 92%); -webkit-mask-image: linear-gradient(180deg, black 20%, transparent 92%); }
+.arena::after { content: ""; position: absolute; left: 50%; top: 50%; width: 330px; height: 330px; transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid rgba(100, 225, 255, 0.13); box-shadow: 0 0 0 28px rgba(90, 190, 255, 0.035), 0 0 0 68px rgba(90, 190, 255, 0.025); pointer-events: none; }
+.arena.shake { animation: shake .32s ease; }
+.arena.guard-flash { box-shadow: inset 0 0 0 2px rgba(101, 243, 255, 0.48), inset 0 0 40px rgba(101, 243, 255, 0.12); }
+.arena-tip { position: absolute; left: 18px; right: 18px; bottom: 13px; z-index: 3; text-align: center; font-size: 9px; line-height: 1.6; color: #7e9dbf; pointer-events: none; }
+.arena-tip b { color: #a8e9ff; font-weight: 700; }
+.arena.popup-flash { box-shadow: inset 0 0 0 2px rgba(255, 77, 109, 0.65), inset 0 0 50px rgba(255, 77, 109, 0.16); }
+.fighter { position: absolute; top: 50%; transform: translateY(-52%); width: 43%; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+.fighter.player { left: 6px; }
+.fighter.enemy { right: 6px; }
+.fighter-head { display: flex; flex-direction: column; align-items: center; gap: 3px; margin-bottom: 4px; min-height: 34px; }
+.fighter-name { font-size: 14px; font-weight: 900; color: #f4fbff; letter-spacing: 0.03em; }
+.fighter-sys { font-size: 9px; padding: 2px 7px; border-radius: 999px; border: 1px solid rgba(101, 243, 255, 0.35); color: var(--cyan); background: rgba(6, 20, 36, 0.78); white-space: nowrap; }
+.fighter.enemy .fighter-sys { border-color: rgba(255, 140, 160, 0.42); color: #ffb3c0; }
+.portrait-wrap { width: 118px; height: 152px; position: relative; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)); transition: transform .18s ease, filter .18s ease; }
+.fighter.player .portrait-wrap { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 16px rgba(80, 220, 255, 0.25)); }
+.fighter.enemy .portrait-wrap { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 16px rgba(255, 110, 130, 0.18)); }
+.portrait { width: 100%; height: 100%; display: block; }
+.fighter.hit .portrait-wrap { animation: hitShake .34s ease; filter: drop-shadow(0 0 20px rgba(255, 90, 110, 0.8)) brightness(1.45); }
+.fighter.attack .portrait-wrap { animation: lunge .28s ease; }
+.fighter.enemy.attack .portrait-wrap { animation: lungeLeft .28s ease; }
+.bar { width: 94%; height: 8px; border-radius: 999px; background: rgba(160, 200, 240, 0.14); overflow: hidden; margin-top: 4px; }
+.bar i { display: block; height: 100%; width: 100%; border-radius: inherit; transition: width .35s ease; }
+.bar.hp i { background: linear-gradient(90deg, #ff5d7a, #ffb36b); }
+.fighter.player .bar.hp i { background: linear-gradient(90deg, #3ee6c0, #62e7ff); }
+.bar.energy { height: 6px; margin-top: 5px; }
+.bar.energy i { background: linear-gradient(90deg, #ffb84d, #fff1a6); box-shadow: 0 0 10px rgba(255, 200, 80, 0.5); }
+.bar-text { width: 94%; display: flex; justify-content: space-between; font-size: 9px; color: #8da8c6; margin-top: 3px; }
+.bar-text b { color: #d9eeff; font-weight: 700; }
+.shield-chip { margin-top: 5px; font-size: 9px; color: #9df6ff; border: 1px solid rgba(101, 243, 255, 0.38); background: rgba(8, 32, 50, 0.7); border-radius: 999px; padding: 2px 7px; }
+.status-chips { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; min-height: 16px; margin-top: 4px; }
+.status-chips span { font-size: 8px; padding: 2px 5px; border-radius: 5px; background: rgba(101, 243, 255, 0.14); color: #9cf4ff; border: 1px solid rgba(101, 243, 255, 0.24); }
+.status-chips span.bad { background: rgba(255, 77, 109, 0.14); color: #ffb1bf; border-color: rgba(255, 77, 109, 0.3); }
+.status-chips span.gold { background: rgba(255, 211, 107, 0.14); color: #ffe29c; border-color: rgba(255, 211, 107, 0.3); }
+.vs-mark { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); z-index: 4; text-align: center; pointer-events: none; }
+.vs-mark span { display: block; font-size: 26px; font-weight: 900; font-style: italic; color: #eafcff; text-shadow: 0 0 16px rgba(101, 243, 255, 0.72), 2px 2px 0 rgba(255, 160, 70, 0.55); letter-spacing: 0.02em; }
+.vs-mark small { display: block; margin-top: -2px; font-size: 8px; letter-spacing: 0.14em; color: #85a5c7; font-weight: 800; }
+.float-layer { position: absolute; inset: 0; z-index: 8; pointer-events: none; overflow: hidden; }
+.float-text { position: absolute; font-weight: 900; font-size: 24px; color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5), 0 0 14px rgba(255, 255, 255, 0.55); animation: floatUp .95s ease-out forwards; white-space: nowrap; }
+.float-text.dmg { color: #ffe08a; }
+.float-text.enemy-dmg { color: #ff7d92; }
+.float-text.heal { color: #7dffc9; }
+.float-text.buff { color: #7df4ff; font-size: 15px; }
+.float-text.crit { color: #ffdf6e; font-size: 32px; text-shadow: 0 3px 0 #6e3300, 0 0 22px rgba(255, 180, 70, 0.9); }
+.float-text.danger { color: #ff9aac; font-size: 16px; }
+.float-text.shield { color: #8df4ff; font-size: 16px; }
+.battle-log { min-height: 44px; padding: 7px 15px 2px; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+.battle-log p { font-size: 11px; line-height: 1.45; color: #b7cfe9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.battle-log p:last-child { color: #eef8ff; }
+.battle-log p b { color: var(--cyan); }
+.action-deck { padding: 6px 10px 14px; display: grid; gap: 7px; }
+.action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.act-btn { display: flex; align-items: center; gap: 9px; padding: 10px 10px; border-radius: 15px; text-align: left; border: 1px solid rgba(110, 210, 255, 0.28); background: linear-gradient(145deg, rgba(16, 40, 72, 0.96), rgba(7, 18, 36, 0.96)); transition: all .16s ease; min-height: 64px; }
+.act-btn:hover { border-color: rgba(120, 230, 255, 0.65); transform: translateY(-1px); }
+.act-btn:active { transform: scale(0.97); }
+.act-btn.attack { border-color: rgba(101, 243, 255, 0.36); }
+.act-btn.skill { border-color: rgba(255, 211, 107, 0.42); background: linear-gradient(145deg, rgba(66, 43, 12, 0.78), rgba(9, 22, 40, 0.96)); }
+.act-btn:disabled { opacity: 0.44; filter: grayscale(0.55); transform: none; }
+.act-icon { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; font-size: 16px; font-weight: 900; color: #03121d; background: linear-gradient(135deg, #c7f9ff, #5de7ff 55%, #4a9dff); }
+.act-btn.skill .act-icon { background: linear-gradient(135deg, #fff4b4, #ffcb54 55%, #ff9c46); }
+.act-btn b { display: block; font-size: 14px; font-weight: 900; color: #f2fbff; line-height: 1.25; }
+.act-btn small { display: block; margin-top: 3px; font-size: 9px; line-height: 1.35; color: #9cb9d7; }
+.mini-btn { padding: 8px 10px; border-radius: 13px; border: 1px solid rgba(130, 190, 235, 0.2); background: rgba(8, 20, 38, 0.72); text-align: left; transition: all .16s ease; min-height: 48px; }
+.mini-btn:hover { border-color: rgba(130, 215, 255, 0.46); background: rgba(14, 34, 62, 0.8); }
+.mini-btn:active { transform: scale(0.98); }
+.mini-btn b { display: block; font-size: 11px; color: #d8efff; }
+.mini-btn small { display: block; margin-top: 2px; font-size: 9px; color: #8fa9c8; line-height: 1.35; }
+.mini-btn.ad { border-color: rgba(255, 211, 107, 0.34); background: linear-gradient(145deg, rgba(60, 40, 13, 0.68), rgba(8, 20, 36, 0.86)); }
+.mini-btn.ad b { color: var(--gold); }
+.mini-btn:disabled { opacity: 0.42; transform: none; }
+.battle-intro { position: absolute; inset: 0; z-index: 18; background: linear-gradient(180deg, rgba(4, 8, 16, 0.94), rgba(6, 14, 28, 0.985)); display: flex; flex-direction: column; justify-content: center; padding: 24px 20px; }
+.battle-intro.hidden { display: none; }
+.intro-kicker { text-align: center; font-size: 10px; letter-spacing: 0.24em; color: var(--cyan); font-weight: 800; }
+.intro-vs { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 18px 0 14px; }
+.intro-side { flex: 1; max-width: 140px; text-align: center; }
+.intro-side .intro-portrait { height: 162px; filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55)); }
+.intro-side .intro-portrait svg { width: 100%; height: 100%; }
+.intro-side b { display: block; font-size: 16px; font-weight: 900; }
+.intro-side span { display: block; margin-top: 3px; font-size: 10px; color: var(--muted); }
+.intro-vs-mark { font-size: 28px; font-weight: 900; font-style: italic; color: var(--gold); text-shadow: 0 0 18px rgba(255, 190, 80, 0.6); }
+.intro-quote { text-align: center; font-size: 14px; font-weight: 700; color: #e3f1ff; line-height: 1.7; padding: 0 10px; }
+.intro-desc { margin-top: 8px; text-align: center; font-size: 11px; color: #8faac8; line-height: 1.7; }
+.intro-warning { margin: 12px auto 0; max-width: 320px; padding: 9px 11px; border-radius: 12px; border: 1px solid rgba(255, 211, 107, 0.25); background: rgba(60, 40, 12, 0.36); font-size: 10px; line-height: 1.6; color: #f0dca5; text-align: center; }
+.battle-intro .btn { margin-top: 16px; }
+
+/* ===== Ending ===== */
+#screen-ending { background: radial-gradient(520px 440px at 50% 24%, rgba(255, 200, 90, 0.24), transparent 68%), radial-gradient(460px 400px at 50% 82%, rgba(80, 170, 255, 0.18), transparent 70%), #040812; }
+.ending-wrap { height: 100%; padding: 24px 20px 18px; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.ending-wrap::-webkit-scrollbar { display: none; }
+.ending-emblem { width: 124px; height: 124px; filter: drop-shadow(0 0 32px rgba(255, 200, 85, 0.58)); animation: floaty 3.8s ease-in-out infinite; }
+.ending-emblem svg { width: 100%; height: 100%; }
+.ending-wrap h2 { font-size: 39px; font-weight: 900; letter-spacing: 0.08em; line-height: 1.1; background: linear-gradient(180deg, #fffdeb, #ffd970 58%, #ff9d42); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ending-sub { font-size: 15px; font-weight: 800; color: #e5f5ff; }
+.ending-sub b { color: var(--cyan); }
+.ending-card { width: 100%; padding: 13px 14px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; text-align: left; }
+.ending-card div { padding: 8px 9px; border-radius: 11px; background: rgba(5, 14, 28, 0.62); border: 1px solid rgba(130, 200, 255, 0.12); }
+.ending-card small { display: block; font-size: 9px; color: var(--muted); }
+.ending-card b { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: #f0faff; }
+.ending-card b.gold-text { color: var(--gold); }
+.ending-copy { font-size: 12px; line-height: 1.75; color: #b0c8e1; }
+.ending-quote { font-family: var(--serif); font-size: 15px; line-height: 1.65; color: #ffe3a4; padding: 8px 14px; border-left: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+.ending-actions { width: 100%; display: grid; gap: 9px; margin-top: auto; padding-top: 8px; }
+
+/* ===== Modals ===== */
+#modal-root { position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center; padding: 16px; }
+#modal-root.show { display: flex; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(1, 4, 10, 0.76); backdrop-filter: blur(8px); display: grid; place-items: center; padding: 16px; }
+.modal-card { position: relative; width: min(100%, 400px); max-height: 88dvh; overflow-y: auto; scrollbar-width: none; padding: 20px 18px 18px; border-radius: 22px; border: 1px solid rgba(120, 215, 255, 0.32); background: linear-gradient(165deg, rgba(14, 33, 62, 0.98), rgba(6, 14, 28, 0.99)); box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7), 0 0 60px rgba(45, 160, 255, 0.12); animation: modalIn .22s ease; }
+.modal-card::-webkit-scrollbar { display: none; }
+.modal-close { position: absolute; right: 12px; top: 11px; width: 30px; height: 30px; border-radius: 10px; border: 1px solid rgba(140, 200, 240, 0.2); background: rgba(4, 14, 28, 0.7); color: #a7c4e1; font-size: 18px; line-height: 1; display: grid; place-items: center; }
+.modal-title { font-size: 21px; font-weight: 900; line-height: 1.25; padding-right: 28px; }
+.modal-kicker { font-size: 10px; letter-spacing: 0.2em; color: var(--cyan); font-weight: 800; margin-bottom: 5px; }
+.modal-desc { margin-top: 8px; font-size: 12px; line-height: 1.7; color: #a9c3de; }
+.modal-actions { display: grid; gap: 8px; margin-top: 14px; }
+.modal-card.static { border-color: rgba(255, 211, 107, 0.34); }
+.result-head { text-align: center; margin-bottom: 10px; }
+.result-head .result-en { font-size: 42px; font-weight: 900; font-style: italic; letter-spacing: 0.04em; line-height: 1; background: linear-gradient(180deg, #fffbe8, #ffd36b 62%, #ff9d43); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 14px rgba(255, 170, 60, 0.35)); }
+.result-head.defeat .result-en { background: linear-gradient(180deg, #ffe2e8, #ff708a 62%, #d93a5d); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 14px rgba(255, 70, 100, 0.3)); }
+.result-head h3 { font-size: 20px; font-weight: 900; margin-top: 4px; }
+.result-head p { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.result-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 11px 0; }
+.result-stats div { text-align: center; padding: 8px 4px; border-radius: 11px; background: rgba(5, 14, 28, 0.66); border: 1px solid rgba(130, 200, 255, 0.12); }
+.result-stats small { display: block; font-size: 9px; color: var(--muted); }
+.result-stats b { display: block; margin-top: 2px; font-size: 14px; color: #f2fbff; }
+.result-reward { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255, 211, 107, 0.26); background: rgba(66, 43, 11, 0.34); font-size: 11px; color: #f4dfaa; }
+.result-reward b { font-size: 15px; color: var(--gold); }
+.result-unlock { margin-top: 8px; padding: 8px 10px; border-radius: 11px; border: 1px solid rgba(101, 243, 255, 0.25); background: rgba(10, 42, 62, 0.42); font-size: 11px; color: #b9f7ff; text-align: center; }
+.result-unlock b { color: var(--gold); }
+.result-meme { margin-top: 8px; padding: 7px 10px; border-radius: 11px; border: 1px dashed rgba(255, 140, 165, 0.42); background: rgba(255, 77, 109, 0.08); text-align: center; font-size: 11px; color: #ffd3db; letter-spacing: 0.02em; }
+.result-meme b { color: #ff8ea2; font-size: 15px; }
+.ad-note { margin-top: 10px; font-size: 10px; line-height: 1.6; color: #7f9bb9; text-align: center; }
+.system-modal .awaken-info { margin: 10px 0; }
+.system-list { display: grid; gap: 7px; margin-top: 10px; }
+.system-row { display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: 12px; border: 1px solid rgba(130, 200, 255, 0.16); background: rgba(5, 14, 28, 0.62); }
+.system-row.locked { opacity: 0.55; }
+.system-row .ability-glyph { width: 36px; height: 36px; font-size: 15px; border-radius: 10px; }
+.system-row .sr-main { flex: 1; min-width: 0; }
+.system-row .sr-main b { display: block; font-size: 12px; color: #edf9ff; }
+.system-row .sr-main small { display: block; font-size: 10px; color: #92aecb; margin-top: 2px; line-height: 1.4; }
+.system-row .btn { min-height: 30px; padding: 0 10px; font-size: 10px; }
+.bounty-reward { margin: 10px 0; padding: 11px 12px; border-radius: 13px; border: 1px solid rgba(255, 211, 107, 0.28); background: rgba(66, 43, 11, 0.35); font-size: 12px; line-height: 1.7; color: #f4e4b9; }
+.bounty-reward b { color: var(--gold); }
+.help-list { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.help-list li { padding: 8px 10px; border-radius: 11px; background: rgba(5, 14, 28, 0.6); border: 1px solid rgba(130, 200, 255, 0.12); font-size: 11px; line-height: 1.65; color: #b3cce4; }
+.help-list b { color: var(--cyan); }
+.share-preview { width: 100%; display: block; border-radius: 14px; border: 1px solid rgba(120, 210, 255, 0.25); margin-top: 10px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45); }
+
+/* ===== Ad ===== */
+#ad-root { position: fixed; inset: 0; z-index: 180; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(1, 4, 10, 0.86); backdrop-filter: blur(8px); }
+#ad-root.show { display: flex; }
+.ad-shell { width: min(100%, 400px); border-radius: 22px; overflow: hidden; border: 1px solid rgba(140, 210, 255, 0.32); background: #07101e; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72); animation: modalIn .22s ease; }
+.ad-head { display: flex; align-items: center; gap: 7px; padding: 10px 12px; background: rgba(9, 20, 38, 0.98); border-bottom: 1px solid rgba(130, 200, 255, 0.14); font-size: 10px; color: #a8c5e1; }
+.ad-badge { font-size: 9px; font-weight: 900; color: #1a1200; background: var(--gold); border-radius: 5px; padding: 2px 5px; }
+.ad-head .ad-time { margin-left: auto; font-weight: 800; color: var(--cyan); }
+.ad-screen { position: relative; aspect-ratio: 16 / 10; background: radial-gradient(circle at 65% 36%, rgba(255, 218, 120, 0.45), transparent 32%), linear-gradient(135deg, #0b2d57 0%, #125b9c 45%, #041c38 100%); overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 0 22px; }
+.ad-screen::before { content: ""; position: absolute; width: 240px; height: 240px; right: -50px; top: -70px; border-radius: 50%; border: 1px dashed rgba(255, 230, 160, 0.34); animation: spin 22s linear infinite; }
+.ad-screen::after { content: ""; position: absolute; left: -50px; bottom: -70px; width: 210px; height: 210px; border-radius: 50%; background: radial-gradient(circle, rgba(80, 220, 255, 0.28), transparent 68%); }
+.ad-demo-tag { position: absolute; top: 10px; left: 12px; font-size: 8px; font-weight: 800; letter-spacing: 0.16em; color: rgba(255, 255, 255, 0.58); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px; padding: 3px 7px; }
+.ad-copy { position: relative; z-index: 2; max-width: 64%; }
+.ad-brand { font-size: 11px; letter-spacing: 0.24em; color: #b9f4ff; font-weight: 800; }
+.ad-line { margin-top: 8px; font-size: 25px; line-height: 1.2; font-weight: 900; color: #fff8dc; text-shadow: 0 3px 0 rgba(2, 20, 40, 0.35); }
+.ad-sub { margin: 8px 0 0; font-size: 10px; color: rgba(229, 247, 255, 0.8); line-height: 1.6; }
+.ad-can { position: absolute; right: 22px; bottom: 12px; width: 76px; height: 120px; border-radius: 12px 12px 18px 18px; background: linear-gradient(90deg, #ffb33e, #ffe99b 45%, #ff9e38); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(255, 255, 255, 0.35); transform: rotate(8deg); display: grid; place-items: center; z-index: 2; animation: floaty 2.8s ease-in-out infinite; }
+.ad-can::before { content: ""; position: absolute; top: -8px; left: 16px; width: 44px; height: 10px; border-radius: 4px; background: #d9e8f5; }
+.ad-can span { font-size: 15px; font-weight: 900; color: #382000; letter-spacing: 0.06em; writing-mode: vertical-rl; }
+.ad-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255, 255, 255, 0.16); z-index: 3; }
+.ad-progress i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #6ff5ff, #ffe389); }
+.ad-foot { padding: 12px; background: #060e1b; display: grid; gap: 8px; }
+.ad-reward { font-size: 11px; line-height: 1.55; color: #c6def5; text-align: center; }
+.ad-reward b { color: var(--gold); }
+.ad-claim { width: 100%; min-height: 44px; }
+.ad-exit { font-size: 10px; color: #82a2c3; text-decoration: underline; text-underline-offset: 3px; justify-self: center; padding: 2px 4px; }
+#toast-root { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); z-index: 260; display: grid; gap: 6px; pointer-events: none; width: min(90vw, 380px); }
+.toast { padding: 9px 13px; border-radius: 12px; border: 1px solid rgba(130, 220, 255, 0.34); background: rgba(6, 18, 36, 0.96); color: #e5f7ff; font-size: 12px; font-weight: 700; text-align: center; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); animation: toastIn 2.4s ease forwards; }
+.toast.gold { border-color: rgba(255, 211, 107, 0.45); color: #ffe6a6; }
+.toast.bad { border-color: rgba(255, 77, 109, 0.42); color: #ffc0cb; }
+.svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.flash-awaken { position: absolute; inset: 0; z-index: 40; pointer-events: none; background: #fff; opacity: 0; }
+.flash-awaken.go { animation: flashAwake 1.1s ease-out forwards; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spinReverse { to { transform: rotate(-360deg); } }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes glow { 0%, 100% { box-shadow: 0 0 0 rgba(255, 200, 90, 0); } 50% { box-shadow: 0 0 24px rgba(255, 200, 90, 0.18); } }
+@keyframes blink { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+@keyframes loadPulse { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+@keyframes modalIn { from { opacity: 0; transform: translateY(12px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes toastIn { 0% { opacity: 0; transform: translateY(-8px); } 10%, 78% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-8px); } }
+@keyframes flashAwake { 0% { opacity: 0; } 16% { opacity: 1; } 35% { opacity: 0.65; } 100% { opacity: 0; } }
+@keyframes hitShake { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-7px, 3px) rotate(-2deg); } 45% { transform: translate(6px, -4px) rotate(2deg); } 70% { transform: translate(-4px, 2px); } }
+@keyframes lunge { 0%, 100% { transform: translateX(0); } 45% { transform: translateX(18px) translateY(-4px); } }
+@keyframes lungeLeft { 0%, 100% { transform: translateX(0); } 45% { transform: translateX(-18px) translateY(-4px); } }
+@keyframes shake { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-4px, 2px); } 40% { transform: translate(4px, -2px); } 60% { transform: translate(-3px, 1px); } 80% { transform: translate(3px, -1px); } }
+@keyframes floatUp { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.6); } 18% { opacity: 1; transform: translate(-50%, -62%) scale(1.1); } 100% { opacity: 0; transform: translate(-50%, -155%) scale(1); } }
+@media (max-height: 740px) {
+  #screen-title { padding-top: 14px; }
+  .title-art { height: 196px; }
+  .title-halo { width: 230px; height: 230px; }
+  .title-halo.two { width: 176px; height: 176px; }
+  .title-halo.three { width: 276px; height: 276px; }
+  .title-hero { width: 140px; height: 176px; }
+  .title-sys { width: 60px; height: 60px; }
+  .title-copy h1 { font-size: 44px; }
+  .title-copy p { margin-top: 8px; font-size: 12px; }
+  .title-actions { margin-top: 8px; gap: 7px; }
+  .title-meta { margin-top: 8px; }
+  .arena { min-height: 286px; }
+  .portrait-wrap { width: 100px; height: 126px; }
+  .fighter { top: 50%; }
+  .battle-log { min-height: 38px; padding-top: 4px; }
+  .action-deck { padding-bottom: 10px; gap: 5px; }
+  .act-btn { min-height: 56px; padding: 7px 9px; }
+  .mini-btn { min-height: 42px; padding: 6px 9px; }
+  .story-art { height: 250px; }
+  .art-systems, .art-erank, .art-loading { height: 230px; transform: scale(0.88); }
+}
+@media (max-width: 380px) {
+  .battle-hud { padding: 10px 8px 4px; gap: 4px; }
+  .hud-left { gap: 5px; }
+  .sys-mini { width: 26px; height: 26px; }
+  .hud-left b { font-size: 11px; }
+  .hud-left small { font-size: 9px; }
+  .hud-center b { font-size: 11px; }
+  .hud-center small { font-size: 8px; white-space: nowrap; }
+  .hud-right { gap: 3px; }
+  .hud-right .icon-btn { min-width: 28px; height: 28px; padding: 0 5px; font-size: 9px; }
+  .awaken-strip { padding: 2px 12px 6px; }
+  .action-deck { padding: 6px 8px 10px; }
+  .act-btn { padding: 8px; gap: 7px; }
+  .act-icon { width: 34px; height: 34px; }
+  .act-btn b { font-size: 13px; }
+  .act-btn small { font-size: 8.5px; }
+  .mini-btn { padding: 7px 8px; }
+  .mini-btn b { font-size: 10.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body class="pre-awake">
+<svg class="svg-sprite" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7fdff"/><stop offset="0.45" stop-color="#65f3ff"/><stop offset="1" stop-color="#286cff"/></linearGradient>
+    <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8cd"/><stop offset="0.5" stop-color="#ffd36b"/><stop offset="1" stop-color="#ff9344"/></linearGradient>
+    <linearGradient id="g-core" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ffbff"/><stop offset="0.5" stop-color="#3fcfff"/><stop offset="1" stop-color="#6366ff"/></linearGradient>
+    <linearGradient id="g-skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd9bc"/><stop offset="1" stop-color="#dc9d7d"/></linearGradient>
+    <linearGradient id="g-skin-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3ca"/><stop offset="1" stop-color="#e4ad8e"/></linearGradient>
+    <linearGradient id="g-hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22314b"/><stop offset="0.5" stop-color="#0d1424"/><stop offset="1" stop-color="#050912"/></linearGradient>
+    <linearGradient id="g-hair-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#385b86"/><stop offset="0.55" stop-color="#162b4a"/><stop offset="1" stop-color="#091221"/></linearGradient>
+    <linearGradient id="g-hair-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a6"/><stop offset="0.5" stop-color="#d6a23e"/><stop offset="1" stop-color="#6d4614"/></linearGradient>
+    <linearGradient id="g-hair-silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5ecf7"/><stop offset="0.55" stop-color="#879ab2"/><stop offset="1" stop-color="#3c4a60"/></linearGradient>
+    <linearGradient id="g-jacket" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#203452"/><stop offset="0.55" stop-color="#0d182c"/><stop offset="1" stop-color="#060b16"/></linearGradient>
+    <linearGradient id="g-jacket-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f4ff"/><stop offset="0.55" stop-color="#5a8ec7"/><stop offset="1" stop-color="#17355d"/></linearGradient>
+    <linearGradient id="g-jacket-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe69d"/><stop offset="0.55" stop-color="#b47722"/><stop offset="1" stop-color="#3f2609"/></linearGradient>
+    <linearGradient id="g-jacket-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b1a2b"/><stop offset="0.55" stop-color="#1d0c16"/><stop offset="1" stop-color="#08040a"/></linearGradient>
+  </defs>
+  <symbol id="sys-core" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="54" fill="none" stroke="url(#g-cyan)" stroke-width="1.4" stroke-dasharray="5 8" opacity="0.7"/>
+    <circle cx="60" cy="60" r="42" fill="none" stroke="url(#g-gold)" stroke-width="2" opacity="0.82"/>
+    <path d="M60 14 L94 60 L60 106 L26 60 Z" fill="url(#g-core)" stroke="#ffe8ad" stroke-width="2"/>
+    <path d="M60 34 L77 60 L60 86 L43 60 Z" fill="#061420" stroke="#8ff9ff" stroke-width="1.8"/>
+    <circle cx="60" cy="60" r="7" fill="#fff3b0"/>
+    <path d="M60 21 V34 M60 86 V99 M33 60 H43 M77 60 H87" stroke="#b1fcff" stroke-width="2"/>
+  </symbol>
+  <symbol id="hero" viewBox="0 0 220 240">
+    <circle cx="110" cy="92" r="76" fill="none" stroke="url(#g-cyan)" stroke-width="2" opacity="0.38" stroke-dasharray="12 8"/>
+    <path d="M40 240 C44 191 68 169 92 159 L128 159 C152 169 176 191 180 240 Z" fill="url(#g-jacket)" stroke="#5ddcf5" stroke-width="1.8"/>
+    <path d="M84 160 L110 190 L136 160 L126 148 L94 148 Z" fill="#13243f" stroke="#67e7ff" stroke-width="1.3"/>
+    <path d="M110 190 V238" stroke="#7ff2ff" stroke-width="2"/>
+    <path d="M58 198 L74 178 M162 198 L146 178" stroke="#57dff5" stroke-width="2" opacity="0.7"/>
+    <path d="M97 142 H123 V164 C123 172 117 177 110 177 C103 177 97 172 97 164 Z" fill="#d99476"/>
+    <ellipse cx="110" cy="101" rx="37" ry="43" fill="url(#g-skin)"/>
+    <path d="M72 104 C72 68 89 46 112 46 C133 46 150 64 151 97 C142 85 132 75 119 69 C106 77 88 85 72 104 Z" fill="url(#g-hair)"/>
+    <path d="M73 96 C72 72 88 51 111 49 C126 49 138 55 145 68 C129 68 113 72 96 82 C87 87 79 93 73 96 Z" fill="#172239"/>
+    <path d="M98 58 C105 48 119 46 128 54 C119 53 110 57 103 67 Z" fill="#4be2ff" opacity="0.75"/>
+    <path d="M76 96 L82 82 M145 96 L139 82" stroke="#0a101d" stroke-width="4" stroke-linecap="round"/>
+    <path d="M86 94 C92 89 100 89 105 93" stroke="#1b2638" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M115 93 C121 89 129 89 135 94" stroke="#1b2638" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <ellipse cx="96" cy="104" rx="7.5" ry="8.5" fill="#f7fdff"/>
+    <ellipse cx="125" cy="104" rx="7.5" ry="8.5" fill="#f7fdff"/>
+    <circle cx="97" cy="105" r="4.6" fill="#36c9ef"/>
+    <circle cx="126" cy="105" r="4.6" fill="#36c9ef"/>
+    <circle cx="98" cy="104" r="2.1" fill="#07121c"/>
+    <circle cx="127" cy="104" r="2.1" fill="#07121c"/>
+    <circle cx="95" cy="101" r="1.6" fill="#fff"/>
+    <circle cx="124" cy="101" r="1.6" fill="#fff"/>
+    <path d="M107 111 L105 121 L111 123" stroke="#bc765f" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M98 131 C104 135 116 135 123 129" stroke="#9d5c53" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M134 144 C144 153 152 160 160 172" stroke="#f4fbff" stroke-width="1.4" fill="none" opacity="0.4"/>
+    <path d="M86 160 L92 157 M134 160 L128 157" stroke="#ffd36b" stroke-width="2"/>
+  </symbol>
+  <symbol id="jiangchen" viewBox="0 0 220 240">
+    <circle cx="110" cy="94" r="74" fill="none" stroke="#74b8ff" stroke-width="2" opacity="0.36" stroke-dasharray="7 8"/>
+    <path d="M42 240 C46 194 68 170 94 160 L126 160 C152 170 174 194 178 240 Z" fill="url(#g-jacket-blue)" stroke="#c8e9ff" stroke-width="1.6"/>
+    <path d="M86 160 L110 193 L134 160 L124 148 L96 148 Z" fill="#f4f9ff" stroke="#79b8ee" stroke-width="1.3"/>
+    <path d="M110 193 V240" stroke="#346293" stroke-width="2"/>
+    <path d="M98 142 H122 V164 C122 172 117 177 110 177 C103 177 98 172 98 164 Z" fill="#e2a98b"/>
+    <ellipse cx="110" cy="100" rx="36" ry="42" fill="url(#g-skin-b)"/>
+    <path d="M74 98 C73 68 88 45 111 45 C135 45 149 64 148 94 C139 82 128 72 114 66 C101 77 86 86 74 98 Z" fill="url(#g-hair-blue)"/>
+    <path d="M78 85 C93 64 122 56 145 69 C131 69 117 74 103 86 C94 93 85 96 78 85 Z" fill="#1a3358"/>
+    <path d="M84 96 C92 90 100 90 105 94" stroke="#1b2b42" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <path d="M116 94 C122 90 130 90 136 96" stroke="#1b2b42" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <rect x="83" y="99" width="22" height="15" rx="5" fill="rgba(200,240,255,0.2)" stroke="#c8f2ff" stroke-width="2"/>
+    <rect x="115" y="99" width="22" height="15" rx="5" fill="rgba(200,240,255,0.2)" stroke="#c8f2ff" stroke-width="2"/>
+    <path d="M105 105 H115" stroke="#c8f2ff" stroke-width="2"/>
+    <circle cx="95" cy="106" r="3.1" fill="#2f78c8"/>
+    <circle cx="126" cy="106" r="3.1" fill="#2f78c8"/>
+    <circle cx="96" cy="105" r="1.4" fill="#fff"/>
+    <circle cx="127" cy="105" r="1.4" fill="#fff"/>
+    <path d="M108 112 L106 121 L111 123" stroke="#bd7c66" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M99 131 C106 134 117 134 124 128" stroke="#965850" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M140 177 L151 167 L153 179 Z" fill="#ffd36b"/>
+    <path d="M62 184 H80 M140 186 H158" stroke="#eaf7ff" stroke-width="1.4" opacity="0.45"/>
+  </symbol>
+  <symbol id="linmu" viewBox="0 0 220 240">
+    <circle cx="110" cy="94" r="76" fill="none" stroke="#ffd36b" stroke-width="2" opacity="0.42" stroke-dasharray="2 9"/>
+    <circle cx="46" cy="60" r="8" fill="none" stroke="#ffd36b" stroke-width="2" opacity="0.55"/>
+    <circle cx="174" cy="76" r="5" fill="#ffd36b" opacity="0.5"/>
+    <path d="M40 240 C45 194 68 170 94 160 L126 160 C152 170 175 194 180 240 Z" fill="url(#g-jacket-gold)" stroke="#fff0b8" stroke-width="1.6"/>
+    <path d="M86 160 L110 195 L134 160 L124 148 L96 148 Z" fill="#281a09" stroke="#ffd36b" stroke-width="1.4"/>
+    <path d="M110 195 V240" stroke="#fff0b8" stroke-width="2"/>
+    <path d="M100 182 L107 188 L103 195 L112 201 L108 208 L118 214" stroke="#ffe18a" stroke-width="2" fill="none" opacity="0.82"/>
+    <path d="M98 142 H122 V164 C122 172 117 177 110 177 C103 177 98 172 98 164 Z" fill="#e2a98b"/>
+    <ellipse cx="110" cy="100" rx="36" ry="42" fill="url(#g-skin-b)"/>
+    <path d="M72 96 C70 68 84 45 110 43 C136 42 151 62 148 94 C141 79 131 67 117 60 C103 72 85 82 72 96 Z" fill="url(#g-hair-gold)"/>
+    <path d="M93 48 C110 39 132 45 142 62 C129 55 113 54 98 63 Z" fill="#fff3b0" opacity="0.7"/>
+    <path d="M82 100 L138 100 L136 114 C129 118 121 118 114 114 L110 108 L106 114 C99 118 91 118 84 114 Z" fill="#0b1220" stroke="#ffd36b" stroke-width="2"/>
+    <path d="M96 105 L108 110 M124 105 L112 110" stroke="#ffd36b" stroke-width="1.8" opacity="0.8"/>
+    <path d="M96 120 C103 117 117 117 125 120" stroke="#c78367" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M97 132 C106 139 117 138 125 130" stroke="#96584f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M144 197 L156 184 L158 200 Z" fill="#fff3b0"/>
+    <rect x="148" y="164" width="22" height="16" rx="3" fill="#1a1207" stroke="#ffd36b" stroke-width="1.5" transform="rotate(10 159 172)"/>
+  </symbol>
+  <symbol id="guchen" viewBox="0 0 220 240">
+    <rect x="28" y="40" width="56" height="34" rx="5" fill="rgba(255,77,109,0.12)" stroke="#ff5d7a" stroke-width="1.6"/>
+    <path d="M36 51 H74 M36 59 H64" stroke="#ff8da2" stroke-width="2"/>
+    <rect x="142" y="70" width="52" height="32" rx="5" fill="rgba(255,77,109,0.12)" stroke="#ff5d7a" stroke-width="1.6" transform="rotate(7 168 86)"/>
+    <path d="M151 81 L183 85 M150 89 L174 92" stroke="#ff8da2" stroke-width="2"/>
+    <circle cx="110" cy="96" r="76" fill="none" stroke="#ff5d7a" stroke-width="2" opacity="0.36" stroke-dasharray="3 7"/>
+    <path d="M36 240 C42 190 68 167 94 158 L126 158 C152 167 178 190 184 240 Z" fill="url(#g-jacket-red)" stroke="#ff6d86" stroke-width="1.7"/>
+    <path d="M78 160 C82 186 92 203 110 214 C128 203 138 186 142 160 L126 146 L94 146 Z" fill="#130a12" stroke="#ff6f87" stroke-width="1.4"/>
+    <path d="M110 214 V240" stroke="#ff8da2" stroke-width="2"/>
+    <path d="M100 144 H120 V164 C120 171 115 176 110 176 C105 176 100 171 100 164 Z" fill="#d6947c"/>
+    <ellipse cx="110" cy="100" rx="35" ry="42" fill="url(#g-skin-b)"/>
+    <path d="M70 100 C68 68 84 44 110 43 C138 42 151 64 149 98 L144 84 L135 92 L129 70 L118 89 L108 66 L96 91 L88 72 L79 95 Z" fill="url(#g-hair-silver)"/>
+    <path d="M86 97 C92 92 100 92 105 96" stroke="#2f3340" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M116 96 C122 92 130 93 135 98" stroke="#2f3340" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <ellipse cx="96" cy="106" rx="7" ry="5" fill="#ffd6dd"/>
+    <ellipse cx="125" cy="106" rx="7" ry="5" fill="#ffd6dd"/>
+    <circle cx="97" cy="106" r="3.2" fill="#ff3f63"/>
+    <circle cx="126" cy="106" r="3.2" fill="#ff3f63"/>
+    <circle cx="96" cy="105" r="1.2" fill="#fff"/>
+    <circle cx="125" cy="105" r="1.2" fill="#fff"/>
+    <path d="M107 112 L105 121 L111 123" stroke="#b87565" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M96 131 C105 137 118 138 126 129" stroke="#8b4d4d" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M92 133 L97 141 L102 134 M118 134 L123 141 L128 132" stroke="#fff3f5" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <rect x="146" y="150" width="28" height="18" rx="4" fill="rgba(255,77,109,0.2)" stroke="#ff6d86" stroke-width="1.4" transform="rotate(-8 160 159)"/>
+    <path d="M152 158 H168" stroke="#ff9bad" stroke-width="2"/>
+  </symbol>
+</svg>
+
+<div class="phone" id="phone">
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+  <div class="flash-awaken" id="flashAwaken"></div>
+
+  <section id="screen-title" class="screen active"></section>
+  <section id="screen-story" class="screen"></section>
+  <section id="screen-awaken" class="screen"></section>
+
+  <section id="screen-battle" class="screen">
+    <div class="battle-hud">
+      <div class="hud-left">
+        <div class="sys-mini"><svg viewBox="0 0 120 120"><use href="#sys-core"/></svg></div>
+        <div><b>天命广告系统</b><small id="hudRating">E级</small></div>
+      </div>
+      <div class="hud-center">
+        <b id="hudStage">第 1 / 3 战</b>
+        <small id="hudRank">全服排名 9999+</small>
+      </div>
+      <div class="hud-right">
+        <button class="icon-btn" data-action="open-system">系统</button>
+        <button class="icon-btn" data-action="open-bounty">悬赏</button>
+        <button class="icon-btn" data-action="open-share">战报</button>
+        <button class="icon-btn" data-action="toggle-mute" id="muteBattle">♪</button>
+      </div>
+    </div>
+    <div class="awaken-strip">
+      <span>觉醒值 <b id="hudAwaken">0</b></span>
+      <span>本命能力 <b id="hudAbility">未选择</b></span>
+    </div>
+    <div class="arena" id="arena">
+      <div class="fighter player" id="playerCard">
+        <div class="fighter-head"><span class="fighter-name">你</span><span class="fighter-sys">天命广告系统</span></div>
+        <div class="portrait-wrap"><svg class="portrait" viewBox="0 0 220 240"><use href="#hero"/></svg></div>
+        <div class="bar hp"><i id="playerHpBar"></i></div>
+        <div class="bar-text"><span>HP</span><b id="playerHpText">130/130</b></div>
+        <div class="bar energy"><i id="playerEnergyBar"></i></div>
+        <div class="bar-text"><span>天命能量</span><b id="playerEnergyText">25/100</b></div>
+        <div class="status-chips" id="playerChips"></div>
+      </div>
+      <div class="vs-mark"><span>VS</span><small id="turnText">TURN 1</small></div>
+      <div class="fighter enemy" id="enemyCard">
+        <div class="fighter-head"><span class="fighter-name" id="enemyName">江辰</span><span class="fighter-sys" id="enemySystem">学霸系统</span></div>
+        <div class="portrait-wrap"><svg class="portrait" viewBox="0 0 220 240"><use id="enemyPortrait" href="#jiangchen"/></svg></div>
+        <div class="bar hp"><i id="enemyHpBar"></i></div>
+        <div class="bar-text"><span>HP</span><b id="enemyHpText">120/120</b></div>
+        <div class="shield-chip" id="enemyShield" hidden>护盾 30</div>
+        <div class="status-chips" id="enemyChips"></div>
+      </div>
+      <div class="arena-tip" id="arenaTip"></div>
+      <div class="float-layer" id="floatLayer"></div>
+    </div>
+    <div class="battle-log" id="battleLog"></div>
+    <div class="action-deck">
+      <div class="action-row">
+        <button class="act-btn attack" id="btnAttack" data-action="act-attack"><span class="act-icon">攻</span><span><b>普通攻击</b><small id="attackDesc">伤害 16-18 · 能量 +24</small></span></button>
+        <button class="act-btn skill" id="btnSkill" data-action="act-skill"><span class="act-icon" id="skillGlyph">暴</span><span><b id="skillName">开屏暴击</b><small id="skillDesc">能量 60 · 50伤害 · 破盾</small></span></button>
+      </div>
+      <div class="action-row">
+        <button class="mini-btn" id="btnGuard" data-action="act-guard"><b>防御蓄能</b><small>减伤 60% · 能量 +30</small></button>
+        <button class="mini-btn ad" id="btnCharge" data-action="charge-ad"><b>天命充能 · 看广告</b><small>能量 +45 · 下击 +30%（每局1次）</small></button>
+      </div>
+    </div>
+    <div class="battle-intro hidden" id="battleIntro"></div>
+  </section>
+
+  <section id="screen-ending" class="screen"></section>
+</div>
+
+<div id="modal-root"></div>
+<div id="ad-root"></div>
+<div id="toast-root"></div>
+<canvas id="fx"></canvas>
+
+<script>
+const SAVE_KEY = 'qmjx_ad_system_v1';
+const AD_SECONDS = 5;
+const RATINGS = [
+  { min: 0, label: 'E' }, { min: 100, label: 'D' }, { min: 250, label: 'C' }, { min: 500, label: 'B' },
+  { min: 800, label: 'A' }, { min: 1200, label: 'S' }, { min: 1500, label: 'SS' }, { min: 1800, label: 'SSR' }
+];
+const ABILITIES = {
+  openCrit: { id: 'openCrit', name: '开屏暴击', glyph: '暴', cost: 60, short: '能量60 · 50伤害 · 破盾', desc: '造成 50 点伤害，无视护盾。', line: '开场就是王炸。' },
+  halfOff: { id: 'halfOff', name: '全场五折', glyph: '折', cost: 55, short: '能量55 · 26伤害 · 减攻', desc: '造成 26 点伤害，敌人攻击减半 2 回合。', line: '打不过？那就打五折。' },
+  triple: { id: 'triple', name: '三秒起效', glyph: '连', cost: 50, short: '能量50 · 33伤害 · 返能', desc: '三连击共 33 点伤害，并返还 15 能量。', line: '三秒之后，全场安静。' }
+};
+const ABILITY_ORDER = ['openCrit', 'halfOff', 'triple'];
+const STAGES = [
+  { id: 'jiangchen', name: '江辰', system: '学霸系统', rank: 'S', portrait: 'jiangchen', hp: 115, atk: 11, reward: 250, special: 'study', quote: '“知识就是力量，广告就是废物。”', desc: '第 3 回合会发动【学霸压境】，伤害提升至 1.4 倍。', kicker: '第 1 战 · 觉醒擂台' },
+  { id: 'linmu', name: '林慕', system: '神豪系统', rank: 'SS', portrait: 'linmu', hp: 155, atk: 14, reward: 450, shield: 20, special: 'money', quote: '“没有什么是氪金解决不了的。”', desc: '每 3 回合发动【钞能力】，获得 20 点护盾（上限 45）。', kicker: '第 2 战 · 资源擂台' },
+  { id: 'guchen', name: '顾沉', system: '强制弹窗系统', rank: 'SSR?', portrait: 'guchen', hp: 225, atk: 16, reward: 1000, special: 'popup', quote: '“不看也得看，这才是我的规则。”', desc: '每 3 回合发动【强制弹窗】，造成 10 点伤害并抽取 15 能量。', kicker: '终战 · 自愿 vs 强制' }
+];
+const STORY_SCENES = [
+  { kicker: 'STORY 01 · 觉醒日', title: '18岁，全民觉醒', text: '系统等级，决定大学、资源、和往后的人生。今天，轮到你站上觉醒石。', art: 'art18' },
+  { kicker: 'STORY 02 · 别人家的系统', title: '金光一道接一道', text: '学霸系统、神豪系统、签到系统……最差也是 B 级。全场都在等你的觉醒结果。', art: 'artSystems' },
+  { kicker: 'STORY 03 · 轮到你', title: 'E级：天命广告系统', text: '觉醒石憋了三秒，吐出一行小字：想看能力？请先完成一次开屏曝光。全场笑疯。', art: 'artERank' },
+  { kicker: 'STORY 04 · 系统加载中', title: '加载 99%……', text: '【天命广告系统】还差最后一次天命曝光。是否现在完成觉醒？', art: 'artLoading' }
+];
+
+const defaultState = () => ({ awakened: false, stage: 0, cleared: [false, false, false], awakening: 0, unlocked: [], equipped: null, lastBounty: '', muted: false });
+let state = loadState();
+let view = 'title';
+let storyIndex = 0;
+let declined = false;
+let battle = null;
+let ad = null;
+let modalDismissible = false;
+let fxParticles = [];
+let audioCtx = null;
+let fxRaf = 0;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    return Object.assign(defaultState(), parsed, { cleared: Array.isArray(parsed.cleared) ? parsed.cleared.slice(0, 3).concat([false, false, false]).slice(0, 3) : [false, false, false], unlocked: Array.isArray(parsed.unlocked) ? parsed.unlocked.filter((id) => ABILITIES[id]) : [] });
+  } catch (error) { return defaultState(); }
+}
+function saveState() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (error) {}
+}
+function ratingIndex(value) {
+  let idx = 0;
+  for (let i = 0; i < RATINGS.length; i += 1) if (value >= RATINGS[i].min) idx = i;
+  return idx;
+}
+function ratingLabel(value) { return RATINGS[ratingIndex(value)].label; }
+function nextRating(value) {
+  const idx = ratingIndex(value);
+  if (idx >= RATINGS.length - 1) return null;
+  return RATINGS[idx + 1];
+}
+function clearedCount() { return state.cleared.filter(Boolean).length; }
+function rankLabel() {
+  const n = clearedCount();
+  if (n >= 3) return '1';
+  if (n === 2) return '3';
+  if (n === 1) return '888';
+  return '9999+';
+}
+function currentAbility() { return ABILITIES[state.equipped] || ABILITIES.openCrit; }
+function playerStats() {
+  const c = clearedCount();
+  return { maxHp: 130 + c * 15, atk: 17 + c * 2 };
+}
+function todayKey() { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; }
+function sleep(ms) { return new Promise((resolve) => setTimeout(resolve, ms)); }
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function escapeHtml(value) { return String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char])); }
+
+function updateBodyMode() {
+  document.body.classList.toggle('pre-awake', !state.awakened);
+  document.body.classList.toggle('awakened', state.awakened);
+}
+
+function setView(next) {
+  view = next;
+  document.querySelectorAll('.screen').forEach((el) => el.classList.remove('active'));
+  const target = document.getElementById(`screen-${next}`);
+  if (target) target.classList.add('active');
+  updateMuteLabels();
+}
+
+function showToast(text, tone = 'info') {
+  const root = document.getElementById('toast-root');
+  const el = document.createElement('div');
+  el.className = `toast ${tone}`;
+  el.textContent = text;
+  root.appendChild(el);
+  setTimeout(() => el.remove(), 2500);
+}
+
+function initAudio() {
+  if (state.muted) return null;
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    audioCtx = new Ctx();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function tone(freq, dur, type = 'sine', vol = 0.04, slide = 0, delay = 0) {
+  const ctx = initAudio();
+  if (!ctx) return;
+  const t0 = ctx.currentTime + delay;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, t0);
+  if (slide) osc.frequency.exponentialRampToValueAtTime(Math.max(30, freq + slide), t0 + dur);
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(t0);
+  osc.stop(t0 + dur + 0.03);
+}
+const sfx = {
+  click() { tone(520, 0.05, 'triangle', 0.035); },
+  beep() { tone(780, 0.08, 'square', 0.025); },
+  sys() { tone(390, 0.1, 'sine', 0.04, 220); tone(760, 0.16, 'sine', 0.03, 180, 0.08); },
+  adTick() { tone(660, 0.035, 'square', 0.018); },
+  awaken() { tone(220, 0.5, 'sawtooth', 0.03, 440); tone(440, 0.6, 'sine', 0.045, 380, 0.1); tone(880, 0.75, 'sine', 0.04, 220, 0.22); },
+  hit() { tone(150, 0.1, 'square', 0.06, -70); tone(90, 0.14, 'sawtooth', 0.04, -40, 0.02); },
+  crit() { tone(180, 0.16, 'sawtooth', 0.07, -100); tone(920, 0.14, 'triangle', 0.04, 260, 0.05); },
+  hurt() { tone(120, 0.12, 'square', 0.045, -50); },
+  win() { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.24, 'triangle', 0.045, 0, i * 0.09)); },
+  lose() { [392, 330, 262, 196].forEach((f, i) => tone(f, 0.26, 'sine', 0.04, -30, i * 0.1)); },
+  unlock() { [660, 880, 1320].forEach((f, i) => tone(f, 0.18, 'sine', 0.04, 60, i * 0.06)); }
+};
+function updateMuteLabels() {
+  const label = state.muted ? '×' : '♪';
+  document.querySelectorAll('[data-action="toggle-mute"]').forEach((el) => { el.textContent = label; });
+}
+
+function resizeFx() {
+  const canvas = document.getElementById('fx');
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = Math.floor(window.innerWidth * dpr);
+  canvas.height = Math.floor(window.innerHeight * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function burstAt(x, y, colors, count = 24, power = 4) {
+  const palette = Array.isArray(colors) ? colors : [colors];
+  for (let i = 0; i < count; i += 1) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = (0.4 + Math.random() * 0.8) * power;
+    fxParticles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 0.6, life: 0, max: 34 + Math.random() * 26, color: palette[Math.floor(Math.random() * palette.length)], size: 2 + Math.random() * 4, shape: Math.random() > 0.5 ? 'diamond' : 'circle' });
+  }
+  if (!fxRaf) fxRaf = requestAnimationFrame(loopFx);
+}
+function burstAtElement(id, colors, count = 22, power = 4) {
+  const el = document.getElementById(id);
+  if (!el) { burstAt(window.innerWidth / 2, window.innerHeight / 2, colors, count, power); return; }
+  const rect = el.getBoundingClientRect();
+  burstAt(rect.left + rect.width / 2, rect.top + rect.height / 2, colors, count, power);
+}
+function loopFx() {
+  const canvas = document.getElementById('fx');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  fxParticles = fxParticles.filter((p) => p.life < p.max);
+  fxParticles.forEach((p) => {
+    p.life += 1;
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.055;
+    p.vx *= 0.985;
+    const alpha = Math.max(0, 1 - p.life / p.max);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = p.color;
+    ctx.translate(p.x, p.y);
+    if (p.shape === 'diamond') {
+      ctx.rotate(Math.PI / 4);
+      ctx.fillRect(-p.size, -p.size, p.size * 2, p.size * 2);
+    } else {
+      ctx.beginPath();
+      ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  });
+  if (fxParticles.length) fxRaf = requestAnimationFrame(loopFx);
+  else { fxRaf = 0; ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
+}
+
+function renderTitle() {
+  const screen = document.getElementById('screen-title');
+  const r = ratingLabel(state.awakening);
+  const next = nextRating(state.awakening);
+  const hasProgress = state.awakened;
+  const primaryLabel = hasProgress ? (state.stage >= 3 && clearedCount() >= 3 ? '查看觉醒结局' : state.stage === 0 && clearedCount() === 0 ? '继续觉醒' : '继续擂台') : '开始觉醒';
+  screen.innerHTML = `
+    <div class="title-top">
+      <span class="pill"><span class="dot"></span>全民觉醒时代 · 18岁</span>
+      <button class="icon-btn" data-action="toggle-mute">${state.muted ? '×' : '♪'}</button>
+    </div>
+    <div class="title-art">
+      <div class="title-halo"></div>
+      <div class="title-halo two"></div>
+      <div class="title-halo three"></div>
+      <div class="title-hero"><svg viewBox="0 0 220 240"><use href="#hero"/></svg></div>
+      <div class="title-sys"><svg viewBox="0 0 120 120"><use href="#sys-core"/></svg></div>
+    </div>
+    <div class="title-copy">
+      <div class="kicker">SYSTEM AWAKENING · 18</div>
+      <h1>全民觉醒</h1>
+      <h2>只有我的系统要看广告</h2>
+      <p>别人觉醒靠天赋，<br>我觉醒靠看完这条广告。</p>
+    </div>
+    ${hasProgress ? `<div class="title-status panel"><span>系统评级<b>${r}</b></span><span>觉醒值<b>${state.awakening}</b></span><span>全服排名<b>${rankLabel()}</b></span></div>` : ''}
+    <div class="title-actions">
+      <button class="btn ${hasProgress ? 'primary' : 'gold'} big" data-action="primary-start">${primaryLabel}</button>
+      ${hasProgress ? `<button class="btn ghost" data-action="replay-arena">重新挑战擂台</button>` : ''}
+      <div class="action-row">
+        <button class="btn ghost" data-action="open-help">玩法说明</button>
+        ${hasProgress ? `<button class="btn ghost" data-action="open-reset">重置存档</button>` : `<button class="btn ghost" data-action="open-help-ad">广告说明</button>`}
+      </div>
+    </div>
+    <div class="title-meta">
+      <span>竖屏 9:16</span><span>3 分钟一局</span><span>激励广告自愿观看</span><span>不点广告也能通关</span>
+    </div>
+    <div class="title-foot">天命广告系统 · 正式版将接入真实激励视频 SDK，当前为可体验的演示广告位</div>
+  `;
+}
+
+function openHelp() {
+  openModal(`
+    <div class="modal-kicker">HOW TO PLAY</div>
+    <h3 class="modal-title">玩法说明</h3>
+    <p class="modal-desc">觉醒「天命广告系统」，在擂台上用普攻和打脸技击败三位对手。</p>
+    <ul class="help-list">
+      <li><b>普通攻击</b>：造成约 17-19 伤害，并积攒 24 点天命能量（伤害随系统成长提升）。</li>
+      <li><b>打脸技</b>：能量达到消耗后释放本命能力；可在「系统」里切换已解锁能力。</li>
+      <li><b>防御蓄能</b>：本回合减伤 60%，并积攒 30 点能量。</li>
+      <li><b>天命充能 · 看广告</b>：每局 1 次，能量 +45，下一击 +30%。不看广告也能正常通关。</li>
+      <li><b>逆天改命 / 双倍觉醒值 / 每日悬赏</b>：都是自愿的激励广告触点，提前关闭不发奖。</li>
+      <li>通关 3 战登顶全服，生成你的专属「觉醒战报」。</li>
+    </ul>
+    <div class="modal-actions"><button class="btn primary big" data-action="close-modal">知道了，去觉醒</button></div>
+  `);
+}
+function openAdNotice() {
+  openModal(`
+    <div class="modal-kicker">REWARDED AD · DEMO</div>
+    <h3 class="modal-title">广告说明</h3>
+    <p class="modal-desc">当前版本使用「演示激励视频」展示完整广告流程，正式发布时可替换为平台激励视频 SDK。</p>
+    <ul class="help-list">
+      <li><b>自愿观看</b>：所有激励广告都有明确的「不观看 / 暂不接受」路径。</li>
+      <li><b>奖励透明</b>：点击前展示奖励；完整观看并主动领取后才会到账。</li>
+      <li><b>不误导</b>：广告界面明确标注「广告 / 演示广告位」，不伪装成游戏按钮。</li>
+      <li><b>不强制</b>：不点广告也能通过全部关卡；分享战报不绑定奖励。</li>
+    </ul>
+    <div class="modal-actions"><button class="btn primary big" data-action="close-modal">明白了</button></div>
+  `);
+}
+function openReset() {
+  openModal(`
+    <div class="modal-kicker">RESET SAVE</div>
+    <h3 class="modal-title">重置所有进度？</h3>
+    <p class="modal-desc">将清空觉醒值、系统评级、已解锁能力与通关记录，回到觉醒大典之前。</p>
+    <div class="modal-actions">
+      <button class="btn primary big" data-action="confirm-reset">确认重置</button>
+      <button class="btn ghost big" data-action="close-modal">取消</button>
+    </div>
+  `, false);
+}
+
+function startStory() {
+  storyIndex = 0;
+  declined = false;
+  setView('story');
+  renderStory();
+}
+function storyArt(type) {
+  if (type === 'art18') return `<div class="art-18"><div class="ring"></div><div class="num">18</div><div class="crystal"></div></div>`;
+  if (type === 'artSystems') return `<div class="art-systems"><div class="sys-float s1"><small>SSR · 学术</small><b>学霸系统<em>S</em></b></div><div class="sys-float s2"><small>SSR · 财富</small><b>神豪系统<em>SS</em></b></div><div class="sys-float s3"><small>SR · 日常</small><b>签到系统<em>A</em></b></div></div>`;
+  if (type === 'artERank') return `<div class="art-erank"><div class="erank-badge">E</div><div class="erank-card"><small>SYSTEM RESULT</small><b>天命广告系统</b><span>想看能力？<br>请先完成一次开屏曝光。</span></div></div>`;
+  return `<div class="art-loading"><div class="load-rings"></div><div class="load-core"><div class="load-num">99%</div><div class="load-label">天命广告系统 · 加载中</div><div class="load-bar"><i></i></div><div class="load-note">还差最后一次天命曝光</div></div></div>`;
+}
+function renderStory() {
+  const screen = document.getElementById('screen-story');
+  if (declined) {
+    screen.innerHTML = `
+      <div class="story-top"><div class="story-dots"><i class="on"></i><i></i><i></i><i></i></div><button class="story-skip" data-action="back-title">回到标题</button></div>
+      <div class="story-stage">
+        <div class="story-art"><div class="art-declined"><div class="wait-card"><b>系统仍在等待…</b><span>它没有消失，只是把选择权留给你。</span></div></div></div>
+        <div class="story-copy"><div class="kicker">STORY 05 · 自愿原则</div><h2>全场嘘声更大了</h2><p>你假装没看见面板。但天命广告系统没有放弃你——它还在等一个自愿的宿主。</p></div>
+      </div>
+      <div class="story-bottom">
+        <div class="story-buttons">
+          <button class="btn gold big" data-action="awaken-ad">我准备好了 · 完成觉醒</button>
+          <button class="btn ghost" data-action="back-title">回到标题，再想想</button>
+        </div>
+        <div class="story-note">觉醒需要完整观看 1 条激励视频（当前为演示广告）。提前关闭不会扣除任何东西。</div>
+      </div>
+    `;
+    return;
+  }
+  const scene = STORY_SCENES[storyIndex];
+  const dots = STORY_SCENES.map((item, idx) => `<i class="${idx === storyIndex ? 'on' : ''}"></i>`).join('');
+  const isLast = storyIndex === STORY_SCENES.length - 1;
+  screen.innerHTML = `
+    <div class="story-top"><div class="story-dots">${dots}</div><button class="story-skip" data-action="back-title">回到标题</button></div>
+    <div class="story-stage" data-action="${isLast ? 'noop' : 'story-next'}">
+      <div class="story-art">${storyArt(scene.art)}</div>
+      <div class="story-copy"><div class="kicker">${scene.kicker}</div><h2>${scene.title}</h2><p>${scene.text}</p></div>
+    </div>
+    <div class="story-bottom">
+      ${isLast ? `
+        <div class="story-buttons">
+          <button class="btn gold big" data-action="awaken-ad">观看激励视频 · 完成觉醒</button>
+          <button class="btn ghost" data-action="decline-awaken">暂不接受</button>
+        </div>
+        <div class="story-note">激励视频为自愿观看。提前关闭或暂不接受，都不会发放奖励，也不会影响后续选择。</div>
+      ` : `<div class="story-hint">点击画面继续 ▸</div>`}
+    </div>
+  `;
+}
+function nextStory() {
+  if (declined) return;
+  if (storyIndex < STORY_SCENES.length - 1) {
+    storyIndex += 1;
+    sfx.beep();
+    renderStory();
+  }
+}
+
+function awakenFinish() {
+  state.awakened = true;
+  state.awakening = Math.max(state.awakening, 100);
+  state.stage = 0;
+  state.unlocked = [];
+  state.equipped = null;
+  saveState();
+  updateBodyMode();
+  sfx.awaken();
+  const flash = document.getElementById('flashAwaken');
+  flash.classList.remove('go');
+  void flash.offsetWidth;
+  flash.classList.add('go');
+  burstAt(window.innerWidth / 2, window.innerHeight * 0.42, ['#65f3ff', '#ffd36b', '#ffffff', '#9a7cff'], 42, 6);
+  setView('awaken');
+  renderAwaken();
+}
+
+function renderAwaken() {
+  const screen = document.getElementById('screen-awaken');
+  const selected = state.equipped;
+  const cards = ABILITY_ORDER.map((id) => {
+    const item = ABILITIES[id];
+    const isSelected = selected === id;
+    return `
+      <button class="ability-card ${isSelected ? 'selected' : ''}" data-action="pick-ability" data-id="${id}">
+        <span class="ability-glyph">${item.glyph}</span>
+        <span class="ability-main">
+          <b>${item.name}<em>SSR</em></b>
+          <p>${item.desc}</p>
+          <small>${item.line}</small>
+        </span>
+        <span class="ability-check">${isSelected ? '已选择' : '选择'}</span>
+      </button>
+    `;
+  }).join('');
+  screen.innerHTML = `
+    <div class="awaken-wrap">
+      <div class="announce"><div class="announce-label">全服公告</div><div class="announce-text">恭喜玩家【你】觉醒唯一隐藏系统——天命广告系统！</div></div>
+      <div class="awaken-hero">
+        <div class="awaken-core"><svg viewBox="0 0 120 120"><use href="#sys-core"/></svg></div>
+        <div class="awaken-title"><span>100% · 绑定成功</span><strong>天命广告系统</strong></div>
+      </div>
+      <div class="awaken-info panel">
+        <div>宿主<b>你</b></div>
+        <div>系统评级<b>${ratingLabel(state.awakening)}级</b></div>
+        <div>隐藏潜力<b class="gold-text">SSR</b></div>
+      </div>
+      <div class="awaken-copy">系统已上线。别愣着，宿主——<br>选一个本命能力，去打他们的脸。</div>
+      <div class="ability-grid">${cards}</div>
+      <button class="btn gold big" data-action="enter-arena" ${selected ? '' : 'disabled'}>${selected ? `带着「${ABILITIES[selected].name}」进入觉醒擂台` : '先选一个本命能力'}</button>
+      <div class="story-note">另外两个能力会在后续擂台胜利后解锁，可在「系统」里随时切换。</div>
+    </div>
+  `;
+}
+
+function pickAbility(id) {
+  if (!ABILITIES[id]) return;
+  state.equipped = id;
+  if (!state.unlocked.includes(id)) state.unlocked.push(id);
+  saveState();
+  sfx.beep();
+  renderAwaken();
+  burstAtElement('screen-awaken', ['#ffd36b', '#65f3ff'], 14, 3);
+}
+
+function stagePortrait(index) {
+  const stage = STAGES[index];
+  return stage ? stage.portrait : 'jiangchen';
+}
+
+function openBattleIntro(index) {
+  const stage = STAGES[index];
+  const intro = document.getElementById('battleIntro');
+  intro.classList.remove('hidden');
+  intro.innerHTML = `
+    <div class="intro-kicker">${stage.kicker}</div>
+    <div class="intro-vs">
+      <div class="intro-side"><div class="intro-portrait"><svg viewBox="0 0 220 240"><use href="#hero"/></svg></div><b>你</b><span>天命广告系统 · ${ratingLabel(state.awakening)}级</span></div>
+      <div class="intro-vs-mark">VS</div>
+      <div class="intro-side"><div class="intro-portrait"><svg viewBox="0 0 220 240"><use href="#${stage.portrait}"/></svg></div><b>${stage.name}</b><span>${stage.system} · ${stage.rank}级</span></div>
+    </div>
+    <div class="intro-quote">${stage.quote}</div>
+    <div class="intro-desc">${stage.desc}</div>
+    <div class="intro-warning">对手生命 ${stage.hp} · 攻击 ${stage.atk}${stage.reward ? ` · 首通奖励 ${stage.reward} 觉醒值` : ''}<br>你的战力：生命 ${playerStats().maxHp} · 攻击 ${playerStats().atk}<br>不观看任何广告也可以通关。</div>
+    <button class="btn gold big" data-action="begin-turn">应战</button>
+  `;
+}
+function startStage(index, showIntro = true) {
+  const stage = STAGES[index];
+  if (!stage) return;
+  state.stage = index;
+  saveState();
+  const stats = playerStats();
+  battle = {
+    stage: index, enemyHp: stage.hp, enemyMaxHp: stage.hp, enemyShield: stage.shield || 0,
+    playerHp: stats.maxHp, playerMaxHp: stats.maxHp, energy: 25, turn: 1, phase: showIntro ? 'intro' : 'player',
+    guard: false, weaken: 0, buff: false, chargeUsed: false, revived: false, doubled: false,
+    maxHit: 0, baseReward: 0, firstClear: false, unlockedNew: null, log: [], intro: showIntro
+  };
+  if (!showIntro) battle.log = ['第 1 回合 · 你的行动'];
+  setView('battle');
+  updateBattleHud();
+  if (showIntro) openBattleIntro(index);
+  else document.getElementById('battleIntro').classList.add('hidden');
+  updateBattleUI();
+  document.getElementById('battleIntro').classList.toggle('hidden', !showIntro);
+}
+function beginTurn() {
+  if (!battle || battle.phase !== 'intro') return;
+  document.getElementById('battleIntro').classList.add('hidden');
+  battle.phase = 'player';
+  battle.log = ['第 1 回合 · 你的行动'];
+  sfx.sys();
+  updateBattleUI();
+}
+function updateBattleHud() {
+  document.getElementById('hudRating').textContent = `${ratingLabel(state.awakening)}级`;
+  document.getElementById('hudAwaken').textContent = state.awakening;
+  document.getElementById('hudRank').textContent = `全服排名 ${rankLabel()}`;
+  document.getElementById('hudStage').textContent = `第 ${Math.min(3, (battle ? battle.stage : state.stage) + 1)} / 3 战`;
+  document.getElementById('hudAbility').textContent = currentAbility().name;
+  updateMuteLabels();
+}
+function addLog(text) {
+  if (!battle) return;
+  battle.log.push(text);
+  if (battle.log.length > 4) battle.log = battle.log.slice(-4);
+}
+function updateBattleUI() {
+  if (!battle) return;
+  const stage = STAGES[battle.stage];
+  const ability = currentAbility();
+  const hpPct = Math.max(0, battle.playerHp / battle.playerMaxHp * 100);
+  const enemyPct = Math.max(0, battle.enemyHp / battle.enemyMaxHp * 100);
+  document.getElementById('playerHpBar').style.width = `${hpPct}%`;
+  document.getElementById('playerHpText').textContent = `${Math.max(0, Math.ceil(battle.playerHp))}/${battle.playerMaxHp}`;
+  document.getElementById('playerEnergyBar').style.width = `${Math.max(0, Math.min(100, battle.energy))}%`;
+  document.getElementById('playerEnergyText').textContent = `${Math.floor(battle.energy)}/100`;
+  document.getElementById('enemyHpBar').style.width = `${enemyPct}%`;
+  document.getElementById('enemyHpText').textContent = `${Math.max(0, Math.ceil(battle.enemyHp))}/${battle.enemyMaxHp}`;
+  document.getElementById('enemyName').textContent = stage.name;
+  document.getElementById('enemySystem').textContent = `${stage.system} · ${stage.rank}`;
+  document.getElementById('enemyPortrait').setAttribute('href', `#${stage.portrait}`);
+  const shieldEl = document.getElementById('enemyShield');
+  shieldEl.hidden = battle.enemyShield <= 0;
+  shieldEl.textContent = `护盾 ${Math.ceil(battle.enemyShield)}`;
+  document.getElementById('turnText').textContent = `TURN ${battle.turn}`;
+  const tips = ['先攒能量：普攻 2 次后释放「打脸技」，一套带走。', '对手每 3 回合加护盾；趁护盾薄的时候集中输出。', '对手每 3 回合强制弹窗；留好「防御蓄能」，别被拖死。'];
+  document.getElementById('arenaTip').innerHTML = `<b>系统提示</b> · ${tips[battle.stage]}`;
+  const atk = playerStats().atk;
+  document.getElementById('attackDesc').textContent = `伤害 ${atk - 1}-${atk + 1} · 能量 +24`;
+  document.getElementById('skillGlyph').textContent = ability.glyph;
+  document.getElementById('skillName').textContent = ability.name;
+  document.getElementById('skillDesc').textContent = ability.short;
+  const pChips = [];
+  if (battle.guard) pChips.push('<span>防御中</span>');
+  if (battle.buff) pChips.push('<span class="gold">下击 +30%</span>');
+  document.getElementById('playerChips').innerHTML = pChips.join('');
+  const eChips = [];
+  if (battle.weaken > 0) eChips.push(`<span class="gold">五折 ${battle.weaken}回合</span>`);
+  document.getElementById('enemyChips').innerHTML = eChips.join('');
+  const logEl = document.getElementById('battleLog');
+  logEl.innerHTML = battle.log.slice(-2).map((line) => `<p>${line}</p>`).join('');
+  const canAct = battle.phase === 'player';
+  document.getElementById('btnAttack').disabled = !canAct;
+  document.getElementById('btnGuard').disabled = !canAct;
+  document.getElementById('btnSkill').disabled = !canAct || battle.energy < ability.cost;
+  document.getElementById('btnCharge').disabled = !canAct || battle.chargeUsed;
+  updateBattleHud();
+}
+function floatText(text, side = 'enemy', cls = 'dmg') {
+  const layer = document.getElementById('floatLayer');
+  const el = document.createElement('div');
+  el.className = `float-text ${cls}`;
+  el.textContent = text;
+  const x = side === 'enemy' ? '72%' : side === 'player' ? '28%' : '50%';
+  const y = cls.includes('crit') ? '38%' : '43%';
+  el.style.left = x;
+  el.style.top = y;
+  layer.appendChild(el);
+  setTimeout(() => el.remove(), 1000);
+}
+function shakeArena() {
+  const arena = document.getElementById('arena');
+  arena.classList.remove('shake');
+  void arena.offsetWidth;
+  arena.classList.add('shake');
+  setTimeout(() => arena.classList.remove('shake'), 340);
+}
+function hitAnimation(who, isAttack = false) {
+  const el = document.getElementById(who === 'enemy' ? 'enemyCard' : 'playerCard');
+  el.classList.remove('hit', 'attack');
+  void el.offsetWidth;
+  el.classList.add(isAttack ? 'attack' : 'hit');
+  setTimeout(() => el.classList.remove('hit', 'attack'), 380);
+}
+function applyDamageToEnemy(amount, options = {}) {
+  let remaining = amount;
+  let absorbed = 0;
+  if (!options.ignoreShield && battle.enemyShield > 0) {
+    absorbed = Math.min(battle.enemyShield, remaining);
+    battle.enemyShield -= absorbed;
+    remaining -= absorbed;
+    if (absorbed > 0) floatText(`护盾 -${absorbed}`, 'enemy', 'shield');
+  }
+  const dealt = Math.max(0, remaining);
+  battle.enemyHp = Math.max(0, battle.enemyHp - dealt);
+  battle.maxHit = Math.max(battle.maxHit, amount);
+  if (dealt > 0) floatText(`-${dealt}`, 'enemy', options.crit ? 'crit' : 'dmg');
+  else if (absorbed > 0) floatText('护盾抵挡', 'enemy', 'shield');
+  hitAnimation('enemy', false);
+  sfx.crit && options.crit ? sfx.crit() : sfx.hit();
+  return { dealt, absorbed };
+}
+
+async function playerAction(kind) {
+  if (!battle || battle.phase !== 'player') return;
+  const ability = currentAbility();
+  if (kind === 'skill' && battle.energy < ability.cost) { showToast(`能量不足，还差 ${Math.ceil(ability.cost - battle.energy)} 点`, 'bad'); return; }
+  battle.phase = 'anim';
+  updateBattleUI();
+  const stage = STAGES[battle.stage];
+  if (kind === 'attack') {
+    hitAnimation('player', true);
+    await sleep(170);
+    let dmg = randInt(playerStats().atk - 1, playerStats().atk + 1);
+    if (battle.buff) { dmg = Math.round(dmg * 1.3); battle.buff = false; }
+    const result = applyDamageToEnemy(dmg);
+    battle.energy = Math.min(100, battle.energy + 24);
+    addLog(`你发动普通攻击，造成 <b>${dmg}</b> 点伤害，能量 +24。`);
+    updateBattleUI();
+    await sleep(500);
+    if (battle.enemyHp <= 0) { finishVictory(); return; }
+    await enemyTurn();
+    return;
+  }
+  if (kind === 'skill') {
+    battle.energy -= ability.cost;
+    hitAnimation('player', true);
+    await sleep(180);
+    let dmg = 50;
+    let ignore = true;
+    if (ability.id === 'openCrit') { dmg = 50; ignore = true; }
+    if (ability.id === 'halfOff') { dmg = 26; ignore = false; battle.weaken = 2; floatText('攻击五折！', 'enemy', 'buff'); }
+    if (ability.id === 'triple') { dmg = 33; ignore = false; battle.energy = Math.min(100, battle.energy + 15); floatText('三连击！', 'enemy', 'buff'); }
+    if (battle.buff) { dmg = Math.round(dmg * 1.3); battle.buff = false; }
+    const result = applyDamageToEnemy(dmg, { ignoreShield: ignore, crit: true });
+    addLog(`你释放「${ability.name}」，造成 <b>${dmg}</b> 点伤害${ignore ? '，无视护盾' : ''}${ability.id === 'halfOff' ? '，敌方攻击五折' : ''}${ability.id === 'triple' ? '，返还 15 能量' : ''}。`);
+    burstAtElement('enemyCard', ability.id === 'halfOff' ? ['#ffd36b', '#ff9f43'] : ['#65f3ff', '#ffd36b'], 18, 5);
+    updateBattleUI();
+    await sleep(580);
+    if (battle.enemyHp <= 0) { finishVictory(); return; }
+    await enemyTurn();
+    return;
+  }
+  if (kind === 'guard') {
+    battle.guard = true;
+    battle.energy = Math.min(100, battle.energy + 30);
+    addLog('你稳住心神，进入<b>防御蓄能</b>：本回合减伤 60%，能量 +30。');
+    floatText('防御蓄能', 'player', 'heal');
+    const arena = document.getElementById('arena');
+    arena.classList.add('guard-flash');
+    setTimeout(() => arena.classList.remove('guard-flash'), 520);
+    sfx.sys();
+    updateBattleUI();
+    await sleep(360);
+    await enemyTurn();
+  }
+}
+
+async function enemyTurn() {
+  if (!battle) return;
+  const stage = STAGES[battle.stage];
+  let dmg = stage.atk;
+  let special = false;
+  let specialName = '';
+  let specialNote = '';
+  if (stage.special === 'study' && battle.turn % 3 === 0) {
+    special = true; specialName = '学霸压境';
+    dmg = Math.round(stage.atk * 1.4);
+  }
+  if (stage.special === 'money' && battle.turn % 3 === 0) {
+    special = true; specialName = '钞能力';
+    battle.enemyShield = Math.min(45, battle.enemyShield + 20);
+    specialNote = '，获得 20 点护盾';
+    floatText('钞能力护盾 +20', 'enemy', 'shield');
+  }
+  if (stage.special === 'popup' && battle.turn % 3 === 0) {
+    special = true; specialName = '强制弹窗';
+    dmg = 10;
+    battle.energy = Math.max(0, battle.energy - 15);
+    specialNote = '，能量 -15';
+    floatText('强制弹窗！能量 -15', 'enemy', 'danger');
+    const arena = document.getElementById('arena');
+    arena.classList.add('popup-flash');
+    setTimeout(() => arena.classList.remove('popup-flash'), 620);
+  }
+  if (battle.weaken > 0) {
+    dmg = Math.round(dmg * 0.5);
+    battle.weaken -= 1;
+  }
+  if (battle.guard) {
+    dmg = Math.round(dmg * 0.4);
+    battle.guard = false;
+  }
+  hitAnimation('enemy', true);
+  await sleep(170);
+  battle.playerHp = Math.max(0, battle.playerHp - dmg);
+  floatText(`-${dmg}`, 'player', 'enemy-dmg');
+  hitAnimation('player', false);
+  sfx.hurt();
+  shakeArena();
+  if (special) addLog(`${stage.name}发动<b>【${specialName}】</b>${specialNote}，造成 ${dmg} 点伤害。`);
+  else addLog(`${stage.name}反击，造成 ${dmg} 点伤害。`);
+  updateBattleUI();
+  await sleep(520);
+  if (battle.playerHp <= 0) { showDefeat(); return; }
+  battle.turn += 1;
+  battle.phase = 'player';
+  addLog(`第 ${battle.turn} 回合 · 你的行动`);
+  updateBattleUI();
+}
+
+function finishVictory() {
+  if (!battle) return;
+  battle.phase = 'win';
+  const stage = STAGES[battle.stage];
+  const firstClear = !state.cleared[battle.stage];
+  const beforeRating = ratingLabel(state.awakening);
+  const baseReward = firstClear ? stage.reward : 40;
+  battle.baseReward = baseReward;
+  battle.firstClear = firstClear;
+  battle.unlockedNew = null;
+  state.awakening += baseReward;
+  if (firstClear) {
+    state.cleared[battle.stage] = true;
+    const locked = ABILITY_ORDER.find((id) => !state.unlocked.includes(id));
+    if (locked) {
+      state.unlocked.push(locked);
+      battle.unlockedNew = locked;
+    }
+    state.stage = Math.max(state.stage, Math.min(3, battle.stage + 1));
+  }
+  saveState();
+  sfx.win();
+  burstAtElement('enemyCard', ['#ffd36b', '#65f3ff', '#ffffff', '#ff9f43'], 44, 7);
+  updateBattleUI();
+  showVictoryModal(beforeRating);
+}
+function showVictoryModal(beforeRating = null) {
+  if (!battle) return;
+  const stage = STAGES[battle.stage];
+  const afterRating = ratingLabel(state.awakening);
+  const isLast = battle.stage >= 2;
+  const newUnlock = battle.unlockedNew ? ABILITIES[battle.unlockedNew] : null;
+  openModal(`
+    <div class="result-head"><div class="result-en">WIN</div><h3>打脸成功</h3><p>${stage.name} · ${stage.system} 已被击败</p></div>
+    <div class="result-stats">
+      <div><small>评价</small><b>${afterRating}级</b></div>
+      <div><small>最高伤害</small><b>${Math.round(battle.maxHit)}</b></div>
+      <div><small>回合</small><b>${battle.turn}</b></div>
+    </div>
+    <div class="result-reward"><span>${battle.firstClear ? '首通觉醒值已到账' : '重复挑战奖励已到账'}</span><b>+${battle.baseReward}</b></div>
+    ${beforeRating && beforeRating !== afterRating ? `<div class="result-unlock">系统评级提升：<b>${beforeRating} → ${afterRating}</b></div>` : ''}
+    ${battle.firstClear ? `<div class="result-unlock">系统升级：<b>生命上限 +15 · 攻击 +2</b></div>` : ''}
+    ${newUnlock ? `<div class="result-unlock">解锁新能力：<b>${newUnlock.name}</b> · ${newUnlock.desc}</div>` : ''}
+    <div class="result-meme">对手悔恨值 <b>+999</b> · 全场观众 <b>集体沉默</b></div>
+    <div class="modal-actions">
+      ${battle.doubled ? `<button class="btn ghost big" disabled>已领取双倍觉醒值</button>` : `<button class="btn gold big" data-action="double-ad">观看激励视频 · 双倍觉醒值 (+${battle.baseReward})</button>`}
+      <button class="btn ${battle.doubled ? 'gold' : 'primary'} big" data-action="next-stage">${isLast ? '登顶全服 · 查看结局' : '继续下一战'}</button>
+      <button class="btn ghost" data-action="open-system">查看系统 / 切换能力</button>
+    </div>
+    <div class="ad-note">双倍觉醒值为自愿激励广告；不观看不影响通关与领取基础奖励。</div>
+  `, false);
+}
+function showDefeat() {
+  if (!battle) return;
+  battle.phase = 'lose';
+  sfx.lose();
+  updateBattleUI();
+  const stage = STAGES[battle.stage];
+  openModal(`
+    <div class="result-head defeat"><div class="result-en">DEFEAT</div><h3>你倒下了……</h3><p>${stage.name}的${stage.system}暂时压制了你</p></div>
+    <div class="result-stats">
+      <div><small>对手剩余</small><b>${Math.max(0, Math.ceil(battle.enemyHp))}</b></div>
+      <div><small>最高伤害</small><b>${Math.round(battle.maxHit)}</b></div>
+      <div><small>回合</small><b>${battle.turn}</b></div>
+    </div>
+    <div class="modal-actions">
+      ${battle.revived ? `<button class="btn ghost big" disabled>本局已使用逆天改命</button>` : `<button class="btn gold big" data-action="revive-ad">观看激励视频 · 逆天改命</button>`}
+      <button class="btn primary big" data-action="retry-stage">免费重试</button>
+      <button class="btn ghost" data-action="back-title">返回标题</button>
+    </div>
+    <div class="ad-note">逆天改命：复活至 60% 生命，能量 +50，下一击 +30%。<br>观看完全自愿；也可以免费重试，不损失进度。</div>
+  `, false);
+}
+
+function finishEnding() {
+  setView('ending');
+  renderEnding();
+  sfx.win();
+  burstAt(window.innerWidth / 2, window.innerHeight * 0.3, ['#ffd36b', '#65f3ff', '#ffffff'], 54, 7);
+}
+function renderEnding() {
+  const screen = document.getElementById('screen-ending');
+  const r = ratingLabel(state.awakening);
+  const ability = ABILITIES[state.equipped];
+  screen.innerHTML = `
+    <div class="ending-wrap">
+      <div class="kicker">FINAL RANK · ${r}</div>
+      <div class="ending-emblem"><svg viewBox="0 0 120 120"><use href="#sys-core"/></svg></div>
+      <h2>全服登顶</h2>
+      <div class="ending-sub">你击败了<b>强制弹窗系统</b>，证明了<b>自愿广告系统</b>的力量。</div>
+      <div class="ending-card panel">
+        <div><small>系统评级</small><b class="gold-text">${r}级 · 天命广告系统</b></div>
+        <div><small>全服排名</small><b>第 1 名</b></div>
+        <div><small>觉醒值</small><b>${state.awakening}</b></div>
+        <div><small>本命能力</small><b>${ability ? ability.name : '未选择'}</b></div>
+      </div>
+      <div class="ending-quote">“别人觉醒靠天赋，<br>我觉醒靠看完这条广告。”</div>
+      <div class="ending-copy">从觉醒大典上被全场嘲笑的 E 级系统，到全服唯一的 SSR 级天命广告系统——你没有逼任何人点广告，却让所有人都记住了你的名字。</div>
+      <div class="ending-actions">
+        <button class="btn gold big" data-action="open-share">生成我的觉醒战报</button>
+        <button class="btn ghost big" data-action="replay-arena">再战擂台</button>
+        <button class="btn ghost" data-action="back-title">返回标题</button>
+      </div>
+    </div>
+  `;
+}
+
+function openModal(html, dismissible = true) {
+  modalDismissible = dismissible;
+  const root = document.getElementById('modal-root');
+  root.innerHTML = `<div class="modal-backdrop" data-action="${dismissible ? 'backdrop-close' : 'noop'}"><div class="modal-card ${dismissible ? '' : 'static'}" data-action="noop">${dismissible ? '<button class="modal-close" data-action="close-modal">×</button>' : ''}${html}</div></div>`;
+  root.classList.add('show');
+}
+function closeModal() {
+  const root = document.getElementById('modal-root');
+  root.classList.remove('show');
+  root.innerHTML = '';
+  modalDismissible = false;
+}
+
+function openSystem() {
+  const r = ratingLabel(state.awakening);
+  const next = nextRating(state.awakening);
+  const rows = ABILITY_ORDER.map((id) => {
+    const item = ABILITIES[id];
+    const unlocked = state.unlocked.includes(id);
+    const equipped = state.equipped === id;
+    return `
+      <div class="system-row ${unlocked ? '' : 'locked'}">
+        <span class="ability-glyph">${item.glyph}</span>
+        <div class="sr-main"><b>${item.name} ${equipped ? '<em style="font-style:normal;color:var(--gold);font-size:10px">已装备</em>' : ''}</b><small>${unlocked ? item.desc : '后续擂台胜利解锁'}</small></div>
+        ${unlocked ? `<button class="btn ${equipped ? 'ghost' : 'primary'}" data-action="equip-ability" data-id="${id}" ${equipped ? 'disabled' : ''}>${equipped ? '使用中' : '装备'}</button>` : `<span style="font-size:10px;color:#6e88a6">未解锁</span>`}
+      </div>
+    `;
+  }).join('');
+  openModal(`
+    <div class="system-modal">
+      <div class="modal-kicker">SYSTEM PANEL</div>
+      <h3 class="modal-title">天命广告系统</h3>
+      <div class="awaken-info panel">
+        <div>系统评级<b>${r}级</b></div>
+        <div>觉醒值<b>${state.awakening}</b></div>
+        <div>全服排名<b>${rankLabel()}</b></div>
+      </div>
+      <p class="modal-desc">${next ? `距离下一评级「${next.label}」还差 ${Math.max(0, next.min - state.awakening)} 觉醒值。` : '已达到最高评级 SSR，全服登顶。'}<br>当前战力：生命 ${playerStats().maxHp} · 攻击 ${playerStats().atk}（每首通 1 关，生命 +15、攻击 +2）</p>
+      <div class="system-list">${rows}</div>
+      <div class="modal-actions"><button class="btn ghost big" data-action="close-modal">关闭</button></div>
+    </div>
+  `);
+}
+function equipAbility(id) {
+  if (!ABILITIES[id] || !state.unlocked.includes(id)) return;
+  state.equipped = id;
+  saveState();
+  sfx.beep();
+  if (battle) updateBattleUI();
+  openSystem();
+  showToast(`已装备：${ABILITIES[id].name}`, 'gold');
+}
+
+function openBounty() {
+  const done = state.lastBounty === todayKey();
+  openModal(`
+    <div class="modal-kicker">DAILY BOUNTY</div>
+    <h3 class="modal-title">每日天命悬赏</h3>
+    <p class="modal-desc">系统今天的 KPI 还差一点点。帮它看一条演示激励视频，领取悬赏。</p>
+    <div class="bounty-reward">悬赏奖励：<b>觉醒值 +60</b><br>每天可领取 1 次 · 完整观看后到账</div>
+    <div class="modal-actions">
+      ${done ? `<button class="btn ghost big" disabled>今日悬赏已完成，明日再来</button>` : `<button class="btn gold big" data-action="bounty-ad">观看激励视频 · 领取悬赏</button>`}
+      <button class="btn ghost" data-action="close-modal">关闭</button>
+    </div>
+    <div class="ad-note">不看悬赏广告也不影响任何关卡进度。</div>
+  `);
+}
+
+function shareText() {
+  const r = ratingLabel(state.awakening);
+  const names = STAGES.filter((s, i) => state.cleared[i]).map((s) => s.name).join('、') || '还没开打';
+  return `我在《全民觉醒：只有我的系统要看广告》觉醒了${r}级【天命广告系统】，觉醒值 ${state.awakening}，全服第 ${rankLabel()} 名，已击败：${names}。别人觉醒靠天赋，我觉醒靠看完这条广告。`;
+}
+function openShare() {
+  openModal(`
+    <div class="modal-kicker">AWAKENING REPORT</div>
+    <h3 class="modal-title">我的觉醒战报</h3>
+    <p class="modal-desc">分享成绩与趣味战报，不绑定任何奖励，也不需要强制转发。</p>
+    <canvas id="shareCanvas" class="share-preview" width="720" height="1080"></canvas>
+    <div class="modal-actions">
+      <button class="btn gold big" data-action="save-poster">保存战报图片</button>
+      <button class="btn primary big" data-action="copy-share">复制分享文案</button>
+      <button class="btn ghost" data-action="close-modal">关闭</button>
+    </div>
+  `);
+  drawPoster();
+}
+function drawPoster() {
+  const canvas = document.getElementById('shareCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width;
+  const h = canvas.height;
+  const r = ratingLabel(state.awakening);
+  const ability = ABILITIES[state.equipped];
+  ctx.clearRect(0, 0, w, h);
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, '#071326'); bg.addColorStop(0.5, '#040a16'); bg.addColorStop(1, '#0b1a31');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+  const glow = ctx.createRadialGradient(w * 0.5, h * 0.28, 20, w * 0.5, h * 0.28, w * 0.72);
+  glow.addColorStop(0, 'rgba(255, 204, 95, 0.28)'); glow.addColorStop(0.55, 'rgba(70, 190, 255, 0.1)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = 'rgba(120, 210, 255, 0.1)'; ctx.lineWidth = 1;
+  for (let x = 0; x < w; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+  for (let y = 0; y < h; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(255, 211, 107, 0.45)'; ctx.lineWidth = 3; ctx.strokeRect(26, 26, w - 52, h - 52);
+  ctx.strokeStyle = 'rgba(101, 243, 255, 0.25)'; ctx.lineWidth = 1; ctx.strokeRect(38, 38, w - 76, h - 76);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffd36b'; ctx.font = '800 24px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillText('全民觉醒时代 · 全服公告', w / 2, 102);
+  ctx.fillStyle = '#f2fbff'; ctx.font = '900 78px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillText('全服公告', w / 2, 198);
+  ctx.fillStyle = '#9fc8e9'; ctx.font = '600 23px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillText('恭喜玩家【你】觉醒唯一隐藏系统', w / 2, 242);
+  roundRect(ctx, 76, 284, w - 152, 390, 32);
+  const card = ctx.createLinearGradient(76, 284, w - 76, 674);
+  card.addColorStop(0, 'rgba(58, 44, 16, 0.92)'); card.addColorStop(0.5, 'rgba(11, 32, 58, 0.96)'); card.addColorStop(1, 'rgba(8, 20, 38, 0.96)');
+  ctx.fillStyle = card; ctx.fill();
+  ctx.strokeStyle = 'rgba(255, 211, 107, 0.65)'; ctx.lineWidth = 2; ctx.stroke();
+  drawCore(ctx, w / 2, 370, 46);
+  ctx.fillStyle = '#ffe5a1'; ctx.font = '900 54px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillText('天命广告系统', w / 2, 476);
+  ctx.fillStyle = '#8fefff'; ctx.font = '700 22px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillText('别人觉醒靠天赋，我觉醒靠看完这条广告。', w / 2, 514);
+  roundRect(ctx, w / 2 - 92, 542, 184, 58, 29);
+  ctx.fillStyle = 'rgba(255, 211, 107, 0.16)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(255, 211, 107, 0.7)'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#ffd36b'; ctx.font = '900 32px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillText(`${r} 级`, w / 2, 582);
+  ctx.fillStyle = '#c7def4'; ctx.font = '600 19px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillText(`全服排名 第 ${rankLabel()} 名  ·  觉醒值 ${state.awakening}`, w / 2, 636);
+  const rows = [
+    ['已击败对手', STAGES.filter((s, i) => state.cleared[i]).map((s) => s.name).join(' / ') || '等待首战'],
+    ['本命能力', ability ? `${ability.name} · ${ability.short}` : '尚未选择'],
+    ['系统潜力', 'SSR · 天命广告系统']
+  ];
+  rows.forEach((row, idx) => {
+    const y = 716 + idx * 72;
+    roundRect(ctx, 76, y, w - 152, 58, 16);
+    ctx.fillStyle = 'rgba(9, 24, 46, 0.72)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(120, 205, 255, 0.18)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.textAlign = 'left'; ctx.fillStyle = '#7f9dbf'; ctx.font = '600 18px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillText(row[0], 100, y + 36);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#e8f7ff'; ctx.font = '800 22px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillText(row[1], w - 100, y + 37);
+  });
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffe0a0'; ctx.font = '700 23px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillText('“不逼你点，才是天命。”', w / 2, 964);
+  ctx.fillStyle = '#eaf8ff'; ctx.font = '800 22px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillText('全民觉醒：只有我的系统要看广告', w / 2, 1012);
+  ctx.fillStyle = '#7394b7'; ctx.font = '500 16px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillText('竖屏小游戏 · 3 分钟一局 · 激励广告自愿观看', w / 2, 1040);
+}
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function drawCore(ctx, cx, cy, size) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.strokeStyle = 'rgba(101, 243, 255, 0.7)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(0, 0, size, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255, 211, 107, 0.85)'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(0, -size * 0.8); ctx.lineTo(size * 0.64, 0); ctx.lineTo(0, size * 0.8); ctx.lineTo(-size * 0.64, 0); ctx.closePath(); ctx.stroke();
+  ctx.fillStyle = 'rgba(80, 210, 255, 0.35)'; ctx.fill();
+  ctx.fillStyle = '#fff3b0'; ctx.beginPath(); ctx.arc(0, 0, size * 0.16, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+function savePoster() {
+  const canvas = document.getElementById('shareCanvas');
+  if (!canvas) return;
+  canvas.toBlob((blob) => {
+    if (!blob) { showToast('战报生成失败，请重试', 'bad'); return; }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = '全民觉醒-我的觉醒战报.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1200);
+    showToast('战报图片已保存', 'gold');
+  }, 'image/png');
+}
+async function copyShare() {
+  const text = shareText();
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(text);
+    else throw new Error('no clipboard');
+    showToast('分享文案已复制', 'gold');
+  } catch (error) {
+    const area = document.createElement('textarea');
+    area.value = text; area.style.position = 'fixed'; area.style.opacity = '0';
+    document.body.appendChild(area); area.select();
+    try { document.execCommand('copy'); showToast('分享文案已复制', 'gold'); }
+    catch (err) { showToast('请长按手动复制分享文案', 'info'); }
+    area.remove();
+  }
+}
+
+function startAd(kind, onDone, options = {}) {
+  const duration = (options.seconds || AD_SECONDS) * 1000;
+  ad = { kind, onDone, complete: false, start: performance.now(), duration, timer: 0, rewardText: options.rewardText || '完整观看后发放奖励', lastTick: -1, onCancel: options.onCancel || null };
+  renderAd();
+  document.getElementById('ad-root').classList.add('show');
+  ad.timer = setInterval(tickAd, 80);
+  tickAd();
+}
+function renderAd() {
+  const root = document.getElementById('ad-root');
+  const reward = ad && ad.rewardText ? ad.rewardText : '完整观看后发放奖励';
+  root.innerHTML = `
+    <div class="ad-shell">
+      <div class="ad-head"><span class="ad-badge">广告</span><span>激励视频 · 演示广告</span><span class="ad-time" id="adTime">${Math.ceil(AD_SECONDS)}s</span></div>
+      <div class="ad-screen">
+        <div class="ad-demo-tag">DEMO AD · 演示广告位</div>
+        <div class="ad-copy"><div class="ad-brand">天机特饮</div><div class="ad-line">一口满电<br>觉醒不等待</div><div class="ad-sub">正式发布时接入平台激励视频 SDK<br>当前为可体验的演示广告素材</div></div>
+        <div class="ad-can"><span>天命</span></div>
+        <div class="ad-progress"><i id="adProgress"></i></div>
+      </div>
+      <div class="ad-foot">
+        <div class="ad-reward">${reward}</div>
+        <button class="btn gold ad-claim" id="adClaim" data-action="ad-claim" disabled>观看中…</button>
+        <button class="ad-exit" data-action="ad-cancel">退出广告（不领取奖励）</button>
+      </div>
+    </div>
+  `;
+}
+function tickAd() {
+  if (!ad) return;
+  const elapsed = performance.now() - ad.start;
+  const ratio = Math.min(1, elapsed / ad.duration);
+  const bar = document.getElementById('adProgress');
+  if (bar) bar.style.width = `${(ratio * 100).toFixed(1)}%`;
+  const remain = Math.max(0, Math.ceil((ad.duration - elapsed) / 1000));
+  const timeEl = document.getElementById('adTime');
+  if (timeEl) timeEl.textContent = ratio >= 1 ? '已完成' : `${remain}s`;
+  if (ratio >= 1 && !ad.complete) {
+    ad.complete = true;
+    clearInterval(ad.timer);
+    ad.timer = 0;
+    const claim = document.getElementById('adClaim');
+    if (claim) { claim.disabled = false; claim.textContent = '观看完成 · 领取奖励'; claim.classList.add('ready'); }
+    sfx.unlock();
+  }
+}
+function claimAd() {
+  if (!ad) return;
+  if (!ad.complete) { showToast('需完整观看广告才能领取奖励', 'bad'); return; }
+  const callback = ad.onDone;
+  if (ad.timer) clearInterval(ad.timer);
+  ad = null;
+  closeAd();
+  if (callback) callback();
+}
+function cancelAd() {
+  if (!ad) return;
+  const onCancel = ad.onCancel;
+  if (ad.timer) clearInterval(ad.timer);
+  ad = null;
+  closeAd();
+  showToast('未完整观看，本次不发放奖励', 'info');
+  if (onCancel) onCancel();
+}
+function closeAd() {
+  document.getElementById('ad-root').classList.remove('show');
+  document.getElementById('ad-root').innerHTML = '';
+}
+
+function handleAction(action, id) {
+  if (!action || action === 'noop') return;
+  if (action !== 'backdrop-close' && action !== 'ad-cancel') sfx.click();
+  if (action === 'backdrop-close') { if (modalDismissible) closeModal(); return; }
+  if (action === 'close-modal') { closeModal(); return; }
+  if (action === 'toggle-mute') { state.muted = !state.muted; saveState(); updateMuteLabels(); if (!state.muted) sfx.beep(); return; }
+  if (action === 'primary-start') {
+    if (!state.awakened) { startStory(); return; }
+    if (state.unlocked.length === 0) { setView('awaken'); renderAwaken(); return; }
+    if (state.stage >= 3 && clearedCount() >= 3) { finishEnding(); return; }
+    if (!state.equipped) { state.equipped = state.unlocked[0]; saveState(); }
+    startStage(Math.min(state.stage, 2), true);
+    return;
+  }
+  if (action === 'replay-arena') { closeModal(); if (!state.equipped) state.equipped = state.unlocked[0] || 'openCrit'; state.stage = 0; saveState(); startStage(0, true); return; }
+  if (action === 'open-help') { openHelp(); return; }
+  if (action === 'open-help-ad') { openAdNotice(); return; }
+  if (action === 'open-reset') { openReset(); return; }
+  if (action === 'confirm-reset') { state = defaultState(); saveState(); closeModal(); updateBodyMode(); setView('title'); renderTitle(); showToast('存档已重置'); return; }
+  if (action === 'back-title') { closeModal(); setView('title'); renderTitle(); return; }
+  if (action === 'open-system') { openSystem(); return; }
+  if (action === 'equip-ability') { equipAbility(id); return; }
+  if (action === 'open-bounty') { openBounty(); return; }
+  if (action === 'open-share') { openShare(); return; }
+  if (action === 'save-poster') { savePoster(); return; }
+  if (action === 'copy-share') { copyShare(); return; }
+  if (action === 'story-next') { nextStory(); return; }
+  if (action === 'decline-awaken') { declined = true; saveState(); renderStory(); return; }
+  if (action === 'awaken-ad') { startAd('awaken', awakenFinish, { rewardText: '<b>完成觉醒：</b>永久绑定天命广告系统，开启本命能力选择', onCancel: () => {} }); return; }
+  if (action === 'pick-ability') { pickAbility(id); return; }
+  if (action === 'enter-arena') { if (!state.equipped) return; startStage(0, true); return; }
+  if (action === 'begin-turn') { beginTurn(); return; }
+  if (action === 'act-attack') { playerAction('attack'); return; }
+  if (action === 'act-skill') { playerAction('skill'); return; }
+  if (action === 'act-guard') { playerAction('guard'); return; }
+  if (action === 'charge-ad') {
+    if (!battle || battle.phase !== 'player' || battle.chargeUsed) return;
+    startAd('charge', () => {
+      if (!battle) return;
+      battle.chargeUsed = true;
+      battle.energy = Math.min(100, battle.energy + 45);
+      battle.buff = true;
+      addLog('<b>天命充能完成：</b>能量 +45，下一击伤害 +30%。');
+      floatText('能量 +45 · 下击 +30%', 'player', 'buff');
+      sfx.sys();
+      burstAtElement('playerCard', ['#65f3ff', '#ffd36b'], 18, 4);
+      updateBattleUI();
+    }, { rewardText: '<b>天命充能：</b>能量 +45，下一次攻击或打脸技伤害 +30%（每局 1 次）' });
+    return;
+  }
+  if (action === 'revive-ad') {
+    startAd('revive', () => {
+      if (!battle) return;
+      battle.revived = true;
+      battle.playerHp = Math.ceil(battle.playerMaxHp * 0.6);
+      battle.energy = Math.min(100, battle.energy + 50);
+      battle.buff = true;
+      battle.guard = false;
+      battle.turn += 1;
+      battle.phase = 'player';
+      addLog('<b>逆天改命成功：</b>复活至 60% 生命，能量 +50，下一击 +30%。');
+      closeModal();
+      floatText('逆天改命！', 'player', 'heal');
+      burstAtElement('playerCard', ['#65f3ff', '#ffd36b', '#5cf2a7'], 26, 5);
+      sfx.unlock();
+      updateBattleUI();
+    }, { rewardText: '<b>逆天改命：</b>复活至 60% 生命，能量 +50，下一击 +30%' });
+    return;
+  }
+  if (action === 'retry-stage') { closeModal(); if (battle) startStage(battle.stage, false); return; }
+  if (action === 'double-ad') {
+    if (!battle || battle.doubled) return;
+    startAd('double', () => {
+      if (!battle) return;
+      battle.doubled = true;
+      const before = ratingLabel(state.awakening);
+      state.awakening += battle.baseReward;
+      saveState();
+      updateBattleUI();
+      const after = ratingLabel(state.awakening);
+      sfx.unlock();
+      burstAtElement('phone', ['#ffd36b', '#65f3ff', '#ffffff'], 34, 6);
+      showToast(`双倍觉醒值到账 +${battle.baseReward}${before !== after ? ` · 评级提升至 ${after}` : ''}`, 'gold');
+      showVictoryModal();
+    }, { rewardText: `<b>双倍觉醒值：</b>额外获得 ${battle ? battle.baseReward : 0} 觉醒值` });
+    return;
+  }
+  if (action === 'next-stage') {
+    if (!battle) return;
+    const stageIdx = battle.stage;
+    closeModal();
+    if (stageIdx >= 2) finishEnding();
+    else startStage(stageIdx + 1, true);
+    return;
+  }
+  if (action === 'bounty-ad') {
+    startAd('bounty', () => {
+      state.lastBounty = todayKey();
+      const before = ratingLabel(state.awakening);
+      state.awakening += 60;
+      saveState();
+      closeModal();
+      if (battle) updateBattleUI();
+      sfx.unlock();
+      showToast(`悬赏到账：觉醒值 +60${before !== ratingLabel(state.awakening) ? ` · 评级提升至 ${ratingLabel(state.awakening)}` : ''}`, 'gold');
+    }, { rewardText: '<b>每日天命悬赏：</b>觉醒值 +60（每天 1 次）' });
+    return;
+  }
+  if (action === 'ad-claim') { claimAd(); return; }
+  if (action === 'ad-cancel') { cancelAd(); return; }
+}
+
+document.addEventListener('click', (event) => {
+  const target = event.target.closest('[data-action]');
+  if (!target) return;
+  handleAction(target.dataset.action, target.dataset.id);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    if (ad) { cancelAd(); return; }
+    if (document.getElementById('modal-root').classList.contains('show') && modalDismissible) closeModal();
+    return;
+  }
+  if (view === 'story' && (event.key === ' ' || event.key === 'Enter')) {
+    if (declined) return;
+    if (storyIndex < STORY_SCENES.length - 1) { event.preventDefault(); nextStory(); }
+  }
+  if (view === 'battle' && battle && battle.phase === 'player') {
+    if (event.key === '1') handleAction('act-attack');
+    if (event.key === '2') handleAction('act-skill');
+    if (event.key === '3') handleAction('act-guard');
+  }
+});
+
+window.addEventListener('resize', resizeFx);
+window.addEventListener('pointerdown', () => { initAudio(); }, { once: true });
+window.addEventListener('storage', (event) => { if (event.key === SAVE_KEY && event.newValue) { state = loadState(); updateBodyMode(); if (view === 'title') renderTitle(); } });
+
+resizeFx();
+updateBodyMode();
+renderTitle();
+
+window.__qmjx = {
+  getState: () => state,
+  getBattle: () => battle,
+  reset: () => { state = defaultState(); saveState(); updateBodyMode(); setView('title'); renderTitle(); }
+};
+</script>
+</body>
+</html>
