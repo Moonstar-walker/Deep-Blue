@@ -1,0 +1,8 @@
+[
+  { "name": "day_default", "js": "window.__PINE__.setDay(true, true); window.__PINE__.setFire(true, true); window.__PINE__.setAutoRotate(false);", "settle": 1700 },
+  { "name": "night_default", "js": "window.__PINE__.setDay(false, true); window.__PINE__.setFire(true, true);", "settle": 1700 },
+  { "name": "night_fireoff", "js": "window.__PINE__.setDay(false, true); window.__PINE__.setFire(false, true);", "settle": 1700 },
+  { "name": "day_tent_close", "js": "window.__PINE__.setDay(true, true); window.__PINE__.setFire(true, true); window.__PINE__.setFov(40); window.__PINE__.setView(0.95, 1.25, 13.5, -4.4, 1.3, -1.0);", "settle": 1600 },
+  { "name": "night_tent_close", "js": "window.__PINE__.setDay(false, true); window.__PINE__.setFire(true, true); window.__PINE__.setFov(40); window.__PINE__.setView(0.95, 1.25, 13.5, -4.4, 1.3, -1.0);", "settle": 1600 },
+  { "name": "night_pond", "js": "window.__PINE__.setDay(false, true); window.__PINE__.setFire(true, true); window.__PINE__.setFov(40); window.__PINE__.setView(0.75, 1.24, 16.5, 7.6, 0.2, 5.2);", "settle": 1600 }
+]

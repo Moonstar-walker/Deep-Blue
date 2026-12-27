@@ -16,6 +16,7 @@
 | **雪绒冬境** · Snowveil Globe | Three.js 可交互圣诞水晶球微缩场景：PBR 材质与玻璃菲涅耳着色器、原木小屋与可开关木门、壁炉 / 沙发室内陈设、麋鹿与圣诞树、雪花与烟雾对象池、风与昼夜控制 | https://moonstar-walker.github.io/Deep-Blue/snowveil-globe/ | [`snowveil-globe/source/`](snowveil-globe/source/) |
 | **星愿圣诞树** · Starwish Christmas Tree | Three.js 七章点亮动画：五角星拖尾降临、螺旋光带、自生长松枝粒子树、灯串与 60 颗装饰球、11 个礼盒、极光夜空与对象池许愿烟花、程序化八音盒 | https://moonstar-walker.github.io/Deep-Blue/starwish-tree/ | [`starwish-tree/source/`](starwish-tree/source/) |
 | **全民觉醒：只有我的系统要看广告** · Only My System Wants Ads | 竖屏系统流商业化小游戏：4 屏漫剧式觉醒大典、首次激励视频后 UI 永久切换、三选一 SSR 本命能力、三关回合擂台、5 个自愿广告触点、不点广告也能通关、Canvas 觉醒战报 | https://moonstar-walker.github.io/Deep-Blue/quanmin-juexing/ | [`quanmin-juexing/source/`](quanmin-juexing/source/) |
+| **松风营地** · Pinewind Camp | Three.js 低多边形露营地微缩场景：A 字帐篷与石圈篝火、松林草坡、池塘栈桥与小船；拖拽旋转缩放、昼夜光影平滑切换、篝火点燃 / 熄灭与余烬白烟对象池 | https://moonstar-walker.github.io/Deep-Blue/pinewind-camp/ | [`pinewind-camp/source/`](pinewind-camp/source/) |
 
 ## 仓库结构
 
@@ -30,7 +31,8 @@ Deep-Blue/
 ├─ xingqiong-zhonglou/        # 05 异变纪元：星穹钟楼：index.html + README + source/（原生 HTML/CSS/JS 多模块工程、素材与音频脚本）
 ├─ snowveil-globe/            # 06 雪绒冬境：index.html + README + source/
 ├─ starwish-tree/             # 07 星愿圣诞树：index.html + README + source/
-└─ quanmin-juexing/           # 08 全民觉醒：只有我的系统要看广告：index.html + README + source/ + shots/
+├─ quanmin-juexing/           # 08 全民觉醒：只有我的系统要看广告：index.html + README + source/ + shots/
+└─ pinewind-camp/             # 09 松风营地：index.html + README + source/
 ```
 
 ## 发布约定

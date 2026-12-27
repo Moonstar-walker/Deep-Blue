@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>松风营地 · Pinewind Camp</title>
+  <meta name="description" content="松风营地 — 低多边形风格露营地 Three.js 交互场景：帐篷、篝火、松林、池塘与昼夜光影，可拖拽旋转、缩放、切换昼夜并点燃或熄灭篝火。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2b24'/%3E%3Cpath d='M32 9l10 15h-6l9 13h-7l9 14H17l9-14h-7l9-13h-6z' fill='%2399c27a'/%3E%3Crect x='29' y='46' width='6' height='10' fill='%23d9a066'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene" aria-label="低多边形风格露营地三维场景"></canvas>
+    <div id="vignette"></div>
+
+    <header id="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <path d="M20 4l8.5 12.5h-5l7.5 11h-6l7 11.5H8L15 27.5h-6l7.5-11h-5z" fill="#a9cd86"/>
+          <rect x="17.6" y="30.5" width="4.8" height="7" rx="1" fill="#dba36c"/>
+          <path d="M27.5 27.5c2.2 1.4 3.3 3.3 3.3 5.3 0 2.2-1.5 3.9-3.3 3.9s-3.3-1.7-3.3-3.9c0-1 .4-2 1-2.9.3 1.1 1 1.8 1.8 2.1-.2-1.7 0-3.1.5-4.5z" fill="#ffb057"/>
+        </svg>
+      </span>
+      <div class="title">
+        <h1>松风营地</h1>
+        <p>PINEWIND CAMP · 低多边形露营地</p>
+      </div>
+    </header>
+
+    <section id="panel" aria-label="营地控制面板">
+      <div class="group seg-group">
+        <span class="label">昼夜</span>
+        <div class="seg" id="daySeg" role="group" aria-label="昼夜切换">
+          <button type="button" data-day="1" class="on" aria-pressed="true">☀ 白天</button>
+          <button type="button" data-day="0" aria-pressed="false">☾ 夜晚</button>
+        </div>
+      </div>
+      <div class="group">
+        <span class="label">篝火</span>
+        <button type="button" id="fireBtn" class="toggle fire on" aria-pressed="true">
+          <span class="dot"></span><span id="fireLabel">燃烧中</span>
+        </button>
+      </div>
+      <div class="group">
+        <span class="label">视角</span>
+        <button type="button" id="orbitBtn" class="toggle green on" aria-pressed="true">
+          <span class="orb" aria-hidden="true">⟳</span><span id="orbitLabel">自动环绕 · 开</span>
+        </button>
+      </div>
+    </section>
+
+    <div id="hint">
+      <span class="mouse" aria-hidden="true"></span>
+      <span>拖拽旋转 · 滚轮缩放 · 双指触控</span>
+    </div>
+
+    <div id="status" aria-live="polite">
+      <i aria-hidden="true"></i><span id="statusText">白天 · 篝火燃烧中</span>
+    </div>
+
+    <div id="veil" aria-hidden="true">
+      <div class="veil-card">
+        <span class="veil-star">✦</span>
+        <p>松风营地</p>
+        <small>正在搭建营地…</small>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
