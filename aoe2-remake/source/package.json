@@ -1,0 +1,22 @@
+{
+  "name": "aoe2-remake",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5193",
+    "build": "vite build && node scripts/export-standalone.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4193",
+    "shots": "node scripts/preview.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.0.0",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}
