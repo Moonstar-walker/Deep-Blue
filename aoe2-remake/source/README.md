@@ -86,8 +86,8 @@ npm run preview    # 预览构建产物 http://127.0.0.1:4193
 - `npx tsc --noEmit`：0 错误。
 - `npm run build`：成功，导出 `帝国时代2.html`（888.6 KB）。
 - 无头 Chrome（1440×900，WebGL 走本机 RTX 4060）运行 `node scripts/verify.mjs --shots`：**37/37 通过**，控制台 0 报错、0 警告、0 外部网络请求。覆盖：主菜单真实点击切换文明 / 地图 / 尺寸 / 对手并开局、20 Hz 步长推进、HUD 节点、内置自检、画布点选城镇中心与 3×5 指令网格、热键 Q 训练与队列点击取消、悬停手型光标、点选村民、右键点树采集并产出木材、右键拖动平移、滚轮缩放、小地图跳转与视图切换、F1/F2/F6 弹窗、F3 暂停 / 继续、F4 倍速循环、F5 快存 / F9 快读恢复状态、暂停菜单作弊码生效与红标、昼夜平滑过渡（光照 / 天空 / 曝光）、帧率（约 65–100 FPS，26–40 draw call）、返回主菜单、萨拉丁与钓鱼城战役加载、URL 调试参数永久禁用成就并在去参后仍生效、390×844 触屏布局与单指平移 / 双指缩放。
-- 内置自检 `window.__runSelfCheck()`：**51/51 通过**（无头环境约 55–65 FPS）。
-- 线上地址验收：`node scripts/verify.mjs --url https://moonstar-walker.github.io/Deep-Blue/aoe2-remake/` 结果见提交说明。
+- 内置自检 `window.__runSelfCheck()`：**51/51 通过**（无头环境约 50–70 FPS）。
+- 线上地址验收：`node scripts/verify.mjs --url https://moonstar-walker.github.io/Deep-Blue/aoe2-remake/ --out-dir preview/online`：**37/37 通过**，控制台 0 报错、0 警告、0 外部请求；页面加载约 2.9 s，内置自检 51/51，帧率约 98–125 FPS（36 draw call / 111,352 三角面），昼夜过渡后曝光 1.06 / 1.0、天空 `#7fb0d6` / `#0b1424`。首轮线上验收曾发现 GitHub Pages 自动请求 `/favicon.ico` 返回 404（2 项检查失败），已在 `index.html` 加入内联 SVG 图标后重新构建并复测通过。
 - 未覆盖：多局完整对战至终局（奇观 / 圣物 / 弑君结算的长时间实战路径）、8 文明混战 AI 表现、真实触屏设备与手机浏览器实测。
 
 ## 七、已知取舍
