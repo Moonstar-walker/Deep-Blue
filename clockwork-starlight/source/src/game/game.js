@@ -376,6 +376,7 @@ export class Game {
   hitPlayer(dmg, srcX, hx, hy) {
     const p = this.player;
     if (p.invulnerable || p.dead) return;
+    if (this.autoOn) dmg = Math.max(1, Math.round(dmg * 0.8));
     this._lastHitDmg = dmg;
     this.hitPos = { x: hx, y: hy };
     p.takeHit(dmg, srcX, this);

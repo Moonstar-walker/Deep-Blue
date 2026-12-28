@@ -51,7 +51,8 @@ export class AutoPilot {
     const out = { lin: [], lasers: [], waves: [], lunge: null, burstNear: 0, total: 0 };
     const p = this.game.player;
     const boss = this.game.boss;
-    if (boss.contactHazard) out.lunge = { x: boss.x, dir: boss.facing, speed: 620 };
+    if (boss.contactHazard) out.lunge = { x: boss.x, dir: boss.facing, speed: 600, t0: 0 };
+    else if (boss.dashWarn) out.lunge = { x: boss.x, dir: boss.dashWarn, speed: 600, t0: Math.max(0, boss.dashWarnT || 0) };
     const list = this.game.bullets.active;
     for (let i = 0; i < list.length; i++) {
       const b = list[i];
@@ -119,10 +120,13 @@ export class AutoPilot {
     }
     if (prims.lunge && cy > GROUND_Y - 58) {
       const L = prims.lunge;
-      const bx = clamp(L.x + L.dir * L.speed * ts, 30, ARENA_W - 30);
-      const dx = Math.abs(cx - bx);
-      if (dx < 22) { hit = true; if (!forDodge) return { hit: true, risk: 999 }; }
-      else if (dx < 46) { const k = 1 - (dx - 22) / 24; risk += k * k * 3.2; }
+      const tt = ts - L.t0;
+      if (tt >= 0) {
+        const bx = clamp(L.x + L.dir * L.speed * tt, 30, ARENA_W - 30);
+        const dx = Math.abs(cx - bx);
+        if (dx < 22) { hit = true; if (!forDodge) return { hit: true, risk: 999 }; }
+        else if (dx < 46) { const k = 1 - (dx - 22) / 24; risk += k * k * 3.2; }
+      }
     }
     return { hit, risk };
   }
@@ -185,7 +189,11 @@ export class AutoPilot {
     const weak = boss.state === 'stagger' || boss.state === 'break';
     const offense = vuln;
     const side = p.x < boss.x ? -1 : 1;
-    const goalX = offense ? clamp(boss.x + side * 30, 22, ARENA_W - 22) : 500;
+    const casting = boss.pose === 'cast' && !weak;
+    const hold = casting ? 46 : 24;
+    let goalX;
+    if (offense) goalX = clamp(boss.x + side * hold, 22, ARENA_W - 22);
+    else goalX = clamp(boss.x + (p.x <= boss.x ? -1 : 1) * 190, 44, ARENA_W - 44);
     const distBoss = Math.hypot(boss.x - p.x, (boss.y - 22) - (p.y - 14));
     const cands = [
       { type: 'idle', dir: 0 }, { type: 'jump', dir: 0 },
@@ -198,7 +206,7 @@ export class AutoPilot {
     const canDodge = p.dodgeReady && p.state !== 'dodge' && p.state !== 'hurt' && p.state !== 'burst';
     if (canDodge) cands.push({ type: 'dodge', dir: 0 });
     if (p.burst >= 1 && p.state !== 'hurt' && p.state !== 'dodge' && p.state !== 'burst') cands.push({ type: 'burst', dir: 0 });
-    const ctx = { p, goalX, offense, weak, distBoss, scared: p.hp <= 26 };
+    const ctx = { p, goalX, offense, weak, casting, hold, distBoss, scared: p.hp <= 26 };
     let best = null, bestScore = Infinity;
     const dbg = [];
     for (const c of cands) {
@@ -248,8 +256,16 @@ export class AutoPilot {
     const canHit = this.bossVulnerable();
     if (canHit) {
       const dx = boss.x - p.x, dy = Math.abs((boss.y - 26) - (p.y - 16));
+      const weak = boss.state === 'stagger' || boss.state === 'break';
+      const hold = (boss.pose === 'cast' && !weak) ? 46 : 24;
+      const pure = plan.type === 'idle' || plan.type === 'run';
       if (Math.abs(dx) < 62 && dy < 46) {
-        if (Math.abs(dx) > 8 && plan.type !== 'dash' && plan.type !== 'dodge' && plan.type !== 'burst') inp.move = dx > 0 ? 1 : -1;
+        const s = dx > 0 ? 1 : -1;
+        if (pure) {
+          if (p.facing !== s && Math.abs(dx) > 4) inp.move = s;
+          else if (Math.abs(dx) > hold + 6 && (plan.type === 'idle' || plan.dir === s)) inp.move = s;
+          else if (plan.type === 'idle' && Math.abs(dx) < hold - 14) inp.move = -s;
+        }
         inp.attack = true;
         if (this.atkTimer <= 0) { inp.attackP = true; this.atkTimer = 0.135; }
       } else {

@@ -78,13 +78,13 @@ export const DIFFICULTY = {
     id: 'normal', label: 'Normal', nameCn: '星夜',
     bossHp: 4600, bossDmgMul: 1.0,
     playerDmg: { bullet: 16, heavy: 22, laser: 20, wave: 14, dash: 22 },
-    bulletSpeedMul: 1.0, densityMul: 1.0, autoRevives: 2,
+    bulletSpeedMul: 1.0, densityMul: 1.0, autoRevives: 3,
   },
   hell: {
     id: 'hell', label: 'Hell', nameCn: '终焉',
     bossHp: 6000, bossDmgMul: 1.25,
     playerDmg: { bullet: 20, heavy: 26, laser: 24, wave: 18, dash: 26 },
-    bulletSpeedMul: 1.08, densityMul: 1.12, autoRevives: 2,
+    bulletSpeedMul: 1.08, densityMul: 1.12, autoRevives: 3,
   },
 };
 

@@ -61,6 +61,7 @@ export class Boss {
     this.hitFlash = 0; this.animT = 0;
     this.dashAfterimageT = 0;
     this.tellTimer = 0;
+    this.dashWarn = 0; this.dashWarnT = 0;
     this._abortLoop = false;
     this._spiral = 0;
   }
@@ -253,6 +254,7 @@ export class Boss {
     this.hitFlash = Math.max(0, this.hitFlash - dt * 3.4);
     this.breakFlash = Math.max(0, this.breakFlash - dt * 2.2);
     if (this.breakResist > 0) this.breakResist -= dt;
+    if (this.dashWarnT > 0) this.dashWarnT = Math.max(0, this.dashWarnT - dt);
     if (this.co) {
       this.co.update(dt);
     }
@@ -469,12 +471,14 @@ export class Boss {
       fx.addWarnLine(this.x, this.y - 26, tx, this.y - 26, 0.55, C.crimson, 3);
       fx.addWarnRect(Math.min(this.x, tx) - 10, GROUND_Y - 34, Math.abs(tx - this.x) + 20, 34, 0.55, C.magenta);
       audio.laserWarn();
+      this.dashWarn = dir; this.dashWarnT = 0.55 / this.tempo;
       yield 0.55 / this.tempo;
       // dash
       this.contactHazard = true;
       audio.dash();
       yield* this.groundDash(tx, 560);
       this.contactHazard = false;
+      this.dashWarn = 0;
       // shockwaves
       this.wave(this.x - 12, -1, 250, C.amber);
       this.wave(this.x + 12, 1, 250, C.amber);
@@ -561,11 +565,13 @@ export class Boss {
     let tx = clamp(this.x + dir * 240, 50, ARENA_W - 50);
     fx.addWarnRect(Math.min(this.x, tx) - 10, GROUND_Y - 34, Math.abs(tx - this.x) + 20, 34, 0.48, C.magenta);
     audio.laserWarn();
+    this.dashWarn = dir; this.dashWarnT = 0.48 / this.tempo;
     yield 0.48 / this.tempo;
     this.contactHazard = true;
     audio.dash();
     yield* this.groundDash(tx, 600);
     this.contactHazard = false;
+    this.dashWarn = 0;
     this.wave(this.x - 10, -1, 260, C.magenta);
     this.wave(this.x + 10, 1, 260, C.magenta);
     fx.dust(this.x, GROUND_Y, 8, 0, '#ffd0e8');
@@ -585,11 +591,13 @@ export class Boss {
     this.pose = 'cast';
     fx.addWarnRect(Math.min(this.x, tx) - 10, GROUND_Y - 34, Math.abs(tx - this.x) + 20, 34, 0.46, C.magenta);
     audio.laserWarn();
+    this.dashWarn = dir2; this.dashWarnT = 0.46 / this.tempo;
     yield 0.46 / this.tempo;
     this.contactHazard = true;
     audio.dash();
     yield* this.groundDash(tx, 620);
     this.contactHazard = false;
+    this.dashWarn = 0;
     this.wave(this.x - 10, -1, 280, C.amber);
     this.wave(this.x + 10, 1, 280, C.amber);
     this.ring(12, this.x, this.y - 24, 108, 0.2, { type: 'orb', color: C.gold, r: 4 });
