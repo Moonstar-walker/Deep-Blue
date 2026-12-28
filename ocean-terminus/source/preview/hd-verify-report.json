@@ -1,0 +1,105 @@
+{
+  "url": "file:///C:/Users/moon-/Documents/%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8/%E6%B5%B7%E4%B9%8B%E7%BB%88%E7%AB%99.html",
+  "viewport": "1920x1080",
+  "console": [],
+  "exceptions": [],
+  "requests": [
+    "file:///C:/Users/moon-/Documents/%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8/%E6%B5%B7%E4%B9%8B%E7%BB%88%E7%AB%99.html"
+  ],
+  "shots": [
+    {
+      "name": "open",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\ocean-terminus\\preview\\hd-open.png"
+    }
+  ],
+  "fps": {
+    "orbit": {
+      "avg": 45.2,
+      "p95Ms": 29.3,
+      "worstMs": 37.6,
+      "quality": 0.6100000000000001
+    },
+    "follow": {
+      "avg": 47.7,
+      "p95Ms": 29.2,
+      "worstMs": 75.2,
+      "quality": 0.6100000000000001
+    }
+  },
+  "readyMs": 7886,
+  "info": {
+    "quality": 1,
+    "mode": "orbit",
+    "view": 0,
+    "env": "afternoon",
+    "cam": [
+      -33.96,
+      10.99,
+      46
+    ],
+    "train": {
+      "z": 40.501644119999945,
+      "dir": -1,
+      "speed": -9.645542857142512,
+      "door": 0,
+      "phase": "arrive",
+      "clock": 10.581100000000008
+    },
+    "fps": 0,
+    "calls": 1,
+    "tris": 1
+  },
+  "gpu": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "infoAfter": {
+    "quality": 0.61,
+    "mode": "orbit",
+    "view": 0,
+    "env": "afternoon",
+    "cam": [
+      -30.11,
+      10.99,
+      47.51
+    ],
+    "train": {
+      "z": 0,
+      "dir": -1,
+      "speed": 0,
+      "door": 1,
+      "phase": "dwell",
+      "clock": 24.48589999999997
+    },
+    "fps": 44.4,
+    "calls": 1,
+    "tris": 1
+  },
+  "train": {
+    "moving": {
+      "z0": -18.220923251748204,
+      "z1": -56.92945125175066,
+      "moved": 38.7
+    },
+    "stopped": {
+      "z": 0,
+      "door": 1
+    }
+  },
+  "walk": {
+    "from": [
+      4.4,
+      3.11,
+      10
+    ],
+    "to": [
+      4.4,
+      3.1,
+      14.82
+    ],
+    "moved": 4.8
+  },
+  "envClick": "dusk",
+  "viewClick": 1,
+  "soundOn": true,
+  "photoOn": true,
+  "photoOff": true,
+  "externalRequests": []
+}

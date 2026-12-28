@@ -1,0 +1,20 @@
+{
+  "name": "ocean-terminus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "海之终站 THE OCEAN TERMINUS — Three.js 实时海上列车与海边车站场景",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/export-standalone.mjs",
+    "preview": "vite preview",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

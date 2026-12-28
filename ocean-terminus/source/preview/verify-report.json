@@ -1,0 +1,145 @@
+{
+  "url": "file:///C:/Users/moon-/Documents/%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8/%E6%B5%B7%E4%B9%8B%E7%BB%88%E7%AB%99.html",
+  "viewport": "1440x900",
+  "console": [],
+  "exceptions": [],
+  "requests": [
+    "file:///C:/Users/moon-/Documents/%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8/%E6%B5%B7%E4%B9%8B%E7%BB%88%E7%AB%99.html"
+  ],
+  "shots": [
+    {
+      "name": "open",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\ocean-terminus\\preview\\open.png"
+    },
+    {
+      "name": "hero",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\ocean-terminus\\preview\\hero.png"
+    },
+    {
+      "name": "platform",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\ocean-terminus\\preview\\platform.png"
+    },
+    {
+      "name": "dusk",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\ocean-terminus\\preview\\dusk.png"
+    },
+    {
+      "name": "blue",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\ocean-terminus\\preview\\blue.png"
+    },
+    {
+      "name": "night",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\ocean-terminus\\preview\\night.png"
+    },
+    {
+      "name": "rain",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\ocean-terminus\\preview\\rain.png"
+    },
+    {
+      "name": "aerial",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\ocean-terminus\\preview\\aerial.png"
+    },
+    {
+      "name": "follow",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\ocean-terminus\\preview\\follow.png"
+    },
+    {
+      "name": "cabin",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\ocean-terminus\\preview\\cabin.png"
+    },
+    {
+      "name": "lighthouse",
+      "file": "C:\\Users\\moon-\\Documents\\字节跳动\\ocean-terminus\\preview\\lighthouse.png"
+    }
+  ],
+  "fps": {
+    "orbit": {
+      "avg": 69.2,
+      "p95Ms": 25,
+      "worstMs": 91.8,
+      "quality": 0.6500000000000001
+    },
+    "follow": {
+      "avg": 53.4,
+      "p95Ms": 25.1,
+      "worstMs": 129.5,
+      "quality": 0.7500000000000002
+    }
+  },
+  "readyMs": 8602,
+  "info": {
+    "quality": 1,
+    "mode": "orbit",
+    "view": 0,
+    "env": "afternoon",
+    "cam": [
+      -33.96,
+      10.99,
+      46
+    ],
+    "train": {
+      "z": 43.073634519999906,
+      "dir": -1,
+      "speed": -9.94634285714266,
+      "door": 0,
+      "phase": "arrive",
+      "clock": 10.317900000000007
+    },
+    "fps": 0,
+    "calls": 1,
+    "tris": 1
+  },
+  "gpu": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "infoAfter": {
+    "quality": 1,
+    "mode": "orbit",
+    "view": 5,
+    "env": "afternoon",
+    "cam": [
+      50.19,
+      14.32,
+      -540.99
+    ],
+    "train": {
+      "z": -524.1110000000033,
+      "dir": -1,
+      "speed": -26.000000000004764,
+      "door": 0,
+      "phase": "depart",
+      "clock": 53.658115384615506
+    },
+    "fps": 48.4,
+    "calls": 1,
+    "tris": 1
+  },
+  "train": {
+    "moving": {
+      "z0": -18.41820968083905,
+      "z1": -57.54299861265675,
+      "moved": 39.1
+    },
+    "stopped": {
+      "z": 0,
+      "door": 1
+    }
+  },
+  "walk": {
+    "from": [
+      4.4,
+      3.11,
+      10
+    ],
+    "to": [
+      4.4,
+      3.1,
+      14.84
+    ],
+    "moved": 4.8
+  },
+  "envClick": "dusk",
+  "viewClick": 1,
+  "soundOn": true,
+  "photoOn": true,
+  "photoOff": true,
+  "externalRequests": []
+}

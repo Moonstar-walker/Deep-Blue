@@ -19,6 +19,7 @@
 | **松风营地** · Pinewind Camp | Three.js 低多边形露营地微缩场景：A 字帐篷与石圈篝火、松林草坡、池塘栈桥与小船；拖拽旋转缩放、昼夜光影平滑切换、篝火点燃 / 熄灭与余烬白烟对象池 | https://moonstar-walker.github.io/Deep-Blue/pinewind-camp/ | [`pinewind-camp/source/`](pinewind-camp/source/) |
 | **帝国时代 Ⅱ · 离线复刻** · Age of Empires II Offline Remake | Three.js 正交 2:1 等距即时战略单文件重制：20 Hz 定步长引擎、4 资源 3 时代、13 文明、20+ 建筑 / 30+ 单位、19 通用科技 + 独特科技、4 随机图 × 3 尺寸、4 战役 + 遭遇战 + 弑君死斗、科技树 / 外交 / 倍速 / 快存快读 / 12 成就 / 8 作弊码 / 三视图小地图 / 3×5 热键，Web Audio 纯合成声景 | https://moonstar-walker.github.io/Deep-Blue/aoe2-remake/ | [`aoe2-remake/source/`](aoe2-remake/source/) |
 | **太虚衍法录 · 山河劫** · Taixu Fajuan · Shanhe Tribulation | Three.js 东方玄幻电影级 3D 修仙斗法与场景破坏单文件演示器：冷月云海、殿阁宝塔与跨江长桥实时倒影，白衣修士御剑施展九霄紫雷、万剑归宗、红莲业火、太极镇天掌、太虚归墟五大神通（天象异变→蓄力→爆发→毁灭→余韵五段演出）；自定义 GLSL FBM、Ray Marching 体积云/火龙卷/吸积盘/星云、引力透镜、动态反射、Bloom、ACES；地形裂谷/掌印/熔岩/天坑持久战痕、建筑连锁坍塌与 R 键全量时光倒流复原，Web Audio 多层合成音效 | https://moonstar-walker.github.io/Deep-Blue/taixu-shanhejie/ | [`taixu-shanhejie/source/`](taixu-shanhejie/source/) |
+| **海之终站** · The Ocean Terminus | Three.js 日式二次元海上铁道实时场景：三节编组翡翠绿复古电车循环进站、停靠开门、鸣笛离站，自定义海洋着色器（屏幕空间折射 / 菲涅尔天空反射 / 焦散 / 岸边泡沫 / 尾迹与水花），樱花、积云、灯塔、帆船与海鸟，五套时辰天气（晴朗午后 / 浪漫黄昏 / 蓝调时分 / 繁星夜晚 / 朦胧细雨）、八处机位与自动电影运镜、海岛漫步、摄影模式与程序化环境音，单文件离线运行 | https://moonstar-walker.github.io/Deep-Blue/ocean-terminus/ | [`ocean-terminus/source/`](ocean-terminus/source/) |
 
 ## 仓库结构
 
@@ -36,7 +37,8 @@ Deep-Blue/
 ├─ quanmin-juexing/           # 08 全民觉醒：只有我的系统要看广告：index.html + README + source/ + shots/
 ├─ pinewind-camp/             # 09 松风营地：index.html + README + source/
 ├─ aoe2-remake/               # 10 帝国时代 Ⅱ · 离线复刻：index.html + README + source/
-└─ taixu-shanhejie/           # 11 太虚衍法录 · 山河劫：index.html + README + source/
+├─ taixu-shanhejie/           # 11 太虚衍法录 · 山河劫：index.html + README + source/
+└─ ocean-terminus/            # 12 海之终站：index.html + README + source/
 ```
 
 ## 发布约定
