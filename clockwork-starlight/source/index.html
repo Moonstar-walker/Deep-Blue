@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>星辰与钟表 · Clockwork &amp; Starlight — 最终决战</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161040'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23ffd75e' stroke-width='2'/%3E%3Cpath d='M16 16V9M16 16l5 3' stroke='%23fff6e8' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="screen" width="640" height="360" aria-label="星辰与钟表 战斗画面"></canvas>
+
+    <div id="hud" class="hidden">
+      <div class="boss-top">
+        <div class="boss-name">
+          <span class="bn-cn">艾丝忒·克洛诺斯</span>
+          <span class="bn-title">星与钟的终焉魔女</span>
+          <span class="bn-en">ESTELLE CHRONOS</span>
+        </div>
+        <div class="boss-bar">
+          <div class="bb-lag" id="boss-lag"></div>
+          <div class="bb-fill" id="boss-fill"></div>
+          <div class="bb-mark" style="left:56%"></div>
+          <div class="bb-mark" style="left:30%"></div>
+        </div>
+        <div class="boss-sub">
+          <div class="break-bar"><div class="break-fill" id="break-fill"></div><span class="break-label">BREAK</span></div>
+          <span class="phase-chip" id="phase-chip">PHASE I</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="timer" id="timer">00:00.00</div>
+        <div class="chip-row">
+          <span class="diff-chip" id="diff-chip">NORMAL</span>
+          <span class="auto-chip hidden" id="auto-chip">AUTO 演示</span>
+        </div>
+        <div class="hud-btns">
+          <button id="btn-hud-auto" title="切换 Auto 托管 (T)">AUTO</button>
+          <button id="btn-hud-pause" title="暂停 (P)">II</button>
+          <button id="btn-hud-mute" title="静音 (M)">♪</button>
+        </div>
+      </div>
+
+      <div class="style-wrap" id="style-wrap">
+        <div class="style-rank" id="style-rank">D</div>
+        <div class="style-info">
+          <div class="style-label">STYLE RANK</div>
+          <div class="style-bar"><div id="style-fill"></div></div>
+          <div class="hit-chain" id="hit-chain"></div>
+        </div>
+      </div>
+
+      <div class="player-hud">
+        <div class="ph-name"><b>露露</b><span>LUMI</span></div>
+        <div class="ph-hp"><div id="hp-fill"></div><span id="hp-text">100</span></div>
+        <div class="ph-gauges">
+          <div class="gauge"><span class="g-label">BURST</span><div class="pips" id="burst-pips"></div></div>
+          <div class="gauge"><span class="g-label">DODGE</span><div class="pips" id="dodge-pips"></div></div>
+        </div>
+      </div>
+
+      <div class="hint-bar" id="hint-bar">A/D 移动 · Space 跳跃(二段) · S 滑铲 · J 攻击 · Shift 冲刺 · K 消弹爆发 · L 后空翻 · T 托管 · P 暂停 · M 静音</div>
+    </div>
+
+    <div id="banner" class="hidden">
+      <div class="b-sub" id="b-sub"></div>
+      <div class="b-main" id="b-main"></div>
+      <div class="b-note" id="b-note"></div>
+    </div>
+
+    <div id="warning" class="hidden">
+      <div class="warn-stripes"></div>
+      <div class="warn-text" id="warn-text">WARNING</div>
+      <div class="warn-stripes flip"></div>
+    </div>
+
+    <div id="toast" class="hidden"></div>
+
+    <div id="cutin" class="hidden">
+      <div class="cutin-band">
+        <div class="cutin-left">
+          <div class="cutin-role">FINAL BOSS</div>
+          <div class="cutin-name">艾丝忒·克洛诺斯</div>
+          <div class="cutin-sub">星与钟的终焉魔女 — Estelle Chronos</div>
+        </div>
+        <div class="cutin-right">
+          <div class="cutin-quote">「星辰照常流转，而你的时间——到此为止。」</div>
+          <div class="cutin-tags">CLOCKWORK &nbsp;✦&nbsp; STARLIGHT &nbsp;✦&nbsp; 终焉的钟摆</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="title" class="overlay">
+      <div class="title-inner">
+        <div class="title-top">
+          <div class="t-kicker">✦ 致敬 Rabi-Ribi × TEVI · 最终决战关卡 ✦</div>
+          <h1 class="t-logo" data-text="星辰与钟表">星辰与钟表</h1>
+          <div class="t-sub">CLOCKWORK &amp; STARLIGHT</div>
+          <div class="t-tag">可爱画风 × 硬核弹幕 —— 与「星与钟的终焉魔女」的宿命对决</div>
+        </div>
+        <div class="title-panel">
+          <div class="diff-row">
+            <button class="diff-btn active" data-diff="normal"><b>Normal</b><span>星夜 · 标准弹幕</span></button>
+            <button class="diff-btn" data-diff="hell"><b>Hell</b><span>终焉 · 更密更快</span></button>
+          </div>
+          <div class="start-row">
+            <button id="btn-start" class="btn-primary">开始挑战 <em>ENTER</em></button>
+            <button id="btn-auto" class="btn-ghost">Auto 演示 <em>T</em></button>
+          </div>
+          <div class="best-row" id="best-row">最佳记录 — 尚无</div>
+          <div class="guide-grid">
+            <div><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> 移动</div>
+            <div><kbd>Space</kbd> 跳跃（空中再按二段跳）</div>
+            <div><kbd>S</kbd> / <kbd>↓</kbd> 滑铲（低身位钻弹）</div>
+            <div><kbd>J</kbd> / <kbd>Z</kbd> 三段连斩 · 空中斩</div>
+            <div><kbd>Shift</kbd> / <kbd>X</kbd> 冲刺（无无敌帧）</div>
+            <div><kbd>K</kbd> / <kbd>C</kbd> 消弹爆发（消耗充能）</div>
+            <div><kbd>L</kbd> / <kbd>V</kbd> 后空翻闪避（精准吸收）</div>
+            <div><kbd>T</kbd> AI 托管　<kbd>P</kbd> 暂停　<kbd>M</kbd> 静音</div>
+          </div>
+        </div>
+        <div class="title-foot">Web Audio 实时合成战斗音效 · 三层动态终战 BGM · 纯前端像素动作弹幕</div>
+      </div>
+    </div>
+
+    <div id="pause" class="overlay hidden">
+      <div class="pause-box">
+        <div class="p-title">PAUSED</div>
+        <div class="p-sub">时间停止流动</div>
+        <div class="p-btns">
+          <button id="btn-resume" class="btn-primary">继续战斗 <em>P</em></button>
+          <button id="btn-pause-auto" class="btn-ghost">切换 Auto 托管 <em>T</em></button>
+          <button id="btn-pause-restart" class="btn-ghost">重新开始 <em>R</em></button>
+          <button id="btn-pause-title" class="btn-ghost">返回标题 <em>Esc</em></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="result" class="overlay hidden">
+      <div class="result-box">
+        <div class="r-kicker" id="r-kicker">STAGE CLEAR</div>
+        <div class="r-title" id="r-title">终焉的钟声停歇了</div>
+        <div class="r-sub" id="r-sub"></div>
+        <div class="r-body">
+          <div class="r-stats" id="r-stats"></div>
+          <div class="r-grade">
+            <div class="r-grade-label">RANK</div>
+            <div class="r-grade-val" id="r-grade">S</div>
+          </div>
+        </div>
+        <div class="r-btns">
+          <button id="btn-retry" class="btn-primary">再次挑战 <em>R</em></button>
+          <button id="btn-result-title" class="btn-ghost">返回标题 <em>ESC</em></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="touch" class="hidden">
+      <div class="t-left">
+        <button class="tbtn" data-act="left" data-hold="1">◀</button>
+        <button class="tbtn" data-act="right" data-hold="1">▶</button>
+        <button class="tbtn" data-act="down" data-hold="1">▼</button>
+      </div>
+      <div class="t-right">
+        <button class="tbtn small" data-act="dodge">闪</button>
+        <button class="tbtn small" data-act="burst">爆</button>
+        <button class="tbtn small" data-act="dash">冲</button>
+        <button class="tbtn" data-act="attack">攻</button>
+        <button class="tbtn big" data-act="jump">跳</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

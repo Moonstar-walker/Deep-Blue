@@ -1,0 +1,32 @@
+{
+ "title": "Clockwork & Starlight (Final Boss Theme)",
+ "bpm": 172.0,
+ "bars": 32,
+ "beatsPerBar": 4,
+ "sampleRate": 44100,
+ "channels": 2,
+ "loopSamples": 1969116,
+ "loopSeconds": 44.651156,
+ "stems": [
+  "base",
+  "phase2",
+  "lastspell"
+ ],
+ "layers": [
+  {
+   "id": "base",
+   "gain": 1.0,
+   "desc": "Always on: piano toccata, strings, harpsichord, harp, celesta, synth bass, light kit"
+  },
+  {
+   "id": "phase2",
+   "gain": 1.0,
+   "desc": "Phase 2 and Last Spell: choir, supersaw lead, flute, timpani, brass, synth arp, four-on-the-floor kit"
+  },
+  {
+   "id": "lastspell",
+   "gain": 1.0,
+   "desc": "Last Spell: octave lead, organ, bells, string ostinato, high choir, piano tremolo, taiko & risers"
+  }
+ ]
+}
