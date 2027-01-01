@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+    <meta name="theme-color" content="#050a16" />
+    <title>深海邮局 · 大肥鱼的夜班</title>
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <div id="app" class="pre">
+      <canvas id="stage" tabindex="0"></canvas>
+
+      <header id="hud">
+        <div class="brand">
+          <h1>深海邮局 · 大肥鱼的夜班</h1>
+          <p>1:50 · 夜班限定</p>
+        </div>
+        <button id="btn-manual">夜班手册</button>
+      </header>
+
+      <aside id="manual"></aside>
+
+      <footer id="bar">
+        <button id="tb-reset" class="tbtn" title="回到全景（Esc）">⟲ 回到全景</button>
+        <div class="tseg" id="tb-tides" title="潮汐时段">
+          <button data-m="0" class="on">琥珀暮潮</button>
+          <button data-m="1">月升潮</button>
+          <button data-m="2">蓝调静潮</button>
+        </div>
+        <button id="tb-auto" class="tbtn toggle on" title="静止数秒后极慢自转">自动旋转</button>
+        <button id="tb-sound" class="tbtn toggle on" title="全部声音由 WebAudio 实时合成">声景</button>
+        <button id="tb-mark" class="tbtn toggle on" title="黄铜编号光点">点位标记</button>
+        <button id="tb-send" class="tbtn primary" title="寄一封信">✉ 寄一封信</button>
+      </footer>
+
+      <section id="intro">
+        <div class="intro-box">
+          <div class="intro-kicker">1:50 · 夜班限定 · NIGHT SHIFT</div>
+          <h1>深海邮局 · 大肥鱼的夜班</h1>
+          <div class="intro-rule"></div>
+          <p class="intro-sub">一座收在灯下的海底邮局 · 拖动可以从各个方向看它</p>
+          <button id="intro-btn">推门进去</button>
+          <p class="intro-note">建议开启声音，耳机更佳 · 拖动旋转 / 滚轮缩放 / 右键平移 / 双击复位</p>
+        </div>
+      </section>
+
+      <div id="modal" class="hidden">
+        <div class="modal-box">
+          <div class="modal-head">
+            <span class="m-kicker">NIGHT POST · 投递口</span>
+            <h3>拣一封，投进潮水</h3>
+            <p>三封信，三个收信人。选一封寄出去，它会从柜台浮起，穿过光柱升到海面，变成水面上新亮起的一盏灯。</p>
+          </div>
+          <div id="modal-letters"></div>
+          <div class="modal-foot">
+            <span>水面上的每一盏灯，都是一封已经寄到的信。</span>
+            <button id="modal-close" class="modal-close">再想想</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast"></div>
+
+      <div id="loader">
+        <div class="ld-title">深海邮局</div>
+        <div class="ld-track"><div id="loader-bar"></div></div>
+        <div class="ld-sub">正在点亮海底的灯……</div>
+      </div>
+    </div>
+
+    <script src="vendor/three.min.js"></script>
+    <script src="src/core.js"></script>
+    <script src="src/glsl.js"></script>
+    <script src="src/post.js"></script>
+    <script src="src/rig.js"></script>
+    <script src="src/textures.js"></script>
+    <script src="src/materials.js"></script>
+    <script src="src/base.js"></script>
+    <script src="src/ship.js"></script>
+    <script src="src/interior.js"></script>
+    <script src="src/interior2.js"></script>
+    <script src="src/sea.js"></script>
+    <script src="src/audio.js"></script>
+    <script src="src/ui.js"></script>
+    <script src="src/main.js"></script>
+  </body>
+</html>

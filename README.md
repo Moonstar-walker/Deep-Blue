@@ -21,6 +21,7 @@
 | **太虚衍法录 · 山河劫** · Taixu Fajuan · Shanhe Tribulation | Three.js 东方玄幻电影级 3D 修仙斗法与场景破坏单文件演示器：冷月云海、殿阁宝塔与跨江长桥实时倒影，白衣修士御剑施展九霄紫雷、万剑归宗、红莲业火、太极镇天掌、太虚归墟五大神通（天象异变→蓄力→爆发→毁灭→余韵五段演出）；自定义 GLSL FBM、Ray Marching 体积云/火龙卷/吸积盘/星云、引力透镜、动态反射、Bloom、ACES；地形裂谷/掌印/熔岩/天坑持久战痕、建筑连锁坍塌与 R 键全量时光倒流复原，Web Audio 多层合成音效 | https://moonstar-walker.github.io/Deep-Blue/taixu-shanhejie/ | [`taixu-shanhejie/source/`](taixu-shanhejie/source/) |
 | **海之终站** · The Ocean Terminus | Three.js 日式二次元海上铁道实时场景：三节编组翡翠绿复古电车循环进站、停靠开门、鸣笛离站，自定义海洋着色器（屏幕空间折射 / 菲涅尔天空反射 / 焦散 / 岸边泡沫 / 尾迹与水花），樱花、积云、灯塔、帆船与海鸟，五套时辰天气（晴朗午后 / 浪漫黄昏 / 蓝调时分 / 繁星夜晚 / 朦胧细雨）、八处机位与自动电影运镜、海岛漫步、摄影模式与程序化环境音，单文件离线运行 | https://moonstar-walker.github.io/Deep-Blue/ocean-terminus/ | [`ocean-terminus/source/`](ocean-terminus/source/) |
 | **星辰与钟表** · Clockwork & Starlight | 致敬《Rabi-Ribi》《TEVI》的二次元像素风横版高速动作弹幕最终 Boss 战：640×360 Canvas 2D 像素渲染 + DOM HUD，地面连斩 / 二段跳 / 滑铲 / 无无敌帧冲刺 / 后空翻精准闪避 / 消弹爆发 / Style Rank，Boss 两阶段 + 升空不可击破演出 + 残血终幕 LAST SPELL 四波弹幕，三层无缝循环的零 DAW 管弦电子终战 BGM（172 BPM D 小调，Web Audio 随阶段叠加）与全套程序化 SFX，识弹走位的 Auto 演示（Normal / Hell 均可通关），单文件离线运行 | https://moonstar-walker.github.io/Deep-Blue/clockwork-starlight/ | [`clockwork-starlight/source/`](clockwork-starlight/source/) |
+| **深海邮局 · 大肥鱼的夜班** · Deep Sea Post Office | 两百米深海底的实时 3D 微缩场景：胡桃木底座上的 38×38×30 海水剖面与「信天翁号」船艉邮局，十二只黄铜信箱、水母呼吸灯、程序化贴图与自定义 GLSL、全合成 WebAudio 声景，夜班手册含 14 个细看物件 + 3 个今夜的事（寄信上浮成灯 / 鲸歌过境 / 三种潮汐时段）与镜头飞行，纯 Three.js r160 单文件离线运行 | https://moonstar-walker.github.io/Deep-Blue/deep-sea-postoffice/ | [`deep-sea-postoffice/source/`](deep-sea-postoffice/source/) |
 
 ## 仓库结构
 
@@ -40,7 +41,8 @@ Deep-Blue/
 ├─ aoe2-remake/               # 10 帝国时代 Ⅱ · 离线复刻：index.html + README + source/
 ├─ taixu-shanhejie/           # 11 太虚衍法录 · 山河劫：index.html + README + source/
 ├─ ocean-terminus/            # 12 海之终站：index.html + README + source/
-└─ clockwork-starlight/       # 13 星辰与钟表：index.html + README + source/（Vite 工程、自动验收脚本与零 DAW 音乐管线源码）
+├─ clockwork-starlight/       # 13 星辰与钟表：index.html + README + source/（Vite 工程、自动验收脚本与零 DAW 音乐管线源码）
+└─ deep-sea-postoffice/       # 14 深海邮局 · 大肥鱼的夜班：index.html + README + source/（无依赖原生工程、单文件构建与无头 Chrome 验收脚本）
 ```
 
 ## 发布约定
